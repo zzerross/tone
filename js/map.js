@@ -18,14 +18,14 @@ const CATS = {
       meta: t("meta.amp", { mid: t(`mid.${a.mid}`), gain: t(`gain.${a.gain}`) }) }),
   },
   drives: {
-    kind: "pedal", fit: true,
+    kind: "pedal", fit: true, flip: true,
     groups: () => ["boost", "od", "dist", "fuzz"].map((k) => [k, t(`type.${k}`)]),
     norm: (d) => ({ x: d.bright, y: d.gain, group: d.type, sub: tx(d.real), tele: d.tele, strat: d.strat,
       chips: [t(`type.${d.type}`)].concat(d.tight ? [t(d.tight > 1 ? "chip.tight2" : "chip.tight1")] : []),
       meta: `${t(`mid.${d.mid}`)} · ${t(`type.${d.type}`)}` }),
   },
   cabs: {
-    kind: "cab", fit: false,
+    kind: "cab", fit: false, flip: true,
     groups: () => ["Guitar Cab S", "Guitar Cab L", "Celestion IR"].map((k) => [k, k.replace("Guitar ", "")]),
     norm: (c) => ({ x: c.bright, y: c.low, group: c.block, sub: `${tx(c.desc)} · ${tx(c.speaker)}`,
       chips: [c.block, c.size, t(c.open ? "chip.open" : "chip.closed")].concat(c.estimated ? [t("chip.est")] : []),
@@ -125,9 +125,12 @@ export function initMap(data, { addToChain }) {
     return { W, H, sm, L: sm ? 26 : 40, R: sm ? 6 : 10, T: sm ? 8 : 10, B: sm ? 28 : 34, fs: (sm ? 11.5 : 13) * (parseFloat(getComputedStyle(svg).getPropertyValue("--map-fs")) || 1) };
   }
   const sx = (g, D, x) => g.L + (x - D.x0) / (D.x1 - D.x0) * (g.W - g.L - g.R);
-  const sy = (g, D, y) => g.T + (D.y1 - y) / (D.y1 - D.y0) * (g.H - g.T - g.B);
+  // Map rule: left = dark, down = heavy (breaks up, more gain, fuller lows). Amps keep headroom
+  // (clean) up; drives and cabs draw high values at the bottom (flip).
+  const flip = () => !!CATS[st.cat].flip;
+  const sy = (g, D, y) => g.T + (flip() ? y - D.y0 : D.y1 - y) / (D.y1 - D.y0) * (g.H - g.T - g.B);
   const ix = (g, D, X) => D.x0 + (X - g.L) / (g.W - g.L - g.R) * (D.x1 - D.x0);
-  const iy = (g, D, Y) => D.y1 - (Y - g.T) / (g.H - g.T - g.B) * (D.y1 - D.y0);
+  const iy = (g, D, Y) => { const f = (Y - g.T) / (g.H - g.T - g.B) * (D.y1 - D.y0); return flip() ? D.y0 + f : D.y1 - f; };
 
   // Push circles apart while pulling each toward its target point. Mutates x, y.
   function relax(cs, g, iters = 220, pull = 0.03, gap = 4) {
@@ -300,13 +303,14 @@ export function initMap(data, { addToChain }) {
     // quadrant captions (faded out when zoomed in) so position reads in words, not colors.
     let o = `<defs>${ICON_DEFS}${duo()}<clipPath id="plot"><rect x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/></clipPath>`
       + `<linearGradient id="wx" gradientUnits="userSpaceOnUse" x1="${X(1)}" y1="0" x2="${X(5)}" y2="0"><stop offset="0" class="wx0"/><stop offset="1" class="wx1"/></linearGradient>`
-      + `<linearGradient id="wy" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(1)}" x2="0" y2="${Y(5)}"><stop offset="0" class="wy0"/><stop offset="1" class="wy1"/></linearGradient></defs>`;
+      + `<linearGradient id="wy" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(flip() ? 5 : 1)}" x2="0" y2="${Y(flip() ? 1 : 5)}"><stop offset="0" class="wy0"/><stop offset="1" class="wy1"/></linearGradient></defs>`;
     o += `<rect class="bg" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/>`;
     o += `<rect class="wash wx" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}" fill="url(#wx)"/><rect class="wash wy" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}" fill="url(#wy)"/>`;
     o += `<rect class="frame" x="${g.L + 4}" y="${g.T + 4}" width="${pw - g.L - 8}" height="${ph - g.T - 8}" rx="6"/>`;
     if (p < 0.99) {
       const q = (txt, x, y, anchor) => `<text class="quad" x="${x}" y="${y}" text-anchor="${anchor}" opacity="${1 - p}">${esc(txt)}</text>`;
-      const ylo = t(`${st.cat}.ys.lo`), yhi = t(`${st.cat}.ys.hi`), xlo = t("x.lo"), xhi = t("x.hi");
+      const lo = t(`${st.cat}.ys.lo`), hi = t(`${st.cat}.ys.hi`);
+      const ylo = flip() ? hi : lo, yhi = flip() ? lo : hi, xlo = t("x.lo"), xhi = t("x.hi");
       // skip a caption that would collide with a family icon or label
       const free = (txt, x, y, anchor) => {
         const w = measure(txt, 12, 500), bx = anchor === "end" ? x - w : x, box = { x: bx - 4, y: y - 13, w: w + 8, h: 18 };
@@ -327,7 +331,8 @@ export function initMap(data, { addToChain }) {
       if (y > g.T + 4 && y < ph - 4) o += `<text class="tick" x="${g.L - 7}" y="${y + 3.5}" text-anchor="end">${i}</text>`;
     }
     o += `<text class="axis" x="${g.L}" y="${ph + 25}">← ${esc(t("x.lo"))}</text><text class="axis" x="${pw}" y="${ph + 25}" text-anchor="end">${esc(t("x.hi"))} →</text>`;
-    o += `<text class="axis" transform="translate(${g.sm ? 10 : 14},${ph}) rotate(-90)">${esc(t(`${st.cat}.${yl}.lo`))} ←</text><text class="axis" transform="translate(${g.sm ? 10 : 14},${g.T}) rotate(-90)" text-anchor="end">→ ${esc(t(`${st.cat}.${yl}.hi`))}</text>`;
+    const [ybot, ytop] = flip() ? ["hi", "lo"] : ["lo", "hi"];
+    o += `<text class="axis" transform="translate(${g.sm ? 10 : 14},${ph}) rotate(-90)">${esc(t(`${st.cat}.${yl}.${ybot}`))} ←</text><text class="axis" transform="translate(${g.sm ? 10 : 14},${g.T}) rotate(-90)" text-anchor="end">→ ${esc(t(`${st.cat}.${yl}.${ytop}`))}</text>`;
 
     const fs = g.fs, selId = sel[st.cat];
     let body = "", labs = "";
