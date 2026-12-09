@@ -34,8 +34,8 @@ js/map.js         인터랙티브 지도. 전체 보기: 패밀리 아이콘(멤
                   아이콘을 누르면 축이 그 패밀리 범위로 확대되는 애니메이션과 함께 모델별 점+이름. 라벨은 후보 자리 점수화 +
                   반복 보정으로 배치하고, 붐비면 아이콘을 밀어내거나 점선 지시선을 단다.
                   상단 미드 성향 칩은 해당 성향만 남김. 아래 목록은 패밀리별로 묶임
-                  지도 탭은 Amps / Drives / Cabs(Guitar Cab S·L) / IRs(Celestion IR). Cabs와 IRs는 같은 cabs.json을
-                  `CATS.*.src`·`pick`으로 나눠 쓰고 패밀리·아이콘을 공유한다
+                  지도 탭은 앰프 Clean / Drive / High gain(`amp1~3`, gain 1~3) · Pedals · Cabs(Guitar Cab S·L) · IRs(Celestion IR).
+                  앰프 3탭은 amps.json을, Cabs와 IRs는 cabs.json을 `CATS.*.src`·`pick`으로 나눠 쓰고 패밀리·아이콘을 공유한다
 js/icons.js       패밀리 아이콘(SVG 조각, 48×48 기준). 일반적인 형태만: 실제 제품 로고·상표·캐릭터는 그리지 않는다
 js/chain.js       체인 빌더 폼과 결과 패널. 상태는 localStorage "tone.chain.v1"
 js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain / recommendCabs

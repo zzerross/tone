@@ -10,13 +10,13 @@ import { icon, ICON_DEFS } from "./icons.js";
 
 const MIDS = ["s", "f", "m"];
 const CATS = {
-  amps: {
-    kind: "amp", fit: true,
-    groups: () => [["1", t("gain.1")], ["2", t("gain.2")], ["3", t("gain.3")]],
+  // Amps are split by gain class into three maps (amps.json, shared families and icons).
+  ...Object.fromEntries([1, 2, 3].map((n) => [`amp${n}`, {
+    kind: "amp", fit: true, src: "amps", icons: "amps", pick: (a) => a.gain === n, groups: () => [],
     norm: (a) => ({ x: a.bright, y: a.headroom, group: String(a.gain), sub: tx(a.real), tele: a.tele, strat: a.strat,
       chips: a.channels.concat(a.hq ? [t("chip.hq")] : []),
       meta: t("meta.amp", { mid: t(`mid.${a.mid}`), gain: t(`gain.${a.gain}`) }) }),
-  },
+  }])),
   drives: {
     kind: "pedal", fit: true, flip: true,
     groups: () => ["boost", "od", "dist", "fuzz"].map((k) => [k, t(`type.${k}`)]),
@@ -50,8 +50,8 @@ export function initMap(data, { addToChain }) {
   const $ = (id) => document.getElementById(id);
   const svg = $("map"), fig = $("fig");
   const saved = store.get("tone.map.v1", {});
-  const st = { cat: saved.cat in CATS ? saved.cat : "amps", mid: "all", group: "all", fit: "all", q: "", fam: null };
-  const sel = { amps: "black-deluxe", drives: "faun-drive", cabs: "black-1x12", irs: "v30-2x12" };
+  const st = { cat: saved.cat in CATS ? saved.cat : "amp2", mid: "all", group: "all", fit: "all", q: "", fam: null };
+  const sel = { amp1: "black-twin", amp2: "black-deluxe", amp3: "marshell-900", drives: "faun-drive", cabs: "black-1x12", irs: "v30-2x12" };
   let items = {};
   function build() {
     for (const k of Object.keys(CATS)) {
@@ -70,8 +70,10 @@ export function initMap(data, { addToChain }) {
 
   // ---- controls ---------------------------------------------------------
   function cats() {
-    $("cats").innerHTML = Object.keys(CATS).map((k) =>
-      `<button type="button" data-cat="${k}" aria-pressed="${k === st.cat}">${t(`cat.${k}`)} <small>${items[k].length}</small></button>`).join("");
+    const btn = (k) => `<button type="button" data-cat="${k}" aria-pressed="${k === st.cat}">${t(`cat.${k}`)} <small>${items[k].length}</small></button>`;
+    const keys = Object.keys(CATS), amps = keys.filter((k) => CATS[k].src === "amps");
+    $("cats").innerHTML = `<span class="catgrp"><span class="catlab">${t("cat.amps")}</span>${amps.map(btn).join("")}</span>`
+      + `<span class="catgrp">${keys.filter((k) => !amps.includes(k)).map(btn).join("")}</span>`;
   }
   $("cats").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b || b.dataset.cat === st.cat) return;
@@ -94,7 +96,8 @@ export function initMap(data, { addToChain }) {
     const c = CATS[st.cat];
     const grp = (key, label, opts) => `<div class="grp"><span>${label}</span>${[["all", t("all")], ...opts].map(([v, l]) =>
       `<button type="button" class="f" data-k="${key}" data-v="${v}" aria-pressed="${st[key] === v}">${esc(l)}</button>`).join("")}</div>`;
-    $("filters").innerHTML = grp("group", t(`${st.cat}.group`), c.groups())
+    const gs = c.groups();
+    $("filters").innerHTML = (gs.length ? grp("group", t(`${st.cat}.group`), gs) : "")
       + (c.fit ? grp("fit", t("fit"), [["t", t("tele")], ["st", t("strat")]]) : "")
       + `<input id="q" type="search" placeholder="${esc(t("search"))}" aria-label="${esc(t("search.aria"))}" value="${esc(st.q)}"><span id="count"></span>`;
   }
