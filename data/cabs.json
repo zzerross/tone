@@ -23,12 +23,12 @@
    },
    {
     "id": "alnico",
-    "en": "Alnico (Blue, Gold, Cream)",
-    "ko": "알니코 (블루 · 골드 · 크림)"
+    "en": "Alnico",
+    "ko": "알니코"
    },
    {
     "id": "g12h",
-    "en": "G12H & High Power",
+    "en": "G12H · Hi-Power",
     "ko": "G12H · 하이파워"
    },
    {
@@ -38,18 +38,18 @@
    },
    {
     "id": "british",
-    "en": "Marshall & Orange (unlisted)",
-    "ko": "마샬 · 오렌지 (미표기)"
+    "en": "Marshall · Orange",
+    "ko": "마샬 · 오렌지"
    },
    {
     "id": "voxgibson",
-    "en": "Vox & Gibson (unlisted)",
-    "ko": "복스 · 깁슨 (미표기)"
+    "en": "Vox · Gibson",
+    "ko": "복스 · 깁슨"
    },
    {
     "id": "modern",
-    "en": "Mesa, Bogner, EVH (unlisted)",
-    "ko": "메사 · 보그너 · EVH (미표기)"
+    "en": "Mesa · Bogner · EVH",
+    "ko": "메사 · 보그너 · EVH"
    }
   ]
  },

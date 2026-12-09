@@ -7,6 +7,8 @@ function applyStatic() {
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
   document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const style = document.documentElement.dataset.style;
+  document.querySelectorAll(".styles button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.style === style));
 }
 
 const load = (f) => fetch(`data/${f}`).then((r) => {
@@ -49,6 +51,15 @@ async function start() {
     applyStatic();
     map.relabel();
     chain.relabel();
+  });
+  // page style (storybook | modern); the inline script in index.html applies the saved one before paint
+  document.querySelector(".styles").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-style]");
+    if (!b || b.dataset.style === document.documentElement.dataset.style) return;
+    document.documentElement.dataset.style = b.dataset.style;
+    try { localStorage.setItem("tone.style", b.dataset.style); } catch {}
+    applyStatic();
+    document.fonts.ready.then(() => { if (!views.map.hidden) map.redraw(); });
   });
   addEventListener("hashchange", route);
   route();

@@ -15,7 +15,7 @@ Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도�
 
 ## 원칙
 
-- **빌드 없는 정적 HTML/JS.** 프레임워크, 번들러, npm 의존성을 넣지 않는다. ES 모듈을 `<script type="module">`로 바로 쓴다. 외부 리소스는 Google Fonts만 쓴다.
+- **빌드 없는 정적 HTML/JS.** 프레임워크, 번들러, npm 의존성을 넣지 않는다. ES 모듈을 `<script type="module">`로 바로 쓴다. 외부 리소스는 Google Fonts만 쓴다(Archivo, Fraunces, Noto Sans KR).
 - **데이터와 로직을 분리한다.** 장비 정보는 `data/*.json`, 계산은 `js/tone.js`(DOM 없는 순수 함수), 화면은 `js/map.js`·`js/chain.js`에 둔다.
 - **출처를 구분한다.** 모델 이름, 원본 장비, 노브 목록(`knobs`)은 Hotone의 *Ampero II Effect List (Firmware V1.4.0)* PDF에서 옮긴 사실이다. `bright`, `mid`, `headroom`, `gain`, `tight`, `low`, `tele`, `strat`와 추천 노브 값은 원본 장비의 평판을 바탕으로 한 **주관적 추정**이다. UI와 문서에서 이 구분을 지운다거나 측정값처럼 쓰지 않는다.
 - 노브 추천은 해당 모델의 `knobs`에 있는 노브만 낸다. Ampero II 노브 범위는 0~100으로 가정한다(미확인).
@@ -28,11 +28,13 @@ Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도�
 ```
 index.html        뼈대. 탭 2개: #map 성향 지도, #chain 체인 빌더 (hash 라우팅)
 css/style.css     전체 스타일
-js/app.js         JSON 로드, 탭 라우팅, 언어 전환, 지도 → 체인 연결
+js/app.js         JSON 로드, 탭 라우팅, 언어·스타일 전환, 지도 → 체인 연결
 js/i18n.js        lang, setLang, t(key, vars), tx(값), DICT(en/ko)
-js/map.js         인터랙티브 지도. 전체 보기: 패밀리 버블(멤버 평균 위치, 겹치지 않게 밀어냄, 안쪽 점 = 멤버 미드 색).
-                  버블을 누르면 축이 그 패밀리 범위로 확대되는 애니메이션과 함께 모델별 점+이름. 라벨은 겹침을 피해 그리디 배치.
+js/map.js         인터랙티브 지도. 전체 보기: 패밀리 아이콘(멤버 평균 위치, 겹치지 않게 밀어냄, 아래 점 = 멤버 미드 색).
+                  아이콘을 누르면 축이 그 패밀리 범위로 확대되는 애니메이션과 함께 모델별 점+이름. 라벨은 후보 자리 점수화 +
+                  반복 보정으로 배치하고, 붐비면 아이콘을 밀어내거나 점선 지시선을 단다.
                   상단 미드 성향 칩은 해당 성향만 남김. 아래 목록은 패밀리별로 묶임
+js/icons.js       패밀리 아이콘(SVG 조각, 48×48 기준). 일반적인 형태만: 실제 제품 로고·상표·캐릭터는 그리지 않는다
 js/chain.js       체인 빌더 폼과 결과 패널. 상태는 localStorage "tone.chain.v1"
 js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain
 js/util.js        esc, 라벨 상수, localStorage 래퍼
@@ -61,7 +63,11 @@ JSON 파일이 원본이다. 생성 스크립트는 없으니 직접 고친다. 
 | `family` | 패밀리 id. 각 JSON의 `meta.families`(`{id, en, ko}`, 순서 = 목록 순서)에 정의. 앰프는 계보, 드라이브는 회로 계열, 캐비닛은 스피커 계열(미표기는 브랜드)로 묶음. 이것도 주관적 분류 |
 
 지도 색: 스쿱드 `--s` 파랑, 플랫 `--f` 회색, 미드 강조 `--m` 주황.
-배경 그라데이션: 가로축(밝기) `--gx0` 보라 → `--gx1` 노랑, 세로축 위로 갈수록 `--gy` 초록. SVG 그라데이션은 데이터 값 1과 5에 고정(`userSpaceOnUse`)돼 확대하면 그 구간 색만 보인다. 세부 정보·목록의 막대(`.bar.gx`, `.bar.gy`)도 같은 색. 점 색(파랑·회색·주황)과 겹치지 않게 유지할 것.
+배경 워시: 가로축(밝기) `--wx0` → `--wx1`, 세로축 위로 갈수록 `--wy`. 농도는 `--wash`(라이트 13%, 다크는 스타일별). SVG 그라데이션은 데이터 값 1과 5에 고정(`userSpaceOnUse`)돼 확대하면 그 구간 색만 보인다. 세부 정보·목록의 점 미터(`.pips.px`, `.pips.py`)도 같은 색. 점 색(파랑·회색·주황)과 겹치지 않게 유지할 것.
+
+### 스타일
+
+`<html data-style>`로 고른다: `story`(기본, 동화책: 종이 질감, Fraunces 세리프, 이중 괘선) | `modern`(흰 바탕, Archivo). 헤더의 스위치, localStorage "tone.style", `index.html` 머리의 인라인 스크립트가 첫 페인트 전에 적용한다. CSS 기본 규칙이 modern이고 `[data-style=story]` 블록이 덮어쓴다. 새 스타일은 `[data-style=이름]` 블록과 버튼, `style.이름` 문구(en/ko)를 추가하면 된다. 지도 라벨은 `--map-font`로 재므로 스타일마다 이 변수를 정한다.
 
 ## 개발과 확인
 

@@ -1,5 +1,6 @@
 import { esc, col, FIT, store } from "./util.js";
 import { t, tx } from "./i18n.js";
+import { icon, ICON_DEFS } from "./icons.js";
 
 // Interactive tone map.
 // Overview: one bubble per family, placed at its members' average (x, y) and pushed apart so
@@ -33,7 +34,7 @@ const CATS = {
 };
 const D0 = { x0: 0.5, x1: 5.5, y0: 0.5, y1: 5.5 };
 // Meter in the same colors as the map background: the fill shows the slice of the full 1-5 gradient up to v.
-const bar = (v, k) => `<div class="bar g${k}"><i style="width:${v * 20}%;background-size:${(500 / v).toFixed(1)}% 100%"></i></div>`;
+const bar = (v, k) => `<span class="pips p${k}" role="img" aria-label="${v} / 5">${[1, 2, 3, 4, 5].map((i) => `<i${i <= v ? ' class="on"' : ""}></i>`).join("")}</span>`;
 const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2);
 const lerpD = (a, b, p) => ({ x0: a.x0 + (b.x0 - a.x0) * p, x1: a.x1 + (b.x1 - a.x1) * p, y0: a.y0 + (b.y0 - a.y0) * p, y1: a.y1 + (b.y1 - a.y1) * p });
 
@@ -114,7 +115,8 @@ export function initMap(data, { addToChain }) {
 
   // ---- layout -----------------------------------------------------------
   const ctx = document.createElement("canvas").getContext("2d");
-  const measure = (s, fs, w = 700) => { ctx.font = `${w} ${fs}px Archivo, "Noto Sans KR", sans-serif`; return ctx.measureText(s).width; };
+  // labels are measured in the map's current font (it changes with the page style)
+  const measure = (s, fs, w = 600) => { ctx.font = `${w} ${fs}px ${getComputedStyle(svg).getPropertyValue("--map-font") || "sans-serif"}`; return ctx.measureText(s).width; };
   let view = null; // { W, H, g, bubbles, zoom } for the current size and filters
   let anim = null; // { from, to, p, t0 }
 
@@ -148,38 +150,62 @@ export function initMap(data, { addToChain }) {
   }
 
   // Greedy label placement: try spots around each circle, keep the one with the least overlap.
+  // Label placement: candidate spots around each mark; greedy first pass, then a few refinement passes
+  // where every label re-picks its best spot against all the others (fixes order effects).
   function placeLabels(cs, g, others = []) {
-    const boxes = [];
     const ovl = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
-    const circ = (b, c) => ovl(b, { x: c.x - c.r, y: c.y - c.r, w: c.r * 2, h: c.r * 2 }) * 0.8;
+    const foot = (c) => ({ x: c.x - c.r, y: c.y - c.r, w: c.r * 2, h: c.r * 2 });
     const all = cs.concat(others);
-    for (const c of [...cs].sort((a, b) => b.r - a.r)) {
+    const spotsOf = (c) => {
       const { w, h } = c.lab, r = c.r, gp = 4;
-      const spots = [
+      return [
         [c.x + r + gp, c.y - h / 2], [c.x - w / 2, c.y + r + 2], [c.x - r - gp - w, c.y - h / 2], [c.x - w / 2, c.y - r - 2 - h],
         [c.x + r * 0.7, c.y + r * 0.7], [c.x - r * 0.7 - w, c.y + r * 0.7], [c.x + r * 0.7, c.y - r * 0.7 - h], [c.x - r * 0.7 - w, c.y - r * 0.7 - h],
-      ];
-      let best = null, bs = Infinity;
-      spots.forEach(([x, y], i) => {
-        const b = { x, y, w, h };
-        let s = i * 0.5;
-        for (const o of boxes) s += ovl(b, o) * 20;
-        const gap = (o) => Math.hypot(Math.max(b.x - o.x, 0, o.x - b.x - w), Math.max(b.y - o.y, 0, o.y - b.y - h)) - o.r;
-        const own = gap(c);
-        for (const o of all) if (o !== c) { s += circ(b, o); if (gap(o) < own + 3) s += 60 * h; } // reads as another circle's label
-        const out = Math.max(0, g.L - x) + Math.max(0, x + w - (g.W - g.R)) + Math.max(0, g.T - y) + Math.max(0, y + h - (g.H - g.B));
-        s += out * h * 40;
-        if (s < bs) { bs = s; best = b; }
-      });
-      boxes.push(best);
-      c.lab.x = best.x; c.lab.y = best.y; c.lab.dx = best.x - c.x; c.lab.dy = best.y - c.y;
+        [c.x - w / 2, c.y + r + 12], [c.x - w / 2, c.y - r - 12 - h], [c.x + r + 14, c.y - h / 2], [c.x - r - 14 - w, c.y - h / 2],
+      ].map(([x, y], i) => ({ x, y, w, h, i })).concat(
+        // far spots with a leader line, for crowded clusters
+        [[1, 0], [-1, 0], [0, 1], [0, -1], [0.75, 0.75], [-0.75, 0.75], [0.75, -0.75], [-0.75, -0.75]].map(([ux, uy], k) => {
+          const d = r + 24, cx = c.x + ux * d + ux * w / 2, cy = c.y + uy * d + uy * h / 2;
+          return { x: cx - w / 2, y: cy - h / 2, w, h, i: 12 + k, far: true };
+        }));
+    };
+    const score = (c, b, placed) => {
+      let s = b.far ? 500 + b.i : b.i * (b.i >= 8 ? 3 : 0.5);
+      for (const o of placed) if (o.c !== c) s += ovl(b, o.b) * 25;
+      const gap = (o) => Math.hypot(Math.max(b.x - o.x, 0, o.x - b.x - b.w), Math.max(b.y - o.y, 0, o.y - b.y - b.h)) - o.r;
+      const own = gap(c);
+      for (const o of all) if (o !== c) { s += ovl(b, foot(o)) * 12; if (!b.far && gap(o) < own + 3) s += 60 * b.h; }
+      if (b.far) { // the leader line should not cross other marks
+        const lx = Math.max(b.x, Math.min(c.x, b.x + b.w)), ly = Math.max(b.y, Math.min(c.y, b.y + b.h));
+        for (const o of all) if (o !== c) { const t = Math.max(0, Math.min(1, ((o.x - c.x) * (lx - c.x) + (o.y - c.y) * (ly - c.y)) / ((lx - c.x) ** 2 + (ly - c.y) ** 2 || 1)));
+          if (Math.hypot(c.x + t * (lx - c.x) - o.x, c.y + t * (ly - c.y) - o.y) < o.r) s += 400; }
+      }
+      const out = Math.max(0, g.L - b.x) + Math.max(0, b.x + b.w - (g.W - g.R)) + Math.max(0, g.T - b.y) + Math.max(0, b.y + b.h - (g.H - g.B));
+      return s + out * b.h * 40;
+    };
+    const placed = [];
+    for (const c of [...cs].sort((a, b) => b.r - a.r)) {
+      const best = spotsOf(c).reduce((m, b) => { const v = score(c, b, placed); return v < m.v ? { b, v } : m; }, { v: Infinity }).b;
+      placed.push({ c, b: best });
     }
+    for (let pass = 0; pass < 6; pass++) {
+      let moved = false;
+      for (const pl of placed) {
+        const cur = score(pl.c, pl.b, placed);
+        const best = spotsOf(pl.c).reduce((m, b) => { const v = score(pl.c, b, placed); return v < m.v ? { b, v } : m; }, { v: cur, b: pl.b });
+        if (best.b !== pl.b) { pl.b = best.b; moved = true; }
+      }
+      if (!moved) break;
+    }
+    for (const { c, b } of placed) { c.lab.x = b.x; c.lab.y = b.y; c.lab.dx = b.x - c.x; c.lab.dy = b.y - c.y; c.lab.far = !!b.far; }
   }
+
 
   function lines(text, fs, maxW) {
     if (measure(text, fs) <= maxW || !text.includes(" ")) return [text];
     let best = [text], bw = Infinity;
-    const words = text.split(" ");
+    // keep joiners ("·", "&") with the word before so a line never starts with one
+    const words = text.split(" ").reduce((a, w) => { if ((w === "·" || w === "&") && a.length) a[a.length - 1] += ` ${w}`; else a.push(w); return a; }, []);
     for (let i = 1; i < words.length; i++) {
       const a = words.slice(0, i).join(" "), b = words.slice(i).join(" "), w = Math.max(measure(a, fs), measure(b, fs));
       if (w < bw) { bw = w; best = [a, b]; }
@@ -195,19 +221,37 @@ export function initMap(data, { addToChain }) {
     const bubbles = fams().filter((f) => by[f.id]).map((f) => {
       const ms = by[f.id].sort((a, b) => MIDS.indexOf(a.m) - MIDS.indexOf(b.m) || a.name.localeCompare(b.name));
       const mx = ms.reduce((s, d) => s + d.x, 0) / ms.length, my = ms.reduce((s, d) => s + d.y, 0) / ms.length;
-      const r = rb + rk * Math.sqrt(ms.length), x = sx(g, D0, mx), y = sy(g, D0, my);
+      const sz = (g.sm ? 32 : 42) + Math.sqrt(ms.length) * 2, rows = Math.ceil(ms.length / 6);
+      const r = sz / 2 + 2 + rows * 3, x = sx(g, D0, mx), y = sy(g, D0, my);
       const name = famName(f.id), ln = lines(name, g.fs, (g.sm ? 84 : 150) - measure(` ${ms.length}`, g.fs, 500));
       const w = Math.max(...ln.map((l, i) => measure(l, g.fs) + (i === ln.length - 1 ? measure(` ${ms.length}`, g.fs, 500) : 0)));
-      return { id: f.id, name, ms, x, y, tx: x, ty: y, r, lab: { ln, w: w + 2, h: ln.length * g.fs * 1.18 } };
+      return { id: f.id, name, ms, sz, x, y, tx: x, ty: y, r, lab: { ln, w: w + 2, h: ln.length * g.fs * 1.18 } };
     });
-    relax(bubbles, g);
+    relax(bubbles, g, 260, 0.03, 10);
     placeLabels(bubbles, g);
+    // crowded clusters: nudge icons out from under other families' labels, then re-place
+    for (let round = 0; round < 14; round++) {
+      let hit = false;
+      for (const a of bubbles) for (const o of bubbles) {
+        if (o === a) continue;
+        const L = a.lab, ox = Math.min(L.x + L.w, o.x + o.r) - Math.max(L.x, o.x - o.r), oy = Math.min(L.y + L.h, o.y + o.r) - Math.max(L.y, o.y - o.r);
+        if (ox <= 0 || oy <= 0) continue;
+        hit = true;
+        const cx = L.x + L.w / 2, cy = L.y + L.h / 2, push = Math.min(ox, oy) / 2 + 1;
+        if (ox < oy) { const d = Math.sign(o.x - cx) || 1; o.x += d * push; a.x -= d * push; }
+        else { const d = Math.sign(o.y - cy) || 1; o.y += d * push; a.y -= d * push; }
+      }
+      if (!hit) break;
+      relax(bubbles, g, 60, 0.005, 10);
+      placeLabels(bubbles, g);
+    }
     for (const b of bubbles) { // member dots inside, sunflower pattern
-      const n = b.ms.length, dr = Math.max(2.2, Math.min(g.sm ? 4.2 : 5, (b.r - 2) / Math.sqrt(n) * 0.5));
+      // member voicing pips in rows of up to 6 under the icon
+      const n = b.ms.length, dr = g.sm ? 2.1 : 2.5, gap = dr * 2 + 2.2, per = Math.min(6, n);
       b.dr = dr;
       b.dots = b.ms.map((d, k) => {
-        const rad = n === 1 ? 0 : Math.sqrt((k + 0.5) / n) * (b.r - dr - 2.5), ang = k * 2.39996;
-        return { d, ox: Math.cos(ang) * rad, oy: Math.sin(ang) * rad };
+        const row = Math.floor(k / 6), inRow = row === Math.floor((n - 1) / 6) ? n - row * 6 : per;
+        return { d, ox: ((k % 6) - (inRow - 1) / 2) * gap, oy: b.sz / 2 - 1 + row * gap };
       });
       b.dx = ix(g, D0, b.x); b.dy = iy(g, D0, b.y); // data-space center, so zoom transitions can move it
     }
@@ -240,17 +284,26 @@ export function initMap(data, { addToChain }) {
     const k = (D0.x1 - D0.x0) / (D.x1 - D.x0); // zoom factor for bubble radii
     const X = (x) => sx(g, D, x), Y = (y) => sy(g, D, y);
     const yl = g.sm ? "ys" : "y", pw = g.W - g.R, ph = g.H - g.B;
-    // Background gradients are anchored to data values 1 and 5 (userSpaceOnUse), so a zoomed view
-    // shows only the matching slice of the full color range.
-    const gx = `x1="${X(1)}" y1="0" x2="${X(5)}" y2="0" gradientUnits="userSpaceOnUse"`, gy = `x1="0" y1="${Y(1)}" x2="0" y2="${Y(5)}" gradientUnits="userSpaceOnUse"`;
-    let o = `<defs><clipPath id="plot"><rect x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/></clipPath>
-      <linearGradient id="gx" ${gx}><stop offset="0" style="stop-color:var(--gx0)"/><stop offset="1" style="stop-color:var(--gx1)"/></linearGradient>
-      <linearGradient id="gy" ${gy}><stop offset="0" style="stop-color:var(--gy);stop-opacity:0"/><stop offset="1" style="stop-color:var(--gy);stop-opacity:1"/></linearGradient>
-      <linearGradient id="gys" ${gy}><stop offset="0" style="stop-color:var(--gy0)"/><stop offset="1" style="stop-color:var(--gy)"/></linearGradient></defs>`;
+    // Storybook frame: paper plot, an inset hairline frame, a faint axis wash, and italic
+    // quadrant captions (faded out when zoomed in) so position reads in words, not colors.
+    let o = `<defs>${ICON_DEFS}<clipPath id="plot"><rect x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/></clipPath>`
+      + `<linearGradient id="wx" gradientUnits="userSpaceOnUse" x1="${X(1)}" y1="0" x2="${X(5)}" y2="0"><stop offset="0" class="wx0"/><stop offset="1" class="wx1"/></linearGradient>`
+      + `<linearGradient id="wy" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(1)}" x2="0" y2="${Y(5)}"><stop offset="0" class="wy0"/><stop offset="1" class="wy1"/></linearGradient></defs>`;
     o += `<rect class="bg" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/>`;
-    o += `<rect class="tint tx" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}" fill="url(#gx)"/>`;
-    o += `<rect class="tint ty" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}" fill="url(#gy)"/>`;
-    o += `<rect x="${g.L}" y="${ph}" width="${pw - g.L}" height="4" fill="url(#gx)"/><rect x="${g.L - 4}" y="${g.T}" width="4" height="${ph - g.T}" fill="url(#gys)"/>`;
+    o += `<rect class="wash wx" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}" fill="url(#wx)"/><rect class="wash wy" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}" fill="url(#wy)"/>`;
+    o += `<rect class="frame" x="${g.L + 4}" y="${g.T + 4}" width="${pw - g.L - 8}" height="${ph - g.T - 8}" rx="6"/>`;
+    if (p < 0.99) {
+      const q = (txt, x, y, anchor) => `<text class="quad" x="${x}" y="${y}" text-anchor="${anchor}" opacity="${1 - p}">${esc(txt)}</text>`;
+      const ylo = t(`${st.cat}.ys.lo`), yhi = t(`${st.cat}.ys.hi`), xlo = t("x.lo"), xhi = t("x.hi");
+      // skip a caption that would collide with a family icon or label
+      const free = (txt, x, y, anchor) => {
+        const w = measure(txt, 12, 500), bx = anchor === "end" ? x - w : x, box = { x: bx - 4, y: y - 13, w: w + 8, h: 18 };
+        const hit = (a) => a.x < box.x + box.w && a.x + a.w > box.x && a.y < box.y + box.h && a.y + a.h > box.y;
+        return !bubbles.some((b) => hit({ x: b.x - b.r, y: b.y - b.r, w: b.r * 2, h: b.r * 2 }) || hit(b.lab));
+      };
+      for (const [txt, x, y, an] of [[`${xlo} · ${yhi}`, g.L + 34, g.T + 24, "start"], [`${xhi} · ${yhi}`, pw - 34, g.T + 24, "end"],
+        [`${xlo} · ${ylo}`, g.L + 34, ph - 16, "start"], [`${xhi} · ${ylo}`, pw - 34, ph - 16, "end"]]) if (free(txt, x, y, an)) o += q(txt, x, y, an);
+    }
     o += `<g clip-path="url(#plot)">`;
     for (let i = 1; i <= 5; i++) {
       o += `<line class="grid" x1="${X(i)}" y1="${g.T}" x2="${X(i)}" y2="${ph}"/><line class="grid" x1="${g.L}" y1="${Y(i)}" x2="${pw}" y2="${Y(i)}"/>`;
@@ -275,11 +328,16 @@ export function initMap(data, { addToChain }) {
         const dom = MIDS.map((m) => [m, b.ms.filter((d) => d.m === m).length]).sort((a, c) => c[1] - a[1])[0][0];
         body += `<g class="bub hit" data-fam="${b.id}" tabindex="${ob > 0.5 ? 0 : -1}" role="button" aria-label="${esc(`${b.name}, ${b.ms.length}`)}" opacity="${ob}">`
           + `<title>${esc(`${b.name} (${b.ms.length})\n${b.ms.map((d) => d.label).join(", ")}`)}</title>`
-          + `<circle class="b${on ? " on" : ""}" cx="${cx}" cy="${cy}" r="${r}" style="fill:${col(dom)};stroke:${col(dom)}"/>`
-          + b.dots.map(({ d, ox, oy }) => `<circle cx="${cx + ox * s}" cy="${cy + oy * s}" r="${b.dr * (d.id === selId ? 1.5 : 1)}" fill="${col(d.m)}"${d.id === selId ? ' class="seld"' : ""}/>`).join("")
+          + `<rect class="b${on ? " on" : ""}" x="${cx - (b.sz * s) / 2 - 5}" y="${cy - (b.sz * s) / 2 - 8}" width="${b.sz * s + 10}" height="${(b.r * 2 - 2) * s}" rx="8"/>`
+          + `<g class="ico" transform="translate(${cx - (b.sz * s) / 2},${cy - (b.sz * s) / 2 - 4}) scale(${(b.sz * s) / 48})">${icon(st.cat, b.id)}</g>`
+          + b.dots.map(({ d, ox, oy }) => `<circle cx="${cx + ox * s}" cy="${cy + oy * s}" r="${b.dr * (d.id === selId ? 1.45 : 1)}" fill="${col(d.m)}"${d.id === selId ? ' class="seld"' : ""}/>`).join("")
           + "</g>";
         if (ob > 0.15) {
           const lx = cx + b.lab.dx * s, ly = cy + b.lab.dy * s, n = b.lab.ln.length;
+          if (b.lab.far) { // leader from the icon edge to the nearest point of the label box
+            const ex = Math.max(lx, Math.min(cx, lx + b.lab.w)), ey = Math.max(ly, Math.min(cy, ly + b.lab.h)), dd = Math.hypot(ex - cx, ey - cy) || 1, rr = b.r * s;
+            labs += `<line class="lead" opacity="${ob}" x1="${cx + (ex - cx) / dd * rr}" y1="${cy + (ey - cy) / dd * rr}" x2="${ex - (ex - cx) / dd * 2}" y2="${ey - (ey - cy) / dd * 2}"/>`;
+          }
           labs += `<text class="flab" opacity="${ob}" style="font-size:${fs}px">${b.lab.ln.map((l, i) =>
             `<tspan x="${lx}" y="${ly + fs * (0.95 + i * 1.18)}">${esc(l)}${i === n - 1 ? `<tspan class="cnt"> ${b.ms.length}</tspan>` : ""}</tspan>`).join("")}</text>`;
         }
@@ -288,6 +346,13 @@ export function initMap(data, { addToChain }) {
     // zoom layer
     const z = anim ? (anim.zoomIn ? anim.toZoom : anim.fromZoom) : zoom;
     if (z && p > 0.01) {
+      const wm = g.sm ? 96 : 130, famId = (anim ? (anim.zoomIn ? st.fam : anim.fromFam) : st.fam);
+      if (famId) { // watermark in the emptiest corner
+        const cs = [[g.L + 14, g.T + 14], [pw - wm - 14, g.T + 14], [g.L + 14, ph - wm - 14], [pw - wm - 14, ph - wm - 14]];
+        const hits = ([x, y]) => z.pts.filter((q) => { const X2 = sx(g, z.D, q.d.x), Y2 = sy(g, z.D, q.d.y); return X2 > x - 20 && X2 < x + wm + 90 && Y2 > y - 20 && Y2 < y + wm + 20; }).length;
+        const [wx, wy] = cs.reduce((a, c) => (hits(c) < hits(a) ? c : a));
+        body += `<g class="wm" opacity="${0.14 * p}" transform="translate(${wx},${wy}) scale(${wm / 48})">${icon(st.cat, famId)}</g>`;
+      }
       body += `<g opacity="${p}" clip-path="url(#plot)">` + z.ctx.map((d) => `<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="2.6" fill="${col(d.m)}" opacity=".35"/>`).join("") + "</g>";
       for (const q of z.pts) {
         const cx = X(q.dx), cy = Y(q.dy), on = q.d.id === selId;
@@ -295,6 +360,8 @@ export function initMap(data, { addToChain }) {
         body += `<g class="mem hit" data-id="${q.d.id}" tabindex="${p > 0.5 ? 0 : -1}" role="button" aria-label="${esc(q.d.name)}" opacity="${p}"><title>${esc(`${q.d.name}\n${q.d.sub}`)}</title>`
           + `<circle class="tap" cx="${cx}" cy="${cy}" r="${q.r + 9}"/>`
           + `<circle cx="${cx}" cy="${cy}" r="${on ? q.r + 2.5 : q.r}" fill="${col(q.d.m)}" class="${on ? "seld" : ""}"/></g>`;
+        if (q.lab.far) { const lx = cx + q.lab.dx, ly = cy + q.lab.dy, ex = Math.max(lx, Math.min(cx, lx + q.lab.w)), ey = Math.max(ly, Math.min(cy, ly + q.lab.h)), dd = Math.hypot(ex - cx, ey - cy) || 1;
+          labs += `<line class="lead" opacity="${p}" x1="${cx + (ex - cx) / dd * (q.r + 1)}" y1="${cy + (ey - cy) / dd * (q.r + 1)}" x2="${ex - (ex - cx) / dd * 2}" y2="${ey - (ey - cy) / dd * 2}"/>`; }
         labs += `<text class="mlab${on ? " on" : ""}" x="${cx + q.lab.dx}" y="${cy + q.lab.dy + fs * 0.95}" opacity="${p}" style="font-size:${fs}px" data-id="${q.d.id}">${esc(q.d.label)}</text>`;
       }
     }
@@ -325,14 +392,14 @@ export function initMap(data, { addToChain }) {
     if (!view) return;
     if (fam && !view.bubbles.some((b) => b.id === fam)) fam = null;
     if (fam === st.fam) return;
-    const fromZoom = view.zoom, from = fromZoom ? fromZoom.D : D0;
+    const fromZoom = view.zoom, from = fromZoom ? fromZoom.D : D0, fromFam = st.fam;
     st.fam = fam;
     view = layout();
     const toZoom = view.zoom, to = toZoom ? toZoom.D : D0;
     if (toZoom && !toZoom.pts.some((q) => q.d.id === sel[st.cat])) { sel[st.cat] = toZoom.pts[0].d.id; info(); markList(); }
     crumb();
     if (reduce.matches) { anim = null; paint(); return; }
-    anim = { from, to, p: 0, t0: performance.now(), zoomIn: !!toZoom, fromZoom, toZoom };
+    anim = { from, to, p: 0, t0: performance.now(), zoomIn: !!toZoom, fromZoom, toZoom, fromFam };
     const step = (now) => {
       if (!anim) return;
       anim.p = Math.min(1, (now - anim.t0) / 480);
