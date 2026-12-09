@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { profile, gainPlan, ampSettings, buildChain, ampMaxSat, recommendCabs } from "../js/tone.js";
+import { profile, gainPlan, ampSettings, buildChain, ampMaxSat, recommendCabs, avgPos, advice } from "../js/tone.js";
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url))).items;
 const amps = load("amps.json"), drives = load("drives.json"), cabs = load("cabs.json"), guitars = load("guitars.json");
@@ -115,4 +115,16 @@ test("캐비닛 추천은 픽업 포지션에 따라 바뀌지 않는다", () =>
   const base = { guitar: tele, pedals: [], amp: byId(amps, "marshell-800"), target: "crunch", voicing: "flat" };
   const ids = (pos) => recommendCabs({ ...base, pos }, cabs).map((x) => x.cab.id).join();
   for (const pos of tele.positions) assert.equal(ids(pos), ids(tele.positions[0]));
+});
+
+test("체인 결과는 픽업 포지션과 무관하고, 튀는 포지션은 경고로 알린다", () => {
+  const tele = byId(guitars, "tele-ultra2");
+  const ctx = { guitar: tele, pedals: [], amp: byId(amps, "black-deluxe"), cab: byId(cabs, "black-dlx-1x12-b"), target: "edge", voicing: "flat" };
+  const a = buildChain({ ...ctx, pos: tele.positions[0] }), b = buildChain({ ...ctx, pos: tele.positions[2] });
+  assert.deepEqual(a.amp.knobs, b.amp.knobs);
+  assert.deepEqual(a.after, b.after);
+  // 평균 고음 +1.0이면 브릿지(평균보다 +1.0 밝음)는 +2.0 → 브릿지 경고만
+  const avg = avgPos(tele);
+  const w = advice({ guitar: tele, pos: avg, pedals: [] }, { total: 2, pedals: [], reachable: true, ampNeed: 1 }, { low: 0, mid: 0, high: 1.0 }, "edge").warn.map((x) => x.k);
+  assert.deepEqual(w, ["teleBridgeHigh"]);
 });

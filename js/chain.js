@@ -30,8 +30,8 @@ export function initChain(data) {
   function controls() {
     const g = guitar(), typeLabels = Object.fromEntries(TYPES.map((k) => [k, t(`type.${k}`)]));
     form.innerHTML = `
-      <div class="ctl"><span class="lbl">${t("c.guitar")}</span>${seg("guitar", data.guitars.map((x) => [x.id, `${tx(x.role)} · ${x.short}`]), st.guitar)}<p class="sub">${esc(g.name)} · ${esc(tx(g.spec))}</p></div>
-      <div class="ctl"><span class="lbl">${t("c.pos")}</span>${seg("pos", g.positions.map((p) => [p.id, tx(p.name)]), pos().id)}</div>
+      <div class="ctl"><span class="lbl">${t("c.guitar")}</span>${seg("guitar", data.guitars.map((x) => [x.id, `${tx(x.role)} · ${x.short}`]), st.guitar)}<p class="sub">${esc(g.name)} · ${esc(tx(g.spec))}</p>
+        <p class="sub">${esc(t("c.posnote", { n: g.positions.length }))}</p></div>
       <div class="ctl"><label for="ped0">${t("c.pedal", { n: 1 })}</label><select id="ped0" data-k="ped0">${groups(data.drives, "type", typeLabels, st.pedals[0], true)}</select></div>
       <div class="ctl"><label for="ped1">${t("c.pedal", { n: 2 })}</label><select id="ped1" data-k="ped1">${groups(data.drives, "type", typeLabels, st.pedals[1], true)}</select></div>
       <div class="ctl"><label for="amp">${t("c.amp")}</label><select id="amp" data-k="amp">${groups(data.amps, "gain", { 1: t("gain.1"), 2: t("gain.2"), 3: t("gain.3") }, st.amp, true)}</select></div>
@@ -61,7 +61,7 @@ export function initChain(data) {
     const arrow = `<div class="arrow" aria-hidden="true">→</div>`;
     const none = t("c.none");
     const ps = st.pedals.map((id, i) => { const d = find(data.drives, id); return node(t("c.pedal", { n: i + 1 }), d ? d.name : none, d && d.mid, !d); });
-    return [node(tx(c.guitar.role), `${c.guitar.short} · ${tx(c.pos.name)}`, null, false), ...ps,
+    return [node(tx(c.guitar.role), `${c.guitar.short} · ${t("c.allpos")}`, null, false), ...ps,
       node(t("c.amp"), c.amp ? c.amp.name : none, c.amp && c.amp.mid, !c.amp), node(t("c.cabNode"), c.cab ? c.cab.name : none, c.cab && c.cab.mid, !c.cab)].join(arrow);
   }
 

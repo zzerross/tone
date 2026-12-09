@@ -176,8 +176,14 @@ export function advice({ guitar, pos, pedals = [], amp }, plan, after, target) {
   const warn = [], tips = [];
   const tele = guitar && guitar.id.startsWith("tele");
   const g = tele ? "tele" : "strat";
-  if (after.high > 1.5) warn.push({ k: tele && pos && pos.id === "bridge" ? "teleBridgeHigh" : "highLeft" });
-  if (after.low > 1.5 && plan.total >= 3) warn.push({ k: "lowMud" });
+  // per-position checks against the shared settings: the brightest and the boomiest position
+  const ps = (guitar && guitar.positions) || [];
+  const dHigh = ps.length && pos ? Math.max(...ps.map((p) => p.high)) - pos.high : 0;
+  const dLow = ps.length && pos ? Math.max(...ps.map((p) => p.low)) - pos.low : 0;
+  if (after.high > 1.5) warn.push({ k: "highLeft" });
+  else if (after.high + dHigh > 1.5) warn.push({ k: tele ? "teleBridgeHigh" : "bridgeHigh" });
+  if (plan.total >= 3 && after.low > 1.5) warn.push({ k: "lowMud" });
+  else if (plan.total >= 3 && after.low + dLow > 1.5) warn.push({ k: "neckMud" });
   if (after.mid < -1.5) warn.push({ k: "midScoop" });
   if (amp && !plan.reachable) warn.push({ k: "unreachable", amp: amp.name });
   if (target === "clean" && plan.pedals.some((p) => p.sat > 1)) warn.push({ k: "cleanGain" });
@@ -190,11 +196,14 @@ export function advice({ guitar, pos, pedals = [], amp }, plan, after, target) {
     if (fit === 0) warn.push({ k: "fitBad", amp: amp.name, g });
     if (fit === 2) tips.push({ k: "fitGood", amp: amp.name, g });
   }
-  if (pos && (pos.id === "bridge-mid" || pos.id === "mid-neck")) tips.push({ k: "halfTone" });
+  if (ps.some((p) => p.id === "bridge-mid" || p.id === "mid-neck")) tips.push({ k: "halfTone" });
   return { warn, tips };
 }
 
-export function buildChain(ctx) {
+// The rig (and its settings) is shared by every pickup position, so the chain is computed for the
+// guitar as a whole: the average of its positions. Position-specific risks come back as advice.
+export function buildChain(input) {
+  const ctx = { ...input, pos: avgPos(input.guitar, input.pos) };
   const prof = profile(ctx);
   const plan = gainPlan(ctx);
   const amp = ctx.amp ? ampSettings(ctx.amp, prof.total, plan, ctx.voicing) : null;
@@ -237,8 +246,8 @@ function cabReason(base, cab, want) {
 export function avgPos(guitar, fallback) {
   const ps = guitar && guitar.positions;
   if (!ps || !ps.length) return fallback;
-  const m = (k) => ps.reduce((t, p) => t + p[k], 0) / ps.length;
-  return { low: m("low"), mid: m("mid"), high: m("high") };
+  const m = (k) => r1(ps.reduce((t, p) => t + p[k], 0) / ps.length);
+  return { id: "all", low: m("low"), mid: m("mid"), high: m("high"), out: m("out") };
 }
 
 export function recommendCabs(ctx, cabs) {
