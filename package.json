@@ -1,0 +1,9 @@
+{
+  "name": "tone",
+  "private": true,
+  "type": "module",
+  "description": "Ampero II tone map and signal chain builder",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

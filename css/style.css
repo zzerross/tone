@@ -1,0 +1,118 @@
+/* VOICE everyday tool for a player: dense, exact, calm
+   IDEA a blackface-style silver faceplate; the chain reads like a pedalboard patch sheet
+   PICTURE the tone map (map tab) and the signal flow with balance bars (chain tab)
+   COLOUR white ground, silver panel, ink; scooped blue, flat graphite, mid-push orange
+   TYPE Archivo for names and figures + Noto Sans KR for text
+   LAYOUT panel header with tabs; map + detail side by side, stacked under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#141518,#eceef1);--mute:light-dark(#5d6168,#a4a9b1);--panel:light-dark(#e3e5e8,#1d1f24);--line:light-dark(#d3d6db,#2e3138);--card:light-dark(#f6f7f8,#191b1f);--s:light-dark(#1f5fd1,#5b93f5);--f:light-dark(#5b6068,#9aa0a8);--m:light-dark(#e2560f,#ff8a4c);--warn:light-dark(#b42318,#ff7a6e);--ok:light-dark(#1f5fd1,#5b93f5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:var(--panel);border-bottom:1px solid var(--line);padding-bottom:0}
+.topin{display:flex;flex-direction:column;gap:16px}
+.top h1{font:800 clamp(32px,5vw,48px)/1.05 Archivo,"Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.top h1 span{font-weight:500;color:var(--mute);font-size:.5em;letter-spacing:0}
+.lede{margin:0;max-width:68ch;color:var(--mute)}
+.tabs{display:flex;gap:4px}
+.tabs a{text-decoration:none;padding:12px 18px;border-radius:10px 10px 0 0;font-weight:700;min-height:44px;display:inline-flex;align-items:center;border:1px solid transparent;border-bottom:0}
+.tabs a[aria-current=page]{background:var(--bg);border-color:var(--line)}
+
+/* shared controls */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.f{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;min-height:40px;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true],.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 16px;font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.fig{position:relative;min-height:clamp(340px,52vw,520px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px Archivo,"Noto Sans KR",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig svg .lab{fill:var(--ink);font-weight:700}
+.pt{cursor:pointer}
+.info{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.info h2{font:800 26px/1.1 Archivo,"Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0}
+.info .real{color:var(--mute);margin:0}
+.meter{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.fit{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.fit b{font-family:Archivo,sans-serif}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+.filtersband{padding-top:0}
+.filters{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:13px;color:var(--mute);margin-right:2px}
+#q{font-size:16px;padding:8px 12px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:min(260px,100%)}
+#count{font-size:14px;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.item{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:14px 16px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;gap:7px}
+.item.on{outline:2px solid var(--c)}
+.item h3{margin:0;font:700 17px/1.25 Archivo,"Noto Sans KR",sans-serif}
+.item .real,.item .note{margin:0;font-size:14px}
+.item .real{color:var(--mute)}
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:4px 8px;align-items:center;font-size:12.5px;color:var(--mute)}
+.empty{padding:30px 0;color:var(--mute)}
+
+/* chain */
+.flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+.node{flex:1 0 130px;border:1px solid var(--line);border-top:6px solid var(--c,var(--line));border-radius:8px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.node small{font-size:13px;color:var(--mute)}
+.node b{font:700 15px/1.25 Archivo,"Noto Sans KR",sans-serif}
+.node.off{opacity:.45;border-style:dashed}
+.arrow{flex:0 0 22px;display:grid;place-items:center;color:var(--mute)}
+.chaingrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:start}
+.controls{display:flex;flex-direction:column;gap:18px}
+.ctl label,.ctl .lbl{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.ctl select{width:100%;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.ctl .sub{font-size:13px;color:var(--mute);margin:6px 0 0}
+.result{display:flex;flex-direction:column;gap:22px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--card)}
+.panel h2{font:800 22px/1.15 Archivo,"Noto Sans KR",sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+.panel h3{font-size:16px;margin:0 0 8px}
+.bal{display:grid;grid-template-columns:3em minmax(0,1fr) 3.2em;gap:8px 10px;align-items:center;font-size:14px}
+.track{position:relative;height:22px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--mute) calc(50% - 1px),var(--mute) calc(50% + 1px),transparent calc(50% + 1px)),var(--line);border-radius:4px}
+.track i{position:absolute;top:4px;bottom:4px;border-radius:3px}
+.track .pre{background:color-mix(in srgb,var(--ink) 25%,transparent)}
+.track .post{top:8px;bottom:8px;background:var(--ink)}
+.bal .num{text-align:right;font-variant-numeric:tabular-nums;font-family:Archivo,sans-serif}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:8px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.sat{position:relative;height:18px;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:1.3fr 1.2fr 1.1fr 1.4fr}
+.sat span{border-right:2px solid var(--card);background:var(--line)}
+.satlab{display:grid;grid-template-columns:1.3fr 1.2fr 1.1fr 1.4fr;font-size:12.5px;color:var(--mute);margin-top:4px}
+.satlab span{text-align:center}
+.sat em{position:absolute;top:0;bottom:0;width:4px;background:var(--ink);font-style:normal}
+.sat strong{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--m)}
+.satnote{font-size:14px;margin:10px 0 0}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.set{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.set h3{font:700 15px/1.25 Archivo,"Noto Sans KR",sans-serif;margin:0 0 2px}
+.set small{display:block;color:var(--mute);font-size:13px;margin-bottom:8px}
+.set table{width:100%;border-collapse:collapse;font-size:14px}
+.set td{padding:4px 0;border-top:1px solid var(--line);vertical-align:top}
+.set td:nth-child(2){text-align:right;font-family:Archivo,sans-serif;font-weight:700;white-space:nowrap;padding-left:10px}
+.set td .n{display:block;font-size:12.5px;color:var(--mute)}
+.adv{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.adv.w li::marker{color:var(--warn)}
+.adv.t li::marker{color:var(--ok)}
+.foot{background:var(--panel);font-size:13px;color:var(--mute)}
+.foot p{max-width:90ch;margin:0 0 6px}
+
+@media(max-width:860px){.chaingrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}}

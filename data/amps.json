@@ -1,0 +1,1225 @@
+{
+ "meta": {
+  "source": "Hotone Ampero II Effect List, Firmware V1.4.0",
+  "note": "원본 앰프·페달 이름과 노브 목록은 Hotone 문서 기준. bright/mid/headroom/gain/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
+ },
+ "items": [
+  {
+   "id": "tweed-chap",
+   "name": "Tweed Chap",
+   "real": "Fender Tweed Champ 5F1",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "작은 박스의 거친 브레이크업. 노브는 볼륨뿐",
+   "knobs": [
+    "Volume",
+    "Output"
+   ],
+   "hq": false
+  },
+  {
+   "id": "tweed-lux",
+   "name": "Tweed Lux",
+   "real": "Fender Tweed Deluxe 5E3 (Bright CH)",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "두툼한 미드, 금방 오는 크런치",
+   "knobs": [
+    "Volume",
+    "Tone",
+    "Output"
+   ],
+   "hq": false
+  },
+  {
+   "id": "tweed-prince",
+   "name": "Tweed Prince",
+   "real": "Fender Tweed Princeton 5F2-A",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "톤 노브가 있는 작은 트위드, 따뜻함",
+   "knobs": [
+    "Volume",
+    "Tone",
+    "Output"
+   ],
+   "hq": false
+  },
+  {
+   "id": "baseman-norm",
+   "name": "Baseman Norm · Bright",
+   "real": "Fender Bassman 5F6-A",
+   "channels": [
+    "Normal (Clean)",
+    "Bright (Drive)"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "굵은 저음과 트왱. 블루스 크런치의 원형",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "black-twin",
+   "name": "Black Twin",
+   "real": "Fender '65 Twin Reverb",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 5,
+   "mid": "s",
+   "headroom": 5,
+   "gain": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "가장 크고 맑은 블랙페이스 클린",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "black-deluxe",
+   "name": "Black Deluxe · Deluxe+",
+   "real": "Fender Blackface Deluxe Reverb",
+   "channels": [
+    "Normal",
+    "Vibrato (+)"
+   ],
+   "bright": 4,
+   "mid": "s",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "볼륨을 올리면 자연스럽게 깨지는 반짝이는 클린",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "black-prince",
+   "name": "Black Prince",
+   "real": "Fender Blackface Princeton AA964",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "s",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "맑다가 일찍 깨짐. 녹음용 클린의 정석",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "black-super",
+   "name": "Black Super",
+   "real": "Fender Blackface Super Reverb AB763",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "s",
+   "headroom": 4,
+   "gain": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "4x10 블랙페이스, 단단한 고음과 저음",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "black-vibra",
+   "name": "Black Vibra",
+   "real": "Fender Blackface Vibroverb AA763",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "s",
+   "headroom": 4,
+   "gain": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "SRV 계열. 스트랫 넥·미들 픽업과 찰떡",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "brown-king-clean",
+   "name": "Brown King Clean · Drive",
+   "real": "Fender Vibro-King",
+   "channels": [
+    "FAT off (Clean)",
+    "FAT on (Drive)"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 4,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "반짝이는 클린, 터치에 반응하는 더티 크런치",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "brown-vibra",
+   "name": "Brown Vibra",
+   "real": "Fender Brownface Vibrolux 6G11",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "블랙페이스보다 따뜻하고 약간 더티",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "brown-concert",
+   "name": "Brown Concert",
+   "real": "Fender Brownface Concert 6G12",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 4,
+   "gain": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": "넉넉한 헤드룸, 밀면 부드러운 오버드라이브",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "brown-super",
+   "name": "Brown Super",
+   "real": "Fender Brownface Super 6G4",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "터치에 민감한 달콤한 브라운페이스",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "silver-twin",
+   "name": "Silver Twin",
+   "real": "Fender Silverface Twin Reverb ('70s)",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 5,
+   "mid": "s",
+   "headroom": 5,
+   "gain": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "가장 단단하고 차가운 클린, 페달 플랫폼",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "silver-master",
+   "name": "Silver Master",
+   "real": "Fender Silverface Bandmaster AB763",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "s",
+   "headroom": 4,
+   "gain": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "'펜더 톤의 성배'. 손댈 게 없는 클린",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "superb-dual-clean",
+   "name": "Superb Dual Clean · Drive",
+   "real": "Supro Dual-Tone 1624T",
+   "channels": [
+    "CH1 (Clean)",
+    "CH1+2 (Drive)"
+   ],
+   "bright": 2,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 2,
+   "tele": 2,
+   "strat": 1,
+   "note": "거칠고 어두운 60s 크런치. 텔레와 상성 최고",
+   "knobs": [
+    "Volume",
+    "Tone",
+    "Output"
+   ],
+   "hq": false
+  },
+  {
+   "id": "voxy-15-tb",
+   "name": "Voxy 15 TB",
+   "real": "VOX AC15 Top Boost",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "브리티시 인베이전 차임, 작은 AC30",
+   "knobs": [
+    "Volume",
+    "Tone Cut",
+    "Master",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "voxy-30hw-norm",
+   "name": "Voxy 30HW Norm · TB",
+   "real": "VOX AC30HW",
+   "channels": [
+    "Normal (Clean)",
+    "Top Boost (Drive)"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "어퍼 미드 '차임'. 텔레는 Tone Cut을 올려서",
+   "knobs": [
+    "Volume",
+    "Tone Cut",
+    "Master",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "hiway-103-norm",
+   "name": "Hiway 103 Norm",
+   "real": "Hiwatt DR103 (Normal)",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "f",
+   "headroom": 5,
+   "gain": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "투명하고 큰 헤드룸. 길모어 사운드",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "watchman",
+   "name": "Watchman",
+   "real": "Gibson Scout",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 2,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 1,
+   "tele": 2,
+   "strat": 1,
+   "note": "부드럽고 둥근 빈티지 클린",
+   "knobs": [
+    "Volume",
+    "Output"
+   ],
+   "hq": false
+  },
+  {
+   "id": "jazz-clean",
+   "name": "Jazz Clean",
+   "real": "Roland JC-120 (솔리드 스테이트)",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "f",
+   "headroom": 5,
+   "gain": 1,
+   "tele": 1,
+   "strat": 1,
+   "note": "가장 플랫하고 투명. 코러스와 잘 맞음",
+   "knobs": [
+    "Volume",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "emperor-clean",
+   "name": "Emperor Clean · Drive",
+   "real": "Matchless Chieftain 212",
+   "channels": [
+    "Clean",
+    "Drive"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "클래스 A 차임과 풍부한 배음",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "match-30-clean",
+   "name": "Match 30 Clean",
+   "real": "Matchless DC-30",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "AC30을 다듬은 부티크 차임",
+   "knobs": [
+    "Volume",
+    "Tone Cut",
+    "Master",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "tang-a30-clean",
+   "name": "Tang A30 Clean · Drive",
+   "real": "Orange AD30",
+   "channels": [
+    "CH1 (Clean)",
+    "CH2 (Drive)"
+   ],
+   "bright": 2,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 2,
+   "strat": 1,
+   "note": "두툼하고 어두운 미드. 텔레의 쏘는 고음을 눌러줌",
+   "knobs": [
+    "Gain",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "superstar-clean",
+   "name": "Superstar Clean · Drive",
+   "real": "Mesa/Boogie Lone Star",
+   "channels": [
+    "Clean",
+    "Drive"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 4,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "균형 잡힌 미국식 클린과 드라이브",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "glacian-clean",
+   "name": "Glacian Clean · Drive",
+   "real": "Bogner Shiva (KT88)",
+   "channels": [
+    "Clean",
+    "Drive"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 5,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "하이파이, 큰 헤드룸, 단단한 저음",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "dr-38-clean",
+   "name": "Dr. 38 Clean · Drive",
+   "real": "Dr. Z Maz 38 Sr.",
+   "channels": [
+    "Clean",
+    "Drive"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 4,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "미국 트왱과 영국 차임 사이. 페달 플랫폼",
+   "knobs": [
+    "Gain",
+    "Tone Cut",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "dr-66",
+   "name": "Dr. 66",
+   "real": "Dr. Z Route 66 (KT66)",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 2,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 2,
+   "strat": 1,
+   "note": "크리미하고 두꺼운 톤",
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "pendragon-clean",
+   "name": "Pendragon Clean · Clean+ · Drive",
+   "real": "Grindrod Pendragon PG20C",
+   "channels": [
+    "Normal",
+    "Normal + Bright",
+    "Boost (Drive)"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "따뜻한 브리티시. Clean+는 브라이트 켬",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "press-wrecker",
+   "name": "Press Wrecker",
+   "real": "Trainwreck Express",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "플렉시 계열, 손끝 반응이 극단적",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "pool-wrecker",
+   "name": "Pool Wrecker",
+   "real": "Trainwreck Liverpool",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "플렉시 크런치에 클래스 A 차임",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "hot-kitty-clean",
+   "name": "Hot Kitty Clean · Drive",
+   "real": "Bad Cat Hot Cat 30",
+   "channels": [
+    "Clean",
+    "Drive"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "영국과 미국 사이, 복잡한 미드",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Treble",
+    "Edge"
+   ],
+   "hq": false
+  },
+  {
+   "id": "soloist-100-clean",
+   "name": "Soloist 100 Clean · Crunch · Lead",
+   "real": "Soldano SLO-100",
+   "channels": [
+    "Clean",
+    "Crunch",
+    "Lead"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 3,
+   "tele": 2,
+   "strat": 2,
+   "note": "클린부터 하이게인까지 한 대로",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": true
+  },
+  {
+   "id": "dumbell-ods-1",
+   "name": "Dumbell ODS 1 · 2",
+   "real": "Dumble Overdrive Special",
+   "channels": [
+    "OD off (Clean)",
+    "OD on (Drive)"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 4,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "재즈·블루스·퓨전, 매끈한 미드 리드",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "petrus-clean",
+   "name": "Petrus Clean · Crunch · Lead HQ",
+   "real": "Mesa/Boogie JP-2C",
+   "channels": [
+    "CH1 Clean",
+    "CH2 Crunch",
+    "CH3 Lead"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 4,
+   "gain": 3,
+   "tele": 2,
+   "strat": 2,
+   "note": "아주 깨끗한 클린, 타이트한 크런치와 리드",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": true
+  },
+  {
+   "id": "marshell-blues",
+   "name": "Marshell Blues",
+   "real": "Marshall 1958 '18 Watter'",
+   "channels": [
+    "Drive"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "작고 부드러운 블루스 엔진",
+   "knobs": [
+    "Volume",
+    "Tone",
+    "Output"
+   ],
+   "hq": false
+  },
+  {
+   "id": "marshell-45",
+   "name": "Marshell 45 · 45+ · 45 Jump",
+   "real": "Marshall JTM45",
+   "channels": [
+    "Normal",
+    "High Treble (+)",
+    "Jump"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": "60s 록·블루스. Normal은 어둡고 +는 밝음",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "marshell-50",
+   "name": "Marshell 50 · 50+ · 50 Jump",
+   "real": "Marshall JMP 50",
+   "channels": [
+    "Normal",
+    "High Treble (+)",
+    "Jump"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 3,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "70s 클래식 록 크런치",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "marshell-slp",
+   "name": "Marshell SLP · SLP+ · SLP Jump",
+   "real": "Marshall Super Lead 1959 (Plexi)",
+   "channels": [
+    "Normal",
+    "Bright (+)",
+    "Jump"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 4,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "헤드룸 큰 플렉시. 크게 열어야 깨짐",
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "marshell-800",
+   "name": "Marshell 800",
+   "real": "Marshall JCM800",
+   "channels": [
+    "Drive"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "80s 브리티시 리드, 공격적인 어퍼 미드",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "marshell-900",
+   "name": "Marshell 900",
+   "real": "Marshall JCM900 4100 (CH B)",
+   "channels": [
+    "Hi Gain"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 3,
+   "tele": 1,
+   "strat": 1,
+   "note": "800보다 게인 많고 노이즈 적음",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "messe-iic",
+   "name": "Messe IIC+",
+   "real": "Mesa/Boogie Mark IIC+ (Lead)",
+   "channels": [
+    "Drive"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": "'리퀴드 리드'. V-EQ로 스쿱 가능",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "messe-iv-lead",
+   "name": "Messe IV Lead",
+   "real": "Mesa/Boogie Mark IV (Lead)",
+   "channels": [
+    "Hi Gain"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 3,
+   "tele": 1,
+   "strat": 1,
+   "note": "믹스에서 잘 들리는 미드 리드",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "fryman-b",
+   "name": "Fryman B · HB",
+   "real": "Friedman BE-100 계열",
+   "channels": [
+    "BE (Drive)",
+    "HBE (Hi Gain)"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 3,
+   "tele": 1,
+   "strat": 1,
+   "note": "핫로드 마샬, 타이트한 저음",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "boger-xt-blue",
+   "name": "Boger XT Blue · Red",
+   "real": "Bogner Ecstasy",
+   "channels": [
+    "Blue V/M (Drive)",
+    "Red V/M (Hi Gain)"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 3,
+   "tele": 1,
+   "strat": 2,
+   "note": "Blue는 크런치, Red는 리드. Plexi 모드 있음",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "hq": false
+  },
+  {
+   "id": "tang-r100",
+   "name": "Tang R100",
+   "real": "Orange Rockerverb 100",
+   "channels": [
+    "Hi Gain"
+   ],
+   "bright": 2,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 3,
+   "tele": 1,
+   "strat": 0,
+   "note": "두껍고 어두운 스토너 록",
+   "knobs": [
+    "Gain",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "eddie-51",
+   "name": "Eddie 51",
+   "real": "Peavey 5150 (Lead)",
+   "channels": [
+    "Hi Gain"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 3,
+   "tele": 0,
+   "strat": 1,
+   "note": "'브라운 메탈', 날 선 하이게인",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "engle-saga-1",
+   "name": "Engle Saga 1 · 2",
+   "real": "ENGL Savage 120 (CH4)",
+   "channels": [
+    "Contour off",
+    "Contour on (스쿱)"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 1,
+   "gain": 3,
+   "tele": 0,
+   "strat": 0,
+   "note": "모던 독일 록. 2는 컨투어로 미드가 빠짐",
+   "knobs": [
+    "Input",
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "powerengle-lead",
+   "name": "Powerengle Lead",
+   "real": "ENGL Powerball II (CH4)",
+   "channels": [
+    "Hi Gain"
+   ],
+   "bright": 3,
+   "mid": "s",
+   "headroom": 1,
+   "gain": 3,
+   "tele": 0,
+   "strat": 0,
+   "note": "모던 메탈, 아주 타이트한 저음",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "dizzle-vh",
+   "name": "Dizzle VH · VH+ (B/S)",
+   "real": "Diezel VH4 (CH3 / CH4)",
+   "channels": [
+    "VH (CH3)",
+    "VH+ (CH4)"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 1,
+   "gain": 3,
+   "tele": 0,
+   "strat": 1,
+   "note": "CH3은 단단한 하이게인, CH4는 미드 많은 리드",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "rector-dual-v",
+   "name": "Rector Dual V · M",
+   "real": "Mesa/Boogie Dual Rectifier (CH3)",
+   "channels": [
+    "Vintage",
+    "Modern"
+   ],
+   "bright": 2,
+   "mid": "s",
+   "headroom": 1,
+   "gain": 3,
+   "tele": 0,
+   "strat": 0,
+   "note": "90s 이후 헤비의 기준, 묵직한 저음",
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  }
+ ]
+}

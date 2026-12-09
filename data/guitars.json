@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "source": "Hotone Ampero II Effect List, Firmware V1.4.0",
+  "note": "원본 앰프·페달 이름과 노브 목록은 Hotone 문서 기준. bright/mid/headroom/gain/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
+ },
+ "items": [
+  {
+   "id": "tele-ultra2",
+   "name": "American Ultra II Telecaster",
+   "short": "Ultra II Tele",
+   "role": "메인",
+   "spec": "Ultra II Noiseless Vintage Tele 픽업 2개 · 알니코 5",
+   "tip": "브릿지의 날카로운 고음이 강점이자 위험 요소. 미드가 있는 앰프나 어두운 스피커와 잘 맞음",
+   "positions": [
+    {
+     "id": "bridge",
+     "name": "브릿지",
+     "low": -0.5,
+     "mid": 0.3,
+     "high": 1.5,
+     "out": 3.0
+    },
+    {
+     "id": "both",
+     "name": "브릿지+넥",
+     "low": 0.0,
+     "mid": -0.5,
+     "high": 0.5,
+     "out": 2.6
+    },
+    {
+     "id": "neck",
+     "name": "넥",
+     "low": 1.0,
+     "mid": 0.0,
+     "high": -1.0,
+     "out": 2.6
+    }
+   ]
+  },
+  {
+   "id": "strat-2005",
+   "name": "American Series Stratocaster 2005",
+   "short": "Strat 2005",
+   "role": "서브",
+   "spec": "알니코 5 싱글 3개 · 조금 더 감은 브릿지 · 노로드 톤",
+   "tip": "텔레보다 고음이 부드럽고 하프톤(2·4번)이 핵심. 블랙페이스·플렉시 계열과 잘 맞음",
+   "positions": [
+    {
+     "id": "bridge",
+     "name": "1 브릿지",
+     "low": -0.8,
+     "mid": 0.3,
+     "high": 1.3,
+     "out": 3.0
+    },
+    {
+     "id": "bridge-mid",
+     "name": "2 브릿지+미들",
+     "low": -0.3,
+     "mid": -1.0,
+     "high": 0.8,
+     "out": 2.5
+    },
+    {
+     "id": "mid",
+     "name": "3 미들",
+     "low": 0.0,
+     "mid": 0.0,
+     "high": 0.4,
+     "out": 2.5
+    },
+    {
+     "id": "mid-neck",
+     "name": "4 미들+넥",
+     "low": 0.3,
+     "mid": -1.0,
+     "high": 0.2,
+     "out": 2.4
+    },
+    {
+     "id": "neck",
+     "name": "5 넥",
+     "low": 0.8,
+     "mid": 0.0,
+     "high": -0.6,
+     "out": 2.5
+    }
+   ]
+  }
+ ]
+}

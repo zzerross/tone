@@ -1,0 +1,807 @@
+{
+ "meta": {
+  "source": "Hotone Ampero II Effect List, Firmware V1.4.0",
+  "note": "원본 앰프·페달 이름과 노브 목록은 Hotone 문서 기준. bright/mid/headroom/gain/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
+ },
+ "items": [
+  {
+   "id": "green-drive",
+   "name": "Green Drive",
+   "real": "Ibanez TS-808 Tube Screamer",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 2,
+   "tight": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": "미드 험프와 저음 정리, 하이게인 앰프 앞 부스트의 정석",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "green-9",
+   "name": "Green 9",
+   "real": "Ibanez TS-9 Tube Screamer",
+   "type": "od",
+   "bright": 4,
+   "mid": "m",
+   "gain": 2,
+   "tight": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "808보다 조금 밝고 날카로움",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "yellow-drive",
+   "name": "Yellow Drive",
+   "real": "Boss OD-1 계열 초기 오버드라이브",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 2,
+   "tight": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": "톤 노브 없는 크리미한 오버드라이브",
+   "knobs": [
+    "Gain",
+    "Volume"
+   ]
+  },
+  {
+   "id": "swarm-drive",
+   "name": "Swarm Drive",
+   "real": "Providence SOV-2 Stampede OD",
+   "type": "od",
+   "bright": 3,
+   "mid": "f",
+   "gain": 3,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "기타 본연의 소리를 지키는 내추럴 드라이브",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "super-drive",
+   "name": "Super Drive",
+   "real": "Boss SD-1 계열",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 3,
+   "tight": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": "비대칭 클리핑, 진공관 같은 오버드라이브",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "screamood",
+   "name": "Screamood",
+   "real": "TS 계열 모디파이",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 2,
+   "tight": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": "Fat·Air 스위치로 저음과 고음 추가",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Tone"
+   ]
+  },
+  {
+   "id": "dr-blues",
+   "name": "Dr. Blues",
+   "real": "Boss BD-2 (PHAT 모드 포함)",
+   "type": "od",
+   "bright": 4,
+   "mid": "f",
+   "gain": 3,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "넓은 대역의 블루스 드라이브, 터치 민감",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "force-drive",
+   "name": "Force Drive",
+   "real": "Fulltone OCD",
+   "type": "od",
+   "bright": 3,
+   "mid": "f",
+   "gain": 4,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "크랭크한 앰프 같은 강한 드라이브. HP/LP 모드",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "tube-clipper",
+   "name": "Tube Clipper",
+   "real": "B.K. Butler Tube Driver",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 3,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "'Cliffs of Dover'의 바이올린 같은 리드",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Treble"
+   ]
+  },
+  {
+   "id": "blues-butter",
+   "name": "Blues Butter",
+   "real": "Marshall Bluesbreaker",
+   "type": "od",
+   "bright": 3,
+   "mid": "f",
+   "gain": 2,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "로우게인, 투명하고 달콤함. 클린 부스트로도",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "grand-driver",
+   "name": "Grand Driver",
+   "real": "Marshall Drive Master",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 3,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "브리티시 오버드라이브 3밴드 EQ",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Middle",
+    "Treble"
+   ]
+  },
+  {
+   "id": "zen-garden",
+   "name": "Zen Garden",
+   "real": "Hermida Zendrive",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 3,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "덤블 계열의 부드러운 미드 리드",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume",
+    "Voice"
+   ]
+  },
+  {
+   "id": "direct-touch",
+   "name": "Direct Touch",
+   "real": "Barber Direct Drive",
+   "type": "od",
+   "bright": 4,
+   "mid": "f",
+   "gain": 3,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "선명한 진공관 스타일 오버드라이브",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "faun-drive",
+   "name": "Faun Drive",
+   "real": "Klon Centaur",
+   "type": "od",
+   "bright": 3,
+   "mid": "f",
+   "gain": 2,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "앰프 인 어 박스. 게인 0이면 최고의 클린 부스트",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "amore-eterno",
+   "name": "Amore Eterno",
+   "real": "Lovepedal Eternity",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 3,
+   "tight": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": "TS 계열을 넘어선 오버드라이브·클린 부스트",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "precise-attack",
+   "name": "Precise Attack",
+   "real": "Horizon Devices Precision Drive",
+   "type": "od",
+   "bright": 4,
+   "mid": "m",
+   "gain": 2,
+   "tight": 2,
+   "tele": 0,
+   "strat": 1,
+   "note": "하이게인 앰프용 타이트 부스트, 게이트 내장",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume",
+    "Attack",
+    "Gate"
+   ]
+  },
+  {
+   "id": "magic-t",
+   "name": "Magic T",
+   "real": "Paul Cochrane Timmy V2",
+   "type": "od",
+   "bright": 3,
+   "mid": "f",
+   "gain": 2,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "투명한 오버드라이브. Bass/Treble은 깎는 방향",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Treble"
+   ]
+  },
+  {
+   "id": "prince-of-drive",
+   "name": "Prince of Drive",
+   "real": "Analog.Man Prince of Tone",
+   "type": "od",
+   "bright": 3,
+   "mid": "f",
+   "gain": 2,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "투명한 오버드라이브, 3가지 모드",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "noble-drive",
+   "name": "Noble Drive",
+   "real": "Nobels ODR-1",
+   "type": "od",
+   "bright": 3,
+   "mid": "m",
+   "gain": 2,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "세션 연주자들의 내추럴 오버드라이브",
+   "knobs": [
+    "Drive",
+    "Spectrum",
+    "Level"
+   ]
+  },
+  {
+   "id": "big-pie",
+   "name": "Big Pie",
+   "real": "Electro-Harmonix Big Muff Pi",
+   "type": "fuzz",
+   "bright": 3,
+   "mid": "s",
+   "gain": 5,
+   "tight": 0,
+   "tele": 1,
+   "strat": 1,
+   "note": "서스테인 긴 퍼즈, 미드가 크게 빠짐",
+   "knobs": [
+    "Sustain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "face-fuzz",
+   "name": "Face Fuzz",
+   "real": "Dallas-Arbiter Fuzz Face (실리콘)",
+   "type": "fuzz",
+   "bright": 3,
+   "mid": "f",
+   "gain": 4,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "헨드릭스·길모어. 기타 볼륨으로 클린업",
+   "knobs": [
+    "Fuzz",
+    "Volume"
+   ]
+  },
+  {
+   "id": "bend-fuzz",
+   "name": "Bend Fuzz",
+   "real": "Sola Sound Tone Bender MkII",
+   "type": "fuzz",
+   "bright": 3,
+   "mid": "m",
+   "gain": 4,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "꿀처럼 부드러운 60s 브리티시 퍼즈",
+   "knobs": [
+    "Fuzz",
+    "Volume"
+   ]
+  },
+  {
+   "id": "face-fuzz-ge",
+   "name": "Face Fuzz Ge",
+   "real": "Dunlop Fuzz Face (게르마늄)",
+   "type": "fuzz",
+   "bright": 2,
+   "mid": "f",
+   "gain": 4,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "따뜻하고 둥근 게르마늄 퍼즈",
+   "knobs": [
+    "Fuzz",
+    "Volume"
+   ]
+  },
+  {
+   "id": "plustortion",
+   "name": "Plustortion",
+   "real": "MXR M104 Distortion+",
+   "type": "dist",
+   "bright": 3,
+   "mid": "m",
+   "gain": 3,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "게르마늄 소프트 클리핑, 랜디 로즈",
+   "knobs": [
+    "Gain",
+    "Volume"
+   ]
+  },
+  {
+   "id": "smooth-dist",
+   "name": "Smooth Dist",
+   "real": "Boss DS-1 계열",
+   "type": "dist",
+   "bright": 4,
+   "mid": "s",
+   "gain": 4,
+   "tight": 0,
+   "tele": 1,
+   "strat": 1,
+   "note": "속삭임부터 비명까지, 고전 디스토션",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "black-tail",
+   "name": "Black Tail",
+   "real": "ProCo RAT2 (LM308)",
+   "type": "dist",
+   "bright": 3,
+   "mid": "m",
+   "gain": 4,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "그런지·인디의 표준. Filter는 시계 방향이 어두움",
+   "knobs": [
+    "Gain",
+    "Filter",
+    "Volume"
+   ]
+  },
+  {
+   "id": "governor",
+   "name": "Governor",
+   "real": "Marshall The Guv'nor",
+   "type": "dist",
+   "bright": 3,
+   "mid": "m",
+   "gain": 4,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "풀로 올린 마샬 스택 소리",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Middle",
+    "Treble"
+   ]
+  },
+  {
+   "id": "shredder",
+   "name": "Shredder",
+   "real": "Marshall Shred Master",
+   "type": "dist",
+   "bright": 4,
+   "mid": "s",
+   "gain": 4,
+   "tight": 0,
+   "tele": 1,
+   "strat": 1,
+   "note": "조니 그린우드의 뒤틀린 디스토션 벽",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Contour",
+    "Treble"
+   ]
+  },
+  {
+   "id": "crunchist",
+   "name": "Crunchist",
+   "real": "MI Audio Crunch Box",
+   "type": "dist",
+   "bright": 4,
+   "mid": "m",
+   "gain": 4,
+   "tight": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "하이게인 브리티시 앰프를 박스에",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "metaland",
+   "name": "Metaland",
+   "real": "Boss MT-2 Metal Zone 계열",
+   "type": "dist",
+   "bright": 3,
+   "mid": "s",
+   "gain": 5,
+   "tight": 0,
+   "tele": 0,
+   "strat": 0,
+   "note": "극단적인 메탈 디스토션 벽",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Middle",
+    "Treble"
+   ]
+  },
+  {
+   "id": "rebel",
+   "name": "Rebel",
+   "real": "Suhr Riot",
+   "type": "dist",
+   "bright": 3,
+   "mid": "m",
+   "gain": 4,
+   "tight": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "강한 게인에도 터치 감도 유지",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume"
+   ]
+  },
+  {
+   "id": "pleximaker",
+   "name": "Pleximaker",
+   "real": "Wampler Plexitortion",
+   "type": "dist",
+   "bright": 4,
+   "mid": "m",
+   "gain": 3,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "핫로드 브리티시 리드 앰프 톤",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Middle",
+    "Treble"
+   ]
+  },
+  {
+   "id": "panama-lead",
+   "name": "Panama Lead",
+   "real": "'브라운 사운드' 앰프 스타일",
+   "type": "dist",
+   "bright": 4,
+   "mid": "m",
+   "gain": 4,
+   "tight": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": "반 헤일런 계열 브라운 리드",
+   "knobs": [
+    "Gain",
+    "Tone",
+    "Volume",
+    "Tight"
+   ]
+  },
+  {
+   "id": "fryman-dist",
+   "name": "Fryman Dist",
+   "real": "Friedman BE-OD 계열",
+   "type": "dist",
+   "bright": 4,
+   "mid": "m",
+   "gain": 4,
+   "tight": 2,
+   "tele": 1,
+   "strat": 1,
+   "note": "부티크 브리티시 하이게인 '브라운 아이'",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Treble",
+    "Presence",
+    "Tight"
+   ]
+  },
+  {
+   "id": "affinity-boost",
+   "name": "Affinity Boost",
+   "real": "Xotic AC Booster",
+   "type": "boost",
+   "bright": 3,
+   "mid": "f",
+   "gain": 2,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "앰프 소리를 키우는 넓은 대역 부스트·OD",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Treble"
+   ]
+  },
+  {
+   "id": "beefy-boost",
+   "name": "Beefy Boost",
+   "real": "Xotic BB Preamp",
+   "type": "boost",
+   "bright": 2,
+   "mid": "m",
+   "gain": 3,
+   "tight": 0,
+   "tele": 2,
+   "strat": 1,
+   "note": "굵고 약간 압축된 오버드라이브",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Treble"
+   ]
+  },
+  {
+   "id": "pristine-boost",
+   "name": "Pristine Boost",
+   "real": "Xotic RC Booster",
+   "type": "boost",
+   "bright": 3,
+   "mid": "f",
+   "gain": 1,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "투명한 클린 부스트 + 액티브 EQ",
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Treble"
+   ]
+  },
+  {
+   "id": "forest-boost",
+   "name": "Forest Boost",
+   "real": "Fortin Grind",
+   "type": "boost",
+   "bright": 3,
+   "mid": "m",
+   "gain": 1,
+   "tight": 2,
+   "tele": 0,
+   "strat": 1,
+   "note": "하이게인 앰프를 조이는 +20dB 부스트",
+   "knobs": [
+    "Gain"
+   ]
+  },
+  {
+   "id": "treble-ranger",
+   "name": "Treble Ranger",
+   "real": "Dallas Rangemaster",
+   "type": "boost",
+   "bright": 5,
+   "mid": "m",
+   "gain": 2,
+   "tight": 1,
+   "tele": 0,
+   "strat": 1,
+   "note": "60s 트레블 부스터. 어두운 앰프용",
+   "knobs": [
+    "Gain"
+   ]
+  },
+  {
+   "id": "gated-boost",
+   "name": "Gated Boost",
+   "real": "게이트 내장 메탈 부스트",
+   "type": "boost",
+   "bright": 3,
+   "mid": "f",
+   "gain": 1,
+   "tight": 2,
+   "tele": 0,
+   "strat": 0,
+   "note": "노이즈 게이트와 로우컷이 달린 부스트",
+   "knobs": [
+    "Boost",
+    "Gate",
+    "Low Cut"
+   ]
+  },
+  {
+   "id": "micro-boost",
+   "name": "Micro Boost",
+   "real": "MXR M133 Micro Amp",
+   "type": "boost",
+   "bright": 3,
+   "mid": "f",
+   "gain": 1,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "음색 변화 없이 최대 20dB",
+   "knobs": [
+    "Gain"
+   ]
+  },
+  {
+   "id": "creamy",
+   "name": "Creamy",
+   "real": "클랩턴 'Woman Tone' 시뮬레이터",
+   "type": "boost",
+   "bright": 1,
+   "mid": "m",
+   "gain": 3,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "두껍고 카주 같은 크림 시절 리드",
+   "knobs": [
+    "Gain"
+   ]
+  },
+  {
+   "id": "fet-boost",
+   "name": "FET Boost",
+   "real": "FET 벨트 클립 프리앰프",
+   "type": "boost",
+   "bright": 3,
+   "mid": "f",
+   "gain": 1,
+   "tight": 0,
+   "tele": 2,
+   "strat": 2,
+   "note": "깨끗한 볼륨 부스트 + 로우컷",
+   "knobs": [
+    "Volume",
+    "Bass",
+    "Treble"
+   ]
+  },
+  {
+   "id": "enhancer",
+   "name": "Enhancer",
+   "real": "Xotic EP Booster",
+   "type": "boost",
+   "bright": 4,
+   "mid": "f",
+   "gain": 1,
+   "tight": 0,
+   "tele": 1,
+   "strat": 2,
+   "note": "대역을 넓히는 EP-3 계열 부스트",
+   "knobs": [
+    "Gain"
+   ]
+  }
+ ]
+}
