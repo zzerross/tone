@@ -46,7 +46,7 @@ export const DICT = {
     "crumb.all": "All families", "crumb.back": "All", "crumb.tip": "Tap an icon to open a family",
     "crumb.in": "{n} of {total} shown",
     "map.aria": "Tone map",
-    "hint": "Each icon is a family of similar gear, placed at its members' average position. The dots under it show each model's midrange voicing. Tap an icon to zoom in, then tap a model for details. The faint background tint shows where you are on each axis, even when zoomed: it shifts toward the bright end and deepens toward the top.",
+    "hint": "Each icon is a family of similar gear, placed at its members' average position. The dots under it show each model's midrange voicing. Tap an icon to zoom in, then tap a model for details. The faint background tint shows where you are on each axis, even when zoomed.",
 
     "c.guitar": "Guitar", "c.pos": "Pickup position", "c.pedal": "Pedal {n}", "c.amp": "Amp", "c.cab": "Cabinet / IR",
     "c.cabNode": "Cabinet", "c.target": "Target gain", "c.voicing": "Desired mids", "c.reset": "Reset", "c.none": "None",
@@ -111,7 +111,7 @@ export const DICT = {
     "crumb.all": "전체 패밀리", "crumb.back": "전체", "crumb.tip": "아이콘을 누르면 패밀리가 펼쳐집니다",
     "crumb.in": "{total}개 중 {n}개 표시",
     "map.aria": "성향 지도",
-    "hint": "아이콘 하나가 비슷한 장비를 묶은 패밀리이고, 멤버들의 평균 위치에 놓입니다. 아래 점은 모델별 미드 성향입니다. 아이콘을 누르면 확대되고, 모델을 누르면 자세히 보입니다. 엷은 배경색은 확대해도 각 축에서의 위치를 알려 줍니다. 밝은 쪽으로 갈수록 색이 바뀌고, 위로 갈수록 짙어집니다.",
+    "hint": "아이콘 하나가 비슷한 장비를 묶은 패밀리이고, 멤버들의 평균 위치에 놓입니다. 아래 점은 모델별 미드 성향입니다. 아이콘을 누르면 확대되고, 모델을 누르면 자세히 보입니다. 엷은 배경색은 확대해도 각 축에서의 위치를 알려 줍니다.",
 
     "c.guitar": "기타", "c.pos": "픽업 포지션", "c.pedal": "페달 {n}", "c.amp": "앰프", "c.cab": "캐비닛 / IR",
     "c.cabNode": "캐비닛", "c.target": "목표 게인", "c.voicing": "원하는 미드", "c.reset": "처음 상태로", "c.none": "없음",
