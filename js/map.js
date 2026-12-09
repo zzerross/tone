@@ -25,10 +25,18 @@ const CATS = {
       meta: `${t(`mid.${d.mid}`)} · ${t(`type.${d.type}`)}` }),
   },
   cabs: {
-    kind: "cab", fit: false, flip: true,
-    groups: () => ["Guitar Cab S", "Guitar Cab L", "Celestion IR"].map((k) => [k, k.replace("Guitar ", "")]),
+    kind: "cab", fit: false, flip: true, src: "cabs", pick: (c) => c.block !== "Celestion IR",
+    groups: () => ["Guitar Cab S", "Guitar Cab L"].map((k) => [k, k.replace("Guitar ", "")]),
     norm: (c) => ({ x: c.bright, y: c.low, group: c.block, sub: `${tx(c.desc)} · ${tx(c.speaker)}`,
       chips: [c.block, c.size, t(c.open ? "chip.open" : "chip.closed")].concat(c.estimated ? [t("chip.est")] : []),
+      meta: `${t(`mid.${c.mid}`)} · ${c.size}` }),
+  },
+  // Celestion IRs share cabs.json (and its families and icons) but get their own map.
+  irs: {
+    kind: "cab", fit: false, flip: true, src: "cabs", icons: "cabs", pick: (c) => c.block === "Celestion IR",
+    groups: () => ["1x12", "2x12", "4x12"].map((k) => [k, k]),
+    norm: (c) => ({ x: c.bright, y: c.low, group: c.size, sub: `${tx(c.desc)} · ${tx(c.speaker)}`,
+      chips: [c.size, t(c.open ? "chip.open" : "chip.closed")],
       meta: `${t(`mid.${c.mid}`)} · ${c.size}` }),
   },
 };
@@ -43,16 +51,17 @@ export function initMap(data, { addToChain }) {
   const svg = $("map"), fig = $("fig");
   const saved = store.get("tone.map.v1", {});
   const st = { cat: saved.cat in CATS ? saved.cat : "amps", mid: "all", group: "all", fit: "all", q: "", fam: null };
-  const sel = { amps: "black-deluxe", drives: "faun-drive", cabs: "v30-2x12" };
+  const sel = { amps: "black-deluxe", drives: "faun-drive", cabs: "black-1x12", irs: "v30-2x12" };
   let items = {};
   function build() {
     for (const k of Object.keys(CATS)) {
-      items[k] = data[k].map((r) => ({ id: r.id, name: r.name, label: r.name.split(" · ")[0], fam: r.family, m: r.mid,
+      const c = CATS[k];
+      items[k] = data[c.src || k].filter(c.pick || (() => true)).map((r) => ({ id: r.id, name: r.name, label: r.name.split(" · ")[0], fam: r.family, m: r.mid,
         note: tx(r.note), ...CATS[k].norm(r) }));
     }
   }
   const cur = () => items[st.cat];
-  const fams = () => data.families[st.cat];
+  const fams = () => { const c = CATS[st.cat]; return data.families[c.src || st.cat].filter((f) => items[st.cat].some((d) => d.fam === f.id)); };
   const famName = (id) => tx(fams().find((f) => f.id === id));
   const ok = (d) => (st.mid === "all" || d.m === st.mid) && (st.group === "all" || d.group === st.group)
     && (st.fit === "all" || (st.fit === "t" ? d.tele === 2 : d.strat === 2))
@@ -346,7 +355,7 @@ export function initMap(data, { addToChain }) {
         body += `<g class="bub hit" data-fam="${b.id}" tabindex="${ob > 0.5 ? 0 : -1}" role="button" aria-label="${esc(`${b.name}, ${b.ms.length}`)}" opacity="${ob}">`
           + `<title>${esc(`${b.name} (${b.ms.length})\n${b.ms.map((d) => d.label).join(", ")}`)}</title>`
           + `<rect class="b${on ? " on" : ""}" x="${cx - (b.sz * s) / 2 - 5}" y="${cy - (b.sz * s) / 2 - 8}" width="${b.sz * s + 10}" height="${(b.r * 2 - 2) * s}" rx="8"/>`
-          + `<g class="ico" transform="translate(${cx - (b.sz * s) / 2},${cy - (b.sz * s) / 2 - 4}) scale(${(b.sz * s) / 48})">${icon(st.cat, b.id)}</g>`
+          + `<g class="ico" transform="translate(${cx - (b.sz * s) / 2},${cy - (b.sz * s) / 2 - 4}) scale(${(b.sz * s) / 48})">${icon(CATS[st.cat].icons || st.cat, b.id)}</g>`
           + b.dots.map(({ d, ox, oy }) => `<circle cx="${cx + ox * s}" cy="${cy + oy * s}" r="${b.dr * (d.id === selId ? 1.45 : 1)}" fill="${col(d.m)}" class="v-${d.m}${d.id === selId ? " seld" : ""}"/>`).join("")
           + "</g>";
         if (ob > 0.15) {
@@ -368,7 +377,7 @@ export function initMap(data, { addToChain }) {
         const cs = [[g.L + 14, g.T + 14], [pw - wm - 14, g.T + 14], [g.L + 14, ph - wm - 14], [pw - wm - 14, ph - wm - 14]];
         const hits = ([x, y]) => z.pts.filter((q) => { const X2 = sx(g, z.D, q.d.x), Y2 = sy(g, z.D, q.d.y); return X2 > x - 20 && X2 < x + wm + 90 && Y2 > y - 20 && Y2 < y + wm + 20; }).length;
         const [wx, wy] = cs.reduce((a, c) => (hits(c) < hits(a) ? c : a));
-        body += `<g class="wm" opacity="${0.14 * p}" transform="translate(${wx},${wy}) scale(${wm / 48})">${icon(st.cat, famId)}</g>`;
+        body += `<g class="wm" opacity="${0.14 * p}" transform="translate(${wx},${wy}) scale(${wm / 48})">${icon(CATS[st.cat].icons || st.cat, famId)}</g>`;
       }
       body += `<g opacity="${p}" clip-path="url(#plot)">` + z.ctx.map((d) => `<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="2.6" fill="${col(d.m)}" class="v-${d.m}" opacity=".35"/>`).join("") + "</g>";
       for (const q of z.pts) {
