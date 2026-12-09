@@ -27,7 +27,7 @@ Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도�
 index.html        뼈대. 탭 2개: #map 성향 지도, #chain 체인 빌더 (hash 라우팅)
 css/style.css     전체 스타일
 js/app.js         JSON 로드, 탭 라우팅, 지도 → 체인 연결
-js/map.js         카테고리(CATS: amps/drives/cabs)별 축·필터·정규화, SVG 산점도, 목록
+js/map.js         카테고리(CATS: amps/drives/cabs)별 축·필터·정규화, SVG 지도(칸마다 점+이름 줄, 칸 크기는 내용에 맞춰 가변), 목록
 js/chain.js       체인 빌더 폼과 결과 패널. 상태는 localStorage "tone.chain.v1"
 js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain
 js/util.js        esc, 라벨 상수, localStorage 래퍼
@@ -75,7 +75,6 @@ python3 scripts/screenshot.py    # 서버가 8000에서 떠 있을 때. Playwrig
 
 ## 다음 할 일 (사용자 요청 후보)
 
-- 성향 지도에서 점 옆에 이름을 바로 표시 (지금은 필터 결과가 12개 이하이거나 선택한 점만 표시). 점이 많은 칸에서 라벨이 겹치지 않게 처리해야 한다.
 - 모듈레이션, 딜레이, 리버브 블록 추가
 - 체인을 프리셋처럼 저장하고 링크로 공유 (hash는 `#map`, `#chain`만 쓰고 있음)
 - 실제로 들어 본 결과로 성향 값 보정

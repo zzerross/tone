@@ -78,37 +78,76 @@ export function initMap(data, { addToChain }) {
     $("add").onclick = () => addToChain(c.kind, d.id);
   }
 
+  // 칸마다 항목을 "점 + 이름" 줄로 쌓는다. 칸이 넓으면 여러 열로 나누고,
+  // 가장 붐비는 칸이 들어가도록 가로줄(y값)마다 높이를 따로 정해 지도 전체 높이를 늘린다.
+  const fig = $("fig"), ctx = document.createElement("canvas").getContext("2d");
+  const fit = (s, w) => {
+    if (ctx.measureText(s).width <= w) return s;
+    let n = s.length;
+    while (n > 1 && ctx.measureText(s.slice(0, n) + "…").width > w) n--;
+    return s.slice(0, n).trimEnd() + "…";
+  };
   function draw() {
-    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
-    const c = CATS[st.cat], sm = W < 520, L = sm ? 26 : 44, R = 8, T = 10, B = sm ? 30 : 40;
-    const cw = (W - L - R) / 5, ch = (H - T - B) / 5, all = cur(), vis = all.filter(ok);
+    const W = svg.clientWidth; if (!W) return;
+    const c = CATS[st.cat], sm = W < 520, L = sm ? 22 : 44, R = 4, T = 6, B = sm ? 30 : 40;
+    const fs = sm ? 10.5 : 12.5, lh = sm ? 15 : 18, r = sm ? 3.5 : 4.5, pad = sm ? 6 : 10, colMin = 112;
+    ctx.font = `700 ${fs}px Archivo, "Noto Sans KR", sans-serif`;
+    const all = cur(), cells = {};
+    all.forEach((d) => (cells[`${d.x}_${d.y}`] ??= []).push(d));
+    Object.values(cells).forEach((a) => a.sort((p, q) => p.name.localeCompare(q.name)));
+    const nm = (d) => d.name.split(" · ")[0]; // 채널 목록은 빼고 원본 이름만. 전체 이름은 title과 상세에
+    // 세로줄(x값) 너비: 빈 줄은 좁게. 나머지는 최소 너비를 준 뒤, 항목이 많은 줄부터 이름이 다 들어갈 때까지 넓힌다.
+    const lead = pad / 2 + r * 2 + 6, xs = [1, 2, 3, 4, 5];
+    const want = xs.map((x) => Math.max(0, ...all.filter((d) => d.x === x).map((d) => ctx.measureText(nm(d)).width + lead)));
+    const wt = xs.map((x, i) => want[i] * Math.sqrt(all.filter((d) => d.x === x).length));
+    const xw = want.map((v) => (v ? Math.min(v, sm ? 44 : 90) : sm ? 18 : 56));
+    let rest = W - L - R - xw.reduce((s, v) => s + v, 0);
+    for (let guard = 0; rest > 0.5 && guard < 10; guard++) {
+      const act = xs.map((_, i) => i).filter((i) => xw[i] < want[i]);
+      if (!act.length) break;
+      const tw = act.reduce((s, i) => s + wt[i], 0), r0 = rest;
+      act.forEach((i) => { const add = Math.min(want[i] - xw[i], r0 * wt[i] / tw); xw[i] += add; rest -= add; });
+    }
+    if (rest > 0.5) { const tw = want.reduce((s, v) => s + v, 0); xw.forEach((_, i) => (xw[i] += rest * want[i] / tw)); }
+    const xl = [L];
+    xw.forEach((v, i) => xl.push(xl[i] + v));
+    const colsAt = want.map((v, i) => (sm || !v ? 1 : Math.max(1, Math.floor(xw[i] / Math.max(colMin, v)))));
+    // 가로줄 높이: y=5(위)부터 1(아래)
+    const band = [5, 4, 3, 2, 1].map((y) => {
+      let rows = 0;
+      for (let x = 1; x <= 5; x++) rows = Math.max(rows, Math.ceil((cells[`${x}_${y}`]?.length || 0) / colsAt[x - 1]));
+      return Math.max(sm ? 36 : 52, rows * lh + pad * 2);
+    });
+    const minH = parseFloat(getComputedStyle(fig).minHeight) || 0, need = T + B + band.reduce((s, v) => s + v, 0);
+    if (need < minH) band.forEach((v, i) => (band[i] = v + (minH - need) / 5));
+    const H = Math.max(need, minH), top = [T];
+    band.forEach((v, i) => top.push(top[i] + v));
+    fig.style.height = `${H}px`;
+
     let o = "";
-    for (let i = 0; i <= 5; i++) o += `<line x1="${L + i * cw}" y1="${T}" x2="${L + i * cw}" y2="${H - B}" stroke="var(--line)"/><line x1="${L}" y1="${T + i * ch}" x2="${W - R}" y2="${T + i * ch}" stroke="var(--line)"/>`;
+    for (let i = 0; i <= 5; i++) o += `<line x1="${xl[i]}" y1="${T}" x2="${xl[i]}" y2="${H - B}" stroke="var(--line)"/><line x1="${L}" y1="${top[i]}" x2="${W - R}" y2="${top[i]}" stroke="var(--line)"/>`;
     o += `<text x="${L}" y="${H - B + 20}">← 어두움</text><text x="${W - R}" y="${H - B + 20}" text-anchor="end">밝음 →</text>`;
     const yl = sm ? c.yShort : c.y;
-    o += `<text transform="translate(${L - 10},${H - B}) rotate(-90)">${yl[0]}</text><text transform="translate(${L - 10},${T}) rotate(-90)" text-anchor="end">${yl[1]}</text>`;
-    const cells = {}, pos = {};
-    all.forEach((d) => (cells[`${d.x}_${d.y}`] ??= []).push(d));
-    Object.values(cells).forEach((a) => {
-      const n = a.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
-      a.forEach((d, k) => { pos[d.id] = [L + (d.x - 1) * cw + cw * ((k % cols) + 0.5) / cols, T + (5 - d.y) * ch + ch * (Math.floor(k / cols) + 0.5) / rows]; });
-    });
-    const maxIn = Math.max(...Object.values(cells).map((a) => Math.ceil(Math.sqrt(a.length))));
-    const r = Math.max(4, Math.min(9, Math.min(cw, ch) / (maxIn * 2.6)));
-    const lab = vis.length <= 12;
-    for (const d of all) {
-      const [x, y] = pos[d.id], v = ok(d), on = d.id === sel[st.cat];
-      o += `<circle class="pt" data-id="${d.id}" cx="${x}" cy="${y}" r="${on ? r + 3 : r}" fill="${col(d.m)}" opacity="${v ? 1 : 0.13}" stroke="${on ? "var(--ink)" : "var(--bg)"}" stroke-width="${on ? 3 : 1.5}"><title>${esc(d.name)}</title></circle>`;
+    o += `<text transform="translate(${L - 8},${H - B}) rotate(-90)">${esc(yl[0])}</text><text transform="translate(${L - 8},${T}) rotate(-90)" text-anchor="end">${esc(yl[1])}</text>`;
+    let hi = "", pts = "", labs = "";
+    for (const a of Object.values(cells)) {
+      const cols = colsAt[a[0].x - 1], colW = xw[a[0].x - 1] / cols, rows = Math.ceil(a.length / cols), bi = 5 - a[0].y;
+      const y0 = top[bi] + (band[bi] - rows * lh) / 2;
+      a.forEach((d, k) => {
+        const x = xl[d.x - 1] + (k % cols) * colW, y = y0 + Math.floor(k / cols) * lh + lh / 2;
+        const v = ok(d), on = d.id === sel[st.cat], op = v ? 1 : 0.18, tx = x + pad / 2 + r * 2 + 4;
+        if (on) hi = `<rect x="${x + 1}" y="${y - lh / 2}" width="${colW - 2}" height="${lh}" rx="3" fill="var(--panel)" stroke="var(--ink)"/>`;
+        pts += `<g class="pt" data-id="${d.id}" opacity="${op}"><title>${esc(d.name)}</title><rect x="${x}" y="${y - lh / 2}" width="${colW}" height="${lh}" fill="transparent"/>`
+          + `<circle cx="${x + pad / 2 + r}" cy="${y}" r="${r}" fill="${col(d.m)}"/></g>`;
+        labs += `<text class="lab${v ? "" : " dim"}" x="${tx}" y="${y + fs * 0.36}" opacity="${op}">${esc(fit(nm(d), x + colW - tx - 2))}</text>`;
+      });
     }
-    for (const d of all) {
-      if (!(ok(d) && (lab || d.id === sel[st.cat]))) continue;
-      const [x, y] = pos[d.id], nm = d.name.split(" · ")[0], right = x < W * 0.62;
-      o += `<text class="lab" x="${right ? x + r + 5 : x - r - 5}" y="${y + 4}" text-anchor="${right ? "start" : "end"}">${esc(sm && nm.length > 14 ? nm.slice(0, 13) + "…" : nm)}</text>`;
-    }
-    svg.innerHTML = o;
+    svg.style.setProperty("--fs", `${fs}px`);
+    svg.innerHTML = o + hi + pts + labs;
   }
-  const ro = new ResizeObserver(draw);
-  ro.observe(svg);
+  let lastW = 0;
+  new ResizeObserver(() => { if (svg.clientWidth !== lastW) { lastW = svg.clientWidth; draw(); } }).observe(fig);
+  document.fonts?.ready.then(draw);
   svg.addEventListener("click", (e) => { const p = e.target.closest(".pt"); if (p) pick(p.dataset.id); });
 
   function list() {
