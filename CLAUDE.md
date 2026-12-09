@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도와 시그널 체인 빌더가 있다. 사용자와는 **한국어**로 대화하고, UI 문구도 한국어로 쓴다.
+Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도와 시그널 체인 빌더가 있다. 사용자와는 **한국어**로 대화한다. UI는 **영어가 기본**이고 헤더의 EN/한국어 스위치로 한국어를 고를 수 있다(localStorage "tone.lang"). 문구를 추가하면 두 언어를 모두 넣는다.
 
 - 배포: GitHub Pages, `main` 브랜치 루트 → https://zzerross.github.io/tone/
 - 사용자는 주로 휴대폰으로 확인한다. 모바일(390px) 화면이 1순위다.
@@ -19,6 +19,8 @@ Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도�
 - **데이터와 로직을 분리한다.** 장비 정보는 `data/*.json`, 계산은 `js/tone.js`(DOM 없는 순수 함수), 화면은 `js/map.js`·`js/chain.js`에 둔다.
 - **출처를 구분한다.** 모델 이름, 원본 장비, 노브 목록(`knobs`)은 Hotone의 *Ampero II Effect List (Firmware V1.4.0)* PDF에서 옮긴 사실이다. `bright`, `mid`, `headroom`, `gain`, `tight`, `low`, `tele`, `strat`와 추천 노브 값은 원본 장비의 평판을 바탕으로 한 **주관적 추정**이다. UI와 문서에서 이 구분을 지운다거나 측정값처럼 쓰지 않는다.
 - 노브 추천은 해당 모델의 `knobs`에 있는 노브만 낸다. Ampero II 노브 범위는 0~100으로 가정한다(미확인).
+- **문구는 `js/i18n.js`의 `DICT.en`/`DICT.ko`에.** HTML 정적 문구는 `data-i18n`(텍스트)·`data-i18n-aria`(aria-label) 속성으로 넣는다. `js/tone.js`는 문자열 대신 키를 돌려준다(노브 메모 `n.*`, 값 `v.*`, 경고·팁 `adv.*`, 게인 단계 `sat.*`).
+- 데이터의 설명 문구(`note`, `desc`, `speaker`, 일부 `real`, 기타의 `role`·`spec`·`tip`·포지션 이름)는 `{ "en": ..., "ko": ... }` 객체이고 화면에선 `tx()`로 고른다. 모델 이름·노브 이름은 영어 문자열 그대로.
 - 라이트/다크 테마 모두 읽혀야 한다. CSS 변수는 `css/style.css`의 `:root`에 있다.
 
 ## 구조
@@ -26,8 +28,11 @@ Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도�
 ```
 index.html        뼈대. 탭 2개: #map 성향 지도, #chain 체인 빌더 (hash 라우팅)
 css/style.css     전체 스타일
-js/app.js         JSON 로드, 탭 라우팅, 지도 → 체인 연결
-js/map.js         카테고리(CATS: amps/drives/cabs)별 축·필터·정규화, SVG 지도(칸마다 점+이름 줄, 칸 크기는 내용에 맞춰 가변), 목록
+js/app.js         JSON 로드, 탭 라우팅, 언어 전환, 지도 → 체인 연결
+js/i18n.js        lang, setLang, t(key, vars), tx(값), DICT(en/ko)
+js/map.js         인터랙티브 지도. 전체 보기: 패밀리 버블(멤버 평균 위치, 겹치지 않게 밀어냄, 안쪽 점 = 멤버 미드 색).
+                  버블을 누르면 축이 그 패밀리 범위로 확대되는 애니메이션과 함께 모델별 점+이름. 라벨은 겹침을 피해 그리디 배치.
+                  상단 미드 성향 칩은 해당 성향만 남김. 아래 목록은 패밀리별로 묶임
 js/chain.js       체인 빌더 폼과 결과 패널. 상태는 localStorage "tone.chain.v1"
 js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain
 js/util.js        esc, 라벨 상수, localStorage 래퍼
@@ -53,6 +58,7 @@ JSON 파일이 원본이다. 생성 스크립트는 없으니 직접 고친다. 
 | `low` | 캐비닛 저음 1~5 (크기 기준, 오픈 백이면 1 낮춤) |
 | `tele`, `strat` | 0 비추천, 1 조정하면 좋음, 2 잘 맞음 |
 | `knobs` | Ampero II 문서상의 노브 이름. 주 채널 기준 |
+| `family` | 패밀리 id. 각 JSON의 `meta.families`(`{id, en, ko}`, 순서 = 목록 순서)에 정의. 앰프는 계보, 드라이브는 회로 계열, 캐비닛은 스피커 계열(미표기는 브랜드)로 묶음. 이것도 주관적 분류 |
 
 지도 색: 스쿱드 `--s` 파랑, 플랫 `--f` 회색, 미드 강조 `--m` 주황.
 

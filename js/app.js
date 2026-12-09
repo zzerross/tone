@@ -1,18 +1,28 @@
 import { initMap } from "./map.js";
 import { initChain } from "./chain.js";
+import { lang, setLang, t } from "./i18n.js";
+
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  document.querySelectorAll(".langs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+}
 
 const load = (f) => fetch(`data/${f}`).then((r) => {
   if (!r.ok) throw new Error(`${f}: ${r.status}`);
   return r.json();
-}).then((j) => j.items);
+});
 
 async function start() {
+  applyStatic();
   let data;
   try {
     const [amps, drives, cabs, guitars] = await Promise.all(["amps.json", "drives.json", "cabs.json", "guitars.json"].map(load));
-    data = { amps, drives, cabs, guitars };
+    data = { amps: amps.items, drives: drives.items, cabs: cabs.items, guitars: guitars.items,
+      families: { amps: amps.meta.families, drives: drives.meta.families, cabs: cabs.meta.families } };
   } catch (e) {
-    document.querySelector("main").innerHTML = `<div class="band"><div class="wrap"><p>데이터를 불러오지 못했습니다. 파일을 직접 열었다면 로컬 서버로 열어 주세요 (README 참고).</p></div></div>`;
+    document.querySelector("main").innerHTML = `<div class="band"><div class="wrap"><p>${t("load.fail")}</p></div></div>`;
     console.error(e);
     return;
   }
@@ -32,6 +42,14 @@ async function start() {
     });
     if (tab === "map") map.redraw(); else chain.render();
   }
+  document.querySelector(".langs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-lang]");
+    if (!b || b.dataset.lang === lang) return;
+    setLang(b.dataset.lang);
+    applyStatic();
+    map.relabel();
+    chain.relabel();
+  });
   addEventListener("hashchange", route);
   route();
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,13 +12,16 @@
 <body>
 <header class="top band">
   <div class="wrap topin">
+    <div class="langs" role="group" data-i18n-aria="lang">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="ko" lang="ko">한국어</button>
+    </div>
     <div>
       <h1>Tone Map <span>for Ampero II</span></h1>
-      <p class="lede">앰프 51대, 드라이브 44개, 캐비닛 80개를 성향 지도에 올렸습니다. 지도에서 고르고, 체인을 짜서 시작 세팅을 받아 보세요.</p>
+      <p class="lede" data-i18n="lede"></p>
     </div>
-    <nav class="tabs" aria-label="화면">
-      <a href="#map" data-tab="map">성향 지도</a>
-      <a href="#chain" data-tab="chain">체인 빌더</a>
+    <nav class="tabs" data-i18n-aria="nav">
+      <a href="#map" data-tab="map" data-i18n="tab.map"></a>
+      <a href="#chain" data-tab="chain" data-i18n="tab.chain"></a>
     </nav>
   </div>
 </header>
@@ -26,29 +29,30 @@
 <main>
   <section id="view-map" class="view" hidden>
     <div class="band"><div class="wrap">
-      <div class="seg" id="cats" role="group" aria-label="카테고리"></div>
-      <div class="key">
-        <span><i class="dot" style="background:var(--s)"></i>스쿱드 (미드가 빠짐)</span>
-        <span><i class="dot" style="background:var(--f)"></i>플랫 · 하이파이</span>
-        <span><i class="dot" style="background:var(--m)"></i>미드 강조</span>
+      <div class="mapbar">
+        <div class="seg" id="cats" role="group" data-i18n-aria="cats"></div>
+        <div class="seg voices" id="voices" role="group" data-i18n-aria="voice"></div>
       </div>
       <div class="mapgrid">
-        <div class="fig" id="fig"><svg id="map" role="img" aria-label="성향 지도"></svg></div>
+        <div class="figwrap">
+          <div class="crumb" id="crumb"></div>
+          <div class="fig" id="fig"><svg id="map" role="img" data-i18n-aria="map.aria"></svg></div>
+        </div>
         <aside class="info" id="info" aria-live="polite"></aside>
       </div>
-      <p class="hint">이름이나 점을 누르면 자세히 보이고, 체인에 바로 넣을 수 있습니다. 칸이 좁으면 이름이 줄어 보이니 전체 이름은 상세 정보와 아래 목록에서 확인하세요.</p>
+      <p class="hint" data-i18n="hint"></p>
     </div></div>
     <div class="band filtersband">
       <div class="wrap">
         <div class="filters" id="filters"></div>
-        <div class="list" id="list"></div>
+        <div id="list"></div>
       </div>
     </div>
   </section>
 
   <section id="view-chain" class="view" hidden>
     <div class="band"><div class="wrap">
-      <div class="flow" id="flow" aria-label="시그널 체인"></div>
+      <div class="flow" id="flow" data-i18n-aria="c.flow"></div>
       <div class="chaingrid">
         <form class="controls" id="controls" autocomplete="off"></form>
         <div class="result" id="result"></div>
@@ -58,7 +62,7 @@
 </main>
 
 <footer class="band foot"><div class="wrap">
-  <p>모델 이름, 원본 장비, 노브 목록은 Hotone Ampero II Effect List(펌웨어 1.4.0) 기준입니다. 밝기, 미드, 헤드룸, 게인, 기타 궁합과 추천 노브 값은 원본 장비의 일반적인 평판을 바탕으로 한 주관적 추정이며 측정값이 아닙니다. 귀로 확인하며 조정하세요.</p>
+  <p data-i18n="foot"></p>
   <p><a href="https://github.com/zzerross/tone">github.com/zzerross/tone</a></p>
 </div></footer>
 

@@ -1,12 +1,78 @@
 {
  "meta": {
   "source": "Hotone Ampero II Effect List, Firmware V1.4.0",
-  "note": "원본 앰프·페달 이름과 노브 목록은 Hotone 문서 기준. bright/mid/headroom/gain/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
+  "note": {
+   "en": "Model names, original gear and knob lists follow the Hotone document. bright/mid/headroom/gain/tele/strat values are subjective ratings (1-5) based on the original gear's general reputation, not measurements.",
+   "ko": "원본 앰프·페달 이름과 노브 목록은 Hotone 문서 기준. bright/mid/headroom/gain/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
+  },
+  "families": [
+   {
+    "id": "tweed",
+    "en": "Fender Tweed",
+    "ko": "펜더 트위드"
+   },
+   {
+    "id": "brownface",
+    "en": "Fender Brownface",
+    "ko": "펜더 브라운페이스"
+   },
+   {
+    "id": "blackface",
+    "en": "Fender Blackface",
+    "ko": "펜더 블랙페이스"
+   },
+   {
+    "id": "classa",
+    "en": "Vox & Class A",
+    "ko": "복스 · 클래스 A"
+   },
+   {
+    "id": "marshall",
+    "en": "Marshall",
+    "ko": "마샬"
+   },
+   {
+    "id": "hotbrit",
+    "en": "Hot-rod British",
+    "ko": "핫로드 브리티시"
+   },
+   {
+    "id": "boutique",
+    "en": "Boutique Touch",
+    "ko": "부티크 터치"
+   },
+   {
+    "id": "mesa",
+    "en": "Mesa/Boogie",
+    "ko": "메사 부기"
+   },
+   {
+    "id": "modern",
+    "en": "Modern High Gain",
+    "ko": "모던 하이게인"
+   },
+   {
+    "id": "orange",
+    "en": "Orange",
+    "ko": "오렌지"
+   },
+   {
+    "id": "smallus",
+    "en": "Vintage US Combo",
+    "ko": "빈티지 미국 콤보"
+   },
+   {
+    "id": "bigclean",
+    "en": "Big Clean",
+    "ko": "빅 클린"
+   }
+  ]
  },
  "items": [
   {
    "id": "tweed-chap",
    "name": "Tweed Chap",
+   "family": "tweed",
    "real": "Fender Tweed Champ 5F1",
    "channels": [
     "Clean"
@@ -17,7 +83,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "작은 박스의 거친 브레이크업. 노브는 볼륨뿐",
+   "note": {
+    "en": "Raw breakup from a tiny box. Volume is the only knob",
+    "ko": "작은 박스의 거친 브레이크업. 노브는 볼륨뿐"
+   },
    "knobs": [
     "Volume",
     "Output"
@@ -27,6 +96,7 @@
   {
    "id": "tweed-lux",
    "name": "Tweed Lux",
+   "family": "tweed",
    "real": "Fender Tweed Deluxe 5E3 (Bright CH)",
    "channels": [
     "Clean"
@@ -37,7 +107,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "두툼한 미드, 금방 오는 크런치",
+   "note": {
+    "en": "Thick mids, crunch arrives early",
+    "ko": "두툼한 미드, 금방 오는 크런치"
+   },
    "knobs": [
     "Volume",
     "Tone",
@@ -48,6 +121,7 @@
   {
    "id": "tweed-prince",
    "name": "Tweed Prince",
+   "family": "tweed",
    "real": "Fender Tweed Princeton 5F2-A",
    "channels": [
     "Clean"
@@ -58,7 +132,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "톤 노브가 있는 작은 트위드, 따뜻함",
+   "note": {
+    "en": "Small tweed with a tone knob, warm",
+    "ko": "톤 노브가 있는 작은 트위드, 따뜻함"
+   },
    "knobs": [
     "Volume",
     "Tone",
@@ -69,6 +146,7 @@
   {
    "id": "baseman-norm",
    "name": "Baseman Norm · Bright",
+   "family": "tweed",
    "real": "Fender Bassman 5F6-A",
    "channels": [
     "Normal (Clean)",
@@ -80,7 +158,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "굵은 저음과 트왱. 블루스 크런치의 원형",
+   "note": {
+    "en": "Big lows and twang. The original blues crunch",
+    "ko": "굵은 저음과 트왱. 블루스 크런치의 원형"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -94,6 +175,7 @@
   {
    "id": "black-twin",
    "name": "Black Twin",
+   "family": "blackface",
    "real": "Fender '65 Twin Reverb",
    "channels": [
     "Clean"
@@ -104,7 +186,10 @@
    "gain": 1,
    "tele": 1,
    "strat": 2,
-   "note": "가장 크고 맑은 블랙페이스 클린",
+   "note": {
+    "en": "The biggest, clearest blackface clean",
+    "ko": "가장 크고 맑은 블랙페이스 클린"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -118,6 +203,7 @@
   {
    "id": "black-deluxe",
    "name": "Black Deluxe · Deluxe+",
+   "family": "blackface",
    "real": "Fender Blackface Deluxe Reverb",
    "channels": [
     "Normal",
@@ -129,7 +215,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "볼륨을 올리면 자연스럽게 깨지는 반짝이는 클린",
+   "note": {
+    "en": "Sparkly clean that breaks up naturally as you turn it up",
+    "ko": "볼륨을 올리면 자연스럽게 깨지는 반짝이는 클린"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -141,6 +230,7 @@
   {
    "id": "black-prince",
    "name": "Black Prince",
+   "family": "blackface",
    "real": "Fender Blackface Princeton AA964",
    "channels": [
     "Clean"
@@ -151,7 +241,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "맑다가 일찍 깨짐. 녹음용 클린의 정석",
+   "note": {
+    "en": "Clear, then breaks up early. The classic studio clean",
+    "ko": "맑다가 일찍 깨짐. 녹음용 클린의 정석"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -163,6 +256,7 @@
   {
    "id": "black-super",
    "name": "Black Super",
+   "family": "blackface",
    "real": "Fender Blackface Super Reverb AB763",
    "channels": [
     "Clean"
@@ -173,7 +267,10 @@
    "gain": 1,
    "tele": 1,
    "strat": 2,
-   "note": "4x10 블랙페이스, 단단한 고음과 저음",
+   "note": {
+    "en": "4x10 blackface, firm highs and lows",
+    "ko": "4x10 블랙페이스, 단단한 고음과 저음"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -187,6 +284,7 @@
   {
    "id": "black-vibra",
    "name": "Black Vibra",
+   "family": "blackface",
    "real": "Fender Blackface Vibroverb AA763",
    "channels": [
     "Clean"
@@ -197,7 +295,10 @@
    "gain": 1,
    "tele": 1,
    "strat": 2,
-   "note": "SRV 계열. 스트랫 넥·미들 픽업과 찰떡",
+   "note": {
+    "en": "SRV territory. A perfect match for Strat neck and middle pickups",
+    "ko": "SRV 계열. 스트랫 넥·미들 픽업과 찰떡"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -210,6 +311,7 @@
   {
    "id": "brown-king-clean",
    "name": "Brown King Clean · Drive",
+   "family": "brownface",
    "real": "Fender Vibro-King",
    "channels": [
     "FAT off (Clean)",
@@ -221,7 +323,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "반짝이는 클린, 터치에 반응하는 더티 크런치",
+   "note": {
+    "en": "Sparkly clean, touch-sensitive dirty crunch",
+    "ko": "반짝이는 클린, 터치에 반응하는 더티 크런치"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -234,6 +339,7 @@
   {
    "id": "brown-vibra",
    "name": "Brown Vibra",
+   "family": "brownface",
    "real": "Fender Brownface Vibrolux 6G11",
    "channels": [
     "Clean"
@@ -244,7 +350,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "블랙페이스보다 따뜻하고 약간 더티",
+   "note": {
+    "en": "Warmer and a little dirtier than blackface",
+    "ko": "블랙페이스보다 따뜻하고 약간 더티"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -256,6 +365,7 @@
   {
    "id": "brown-concert",
    "name": "Brown Concert",
+   "family": "brownface",
    "real": "Fender Brownface Concert 6G12",
    "channels": [
     "Clean"
@@ -266,7 +376,10 @@
    "gain": 1,
    "tele": 2,
    "strat": 2,
-   "note": "넉넉한 헤드룸, 밀면 부드러운 오버드라이브",
+   "note": {
+    "en": "Plenty of headroom, smooth overdrive when pushed",
+    "ko": "넉넉한 헤드룸, 밀면 부드러운 오버드라이브"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -279,6 +392,7 @@
   {
    "id": "brown-super",
    "name": "Brown Super",
+   "family": "brownface",
    "real": "Fender Brownface Super 6G4",
    "channels": [
     "Clean"
@@ -289,7 +403,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "터치에 민감한 달콤한 브라운페이스",
+   "note": {
+    "en": "Sweet, touch-sensitive brownface",
+    "ko": "터치에 민감한 달콤한 브라운페이스"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -302,6 +419,7 @@
   {
    "id": "silver-twin",
    "name": "Silver Twin",
+   "family": "blackface",
    "real": "Fender Silverface Twin Reverb ('70s)",
    "channels": [
     "Clean"
@@ -312,7 +430,10 @@
    "gain": 1,
    "tele": 1,
    "strat": 2,
-   "note": "가장 단단하고 차가운 클린, 페달 플랫폼",
+   "note": {
+    "en": "The firmest, coldest clean. A pedal platform",
+    "ko": "가장 단단하고 차가운 클린, 페달 플랫폼"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -325,6 +446,7 @@
   {
    "id": "silver-master",
    "name": "Silver Master",
+   "family": "blackface",
    "real": "Fender Silverface Bandmaster AB763",
    "channels": [
     "Clean"
@@ -335,7 +457,10 @@
    "gain": 1,
    "tele": 1,
    "strat": 2,
-   "note": "'펜더 톤의 성배'. 손댈 게 없는 클린",
+   "note": {
+    "en": "'The holy grail of Fender tone'. A clean that needs nothing",
+    "ko": "'펜더 톤의 성배'. 손댈 게 없는 클린"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -348,6 +473,7 @@
   {
    "id": "superb-dual-clean",
    "name": "Superb Dual Clean · Drive",
+   "family": "smallus",
    "real": "Supro Dual-Tone 1624T",
    "channels": [
     "CH1 (Clean)",
@@ -359,7 +485,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 1,
-   "note": "거칠고 어두운 60s 크런치. 텔레와 상성 최고",
+   "note": {
+    "en": "Rough, dark '60s crunch. A top match for Tele",
+    "ko": "거칠고 어두운 60s 크런치. 텔레와 상성 최고"
+   },
    "knobs": [
     "Volume",
     "Tone",
@@ -370,6 +499,7 @@
   {
    "id": "voxy-15-tb",
    "name": "Voxy 15 TB",
+   "family": "classa",
    "real": "VOX AC15 Top Boost",
    "channels": [
     "Clean"
@@ -380,7 +510,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "브리티시 인베이전 차임, 작은 AC30",
+   "note": {
+    "en": "British Invasion chime, a small AC30",
+    "ko": "브리티시 인베이전 차임, 작은 AC30"
+   },
    "knobs": [
     "Volume",
     "Tone Cut",
@@ -393,6 +526,7 @@
   {
    "id": "voxy-30hw-norm",
    "name": "Voxy 30HW Norm · TB",
+   "family": "classa",
    "real": "VOX AC30HW",
    "channels": [
     "Normal (Clean)",
@@ -404,7 +538,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "어퍼 미드 '차임'. 텔레는 Tone Cut을 올려서",
+   "note": {
+    "en": "Upper-mid 'chime'. With a Tele, raise Tone Cut",
+    "ko": "어퍼 미드 '차임'. 텔레는 Tone Cut을 올려서"
+   },
    "knobs": [
     "Volume",
     "Tone Cut",
@@ -417,6 +554,7 @@
   {
    "id": "hiway-103-norm",
    "name": "Hiway 103 Norm",
+   "family": "bigclean",
    "real": "Hiwatt DR103 (Normal)",
    "channels": [
     "Clean"
@@ -427,7 +565,10 @@
    "gain": 1,
    "tele": 1,
    "strat": 2,
-   "note": "투명하고 큰 헤드룸. 길모어 사운드",
+   "note": {
+    "en": "Transparent with huge headroom. The Gilmour sound",
+    "ko": "투명하고 큰 헤드룸. 길모어 사운드"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -441,6 +582,7 @@
   {
    "id": "watchman",
    "name": "Watchman",
+   "family": "smallus",
    "real": "Gibson Scout",
    "channels": [
     "Clean"
@@ -451,7 +593,10 @@
    "gain": 1,
    "tele": 2,
    "strat": 1,
-   "note": "부드럽고 둥근 빈티지 클린",
+   "note": {
+    "en": "Soft, round vintage clean",
+    "ko": "부드럽고 둥근 빈티지 클린"
+   },
    "knobs": [
     "Volume",
     "Output"
@@ -461,7 +606,11 @@
   {
    "id": "jazz-clean",
    "name": "Jazz Clean",
-   "real": "Roland JC-120 (솔리드 스테이트)",
+   "family": "bigclean",
+   "real": {
+    "en": "Roland JC-120 (solid state)",
+    "ko": "Roland JC-120 (솔리드 스테이트)"
+   },
    "channels": [
     "Clean"
    ],
@@ -471,7 +620,10 @@
    "gain": 1,
    "tele": 1,
    "strat": 1,
-   "note": "가장 플랫하고 투명. 코러스와 잘 맞음",
+   "note": {
+    "en": "The flattest and most transparent. Great with chorus",
+    "ko": "가장 플랫하고 투명. 코러스와 잘 맞음"
+   },
    "knobs": [
     "Volume",
     "Bass",
@@ -484,6 +636,7 @@
   {
    "id": "emperor-clean",
    "name": "Emperor Clean · Drive",
+   "family": "classa",
    "real": "Matchless Chieftain 212",
    "channels": [
     "Clean",
@@ -495,7 +648,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "클래스 A 차임과 풍부한 배음",
+   "note": {
+    "en": "Class A chime and rich harmonics",
+    "ko": "클래스 A 차임과 풍부한 배음"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -509,6 +665,7 @@
   {
    "id": "match-30-clean",
    "name": "Match 30 Clean",
+   "family": "classa",
    "real": "Matchless DC-30",
    "channels": [
     "Clean"
@@ -519,7 +676,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "AC30을 다듬은 부티크 차임",
+   "note": {
+    "en": "Boutique chime, a refined AC30",
+    "ko": "AC30을 다듬은 부티크 차임"
+   },
    "knobs": [
     "Volume",
     "Tone Cut",
@@ -532,6 +692,7 @@
   {
    "id": "tang-a30-clean",
    "name": "Tang A30 Clean · Drive",
+   "family": "orange",
    "real": "Orange AD30",
    "channels": [
     "CH1 (Clean)",
@@ -543,7 +704,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 1,
-   "note": "두툼하고 어두운 미드. 텔레의 쏘는 고음을 눌러줌",
+   "note": {
+    "en": "Thick, dark mids. Tames a Tele's piercing highs",
+    "ko": "두툼하고 어두운 미드. 텔레의 쏘는 고음을 눌러줌"
+   },
    "knobs": [
     "Gain",
     "Master",
@@ -556,6 +720,7 @@
   {
    "id": "superstar-clean",
    "name": "Superstar Clean · Drive",
+   "family": "mesa",
    "real": "Mesa/Boogie Lone Star",
    "channels": [
     "Clean",
@@ -567,7 +732,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "균형 잡힌 미국식 클린과 드라이브",
+   "note": {
+    "en": "Balanced American clean and drive",
+    "ko": "균형 잡힌 미국식 클린과 드라이브"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -581,6 +749,7 @@
   {
    "id": "glacian-clean",
    "name": "Glacian Clean · Drive",
+   "family": "hotbrit",
    "real": "Bogner Shiva (KT88)",
    "channels": [
     "Clean",
@@ -592,7 +761,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "하이파이, 큰 헤드룸, 단단한 저음",
+   "note": {
+    "en": "Hi-fi, big headroom, firm lows",
+    "ko": "하이파이, 큰 헤드룸, 단단한 저음"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -606,6 +778,7 @@
   {
    "id": "dr-38-clean",
    "name": "Dr. 38 Clean · Drive",
+   "family": "boutique",
    "real": "Dr. Z Maz 38 Sr.",
    "channels": [
     "Clean",
@@ -617,7 +790,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "미국 트왱과 영국 차임 사이. 페달 플랫폼",
+   "note": {
+    "en": "Between American twang and British chime. A pedal platform",
+    "ko": "미국 트왱과 영국 차임 사이. 페달 플랫폼"
+   },
    "knobs": [
     "Gain",
     "Tone Cut",
@@ -631,6 +807,7 @@
   {
    "id": "dr-66",
    "name": "Dr. 66",
+   "family": "boutique",
    "real": "Dr. Z Route 66 (KT66)",
    "channels": [
     "Clean"
@@ -641,7 +818,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 1,
-   "note": "크리미하고 두꺼운 톤",
+   "note": {
+    "en": "Creamy, thick tone",
+    "ko": "크리미하고 두꺼운 톤"
+   },
    "knobs": [
     "Volume",
     "Output",
@@ -653,6 +833,7 @@
   {
    "id": "pendragon-clean",
    "name": "Pendragon Clean · Clean+ · Drive",
+   "family": "boutique",
    "real": "Grindrod Pendragon PG20C",
    "channels": [
     "Normal",
@@ -665,7 +846,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "따뜻한 브리티시. Clean+는 브라이트 켬",
+   "note": {
+    "en": "Warm British. Clean+ has bright on",
+    "ko": "따뜻한 브리티시. Clean+는 브라이트 켬"
+   },
    "knobs": [
     "Gain",
     "Volume",
@@ -678,6 +862,7 @@
   {
    "id": "press-wrecker",
    "name": "Press Wrecker",
+   "family": "boutique",
    "real": "Trainwreck Express",
    "channels": [
     "Clean"
@@ -688,7 +873,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "플렉시 계열, 손끝 반응이 극단적",
+   "note": {
+    "en": "Plexi-style, extremely responsive to your fingers",
+    "ko": "플렉시 계열, 손끝 반응이 극단적"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -703,6 +891,7 @@
   {
    "id": "pool-wrecker",
    "name": "Pool Wrecker",
+   "family": "boutique",
    "real": "Trainwreck Liverpool",
    "channels": [
     "Clean"
@@ -713,7 +902,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "플렉시 크런치에 클래스 A 차임",
+   "note": {
+    "en": "Plexi crunch with Class A chime",
+    "ko": "플렉시 크런치에 클래스 A 차임"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -728,6 +920,7 @@
   {
    "id": "hot-kitty-clean",
    "name": "Hot Kitty Clean · Drive",
+   "family": "classa",
    "real": "Bad Cat Hot Cat 30",
    "channels": [
     "Clean",
@@ -739,7 +932,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "영국과 미국 사이, 복잡한 미드",
+   "note": {
+    "en": "Between British and American, complex mids",
+    "ko": "영국과 미국 사이, 복잡한 미드"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -753,6 +949,7 @@
   {
    "id": "soloist-100-clean",
    "name": "Soloist 100 Clean · Crunch · Lead",
+   "family": "hotbrit",
    "real": "Soldano SLO-100",
    "channels": [
     "Clean",
@@ -765,7 +962,10 @@
    "gain": 3,
    "tele": 2,
    "strat": 2,
-   "note": "클린부터 하이게인까지 한 대로",
+   "note": {
+    "en": "Clean to high gain in one amp",
+    "ko": "클린부터 하이게인까지 한 대로"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -779,6 +979,7 @@
   {
    "id": "dumbell-ods-1",
    "name": "Dumbell ODS 1 · 2",
+   "family": "boutique",
    "real": "Dumble Overdrive Special",
    "channels": [
     "OD off (Clean)",
@@ -790,7 +991,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "재즈·블루스·퓨전, 매끈한 미드 리드",
+   "note": {
+    "en": "Jazz, blues, fusion. Smooth mid-rich lead",
+    "ko": "재즈·블루스·퓨전, 매끈한 미드 리드"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -805,6 +1009,7 @@
   {
    "id": "petrus-clean",
    "name": "Petrus Clean · Crunch · Lead HQ",
+   "family": "mesa",
    "real": "Mesa/Boogie JP-2C",
    "channels": [
     "CH1 Clean",
@@ -817,7 +1022,10 @@
    "gain": 3,
    "tele": 2,
    "strat": 2,
-   "note": "아주 깨끗한 클린, 타이트한 크런치와 리드",
+   "note": {
+    "en": "Very clean cleans, tight crunch and lead",
+    "ko": "아주 깨끗한 클린, 타이트한 크런치와 리드"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -831,6 +1039,7 @@
   {
    "id": "marshell-blues",
    "name": "Marshell Blues",
+   "family": "marshall",
    "real": "Marshall 1958 '18 Watter'",
    "channels": [
     "Drive"
@@ -841,7 +1050,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "작고 부드러운 블루스 엔진",
+   "note": {
+    "en": "Small, smooth blues engine",
+    "ko": "작고 부드러운 블루스 엔진"
+   },
    "knobs": [
     "Volume",
     "Tone",
@@ -852,6 +1064,7 @@
   {
    "id": "marshell-45",
    "name": "Marshell 45 · 45+ · 45 Jump",
+   "family": "marshall",
    "real": "Marshall JTM45",
    "channels": [
     "Normal",
@@ -864,7 +1077,10 @@
    "gain": 2,
    "tele": 2,
    "strat": 2,
-   "note": "60s 록·블루스. Normal은 어둡고 +는 밝음",
+   "note": {
+    "en": "'60s rock and blues. Normal is dark, + is bright",
+    "ko": "60s 록·블루스. Normal은 어둡고 +는 밝음"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -878,6 +1094,7 @@
   {
    "id": "marshell-50",
    "name": "Marshell 50 · 50+ · 50 Jump",
+   "family": "marshall",
    "real": "Marshall JMP 50",
    "channels": [
     "Normal",
@@ -890,7 +1107,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "70s 클래식 록 크런치",
+   "note": {
+    "en": "'70s classic rock crunch",
+    "ko": "70s 클래식 록 크런치"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -904,6 +1124,7 @@
   {
    "id": "marshell-slp",
    "name": "Marshell SLP · SLP+ · SLP Jump",
+   "family": "marshall",
    "real": "Marshall Super Lead 1959 (Plexi)",
    "channels": [
     "Normal",
@@ -916,7 +1137,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "헤드룸 큰 플렉시. 크게 열어야 깨짐",
+   "note": {
+    "en": "High-headroom Plexi. Breaks up only when cranked",
+    "ko": "헤드룸 큰 플렉시. 크게 열어야 깨짐"
+   },
    "knobs": [
     "Volume",
     "Presence",
@@ -930,6 +1154,7 @@
   {
    "id": "marshell-800",
    "name": "Marshell 800",
+   "family": "marshall",
    "real": "Marshall JCM800",
    "channels": [
     "Drive"
@@ -940,7 +1165,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "80s 브리티시 리드, 공격적인 어퍼 미드",
+   "note": {
+    "en": "'80s British lead, aggressive upper mids",
+    "ko": "80s 브리티시 리드, 공격적인 어퍼 미드"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -954,6 +1182,7 @@
   {
    "id": "marshell-900",
    "name": "Marshell 900",
+   "family": "marshall",
    "real": "Marshall JCM900 4100 (CH B)",
    "channels": [
     "Hi Gain"
@@ -964,7 +1193,10 @@
    "gain": 3,
    "tele": 1,
    "strat": 1,
-   "note": "800보다 게인 많고 노이즈 적음",
+   "note": {
+    "en": "More gain and less noise than the 800",
+    "ko": "800보다 게인 많고 노이즈 적음"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -978,6 +1210,7 @@
   {
    "id": "messe-iic",
    "name": "Messe IIC+",
+   "family": "mesa",
    "real": "Mesa/Boogie Mark IIC+ (Lead)",
    "channels": [
     "Drive"
@@ -988,7 +1221,10 @@
    "gain": 2,
    "tele": 1,
    "strat": 2,
-   "note": "'리퀴드 리드'. V-EQ로 스쿱 가능",
+   "note": {
+    "en": "'Liquid lead'. Can scoop with the V-EQ",
+    "ko": "'리퀴드 리드'. V-EQ로 스쿱 가능"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -1002,6 +1238,7 @@
   {
    "id": "messe-iv-lead",
    "name": "Messe IV Lead",
+   "family": "mesa",
    "real": "Mesa/Boogie Mark IV (Lead)",
    "channels": [
     "Hi Gain"
@@ -1012,7 +1249,10 @@
    "gain": 3,
    "tele": 1,
    "strat": 1,
-   "note": "믹스에서 잘 들리는 미드 리드",
+   "note": {
+    "en": "Mid-rich lead that cuts through a mix",
+    "ko": "믹스에서 잘 들리는 미드 리드"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -1026,7 +1266,11 @@
   {
    "id": "fryman-b",
    "name": "Fryman B · HB",
-   "real": "Friedman BE-100 계열",
+   "family": "hotbrit",
+   "real": {
+    "en": "Friedman BE-100 style",
+    "ko": "Friedman BE-100 계열"
+   },
    "channels": [
     "BE (Drive)",
     "HBE (Hi Gain)"
@@ -1037,7 +1281,10 @@
    "gain": 3,
    "tele": 1,
    "strat": 1,
-   "note": "핫로드 마샬, 타이트한 저음",
+   "note": {
+    "en": "Hot-rodded Marshall, tight lows",
+    "ko": "핫로드 마샬, 타이트한 저음"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -1051,6 +1298,7 @@
   {
    "id": "boger-xt-blue",
    "name": "Boger XT Blue · Red",
+   "family": "hotbrit",
    "real": "Bogner Ecstasy",
    "channels": [
     "Blue V/M (Drive)",
@@ -1062,7 +1310,10 @@
    "gain": 3,
    "tele": 1,
    "strat": 2,
-   "note": "Blue는 크런치, Red는 리드. Plexi 모드 있음",
+   "note": {
+    "en": "Blue is crunch, Red is lead. Has a Plexi mode",
+    "ko": "Blue는 크런치, Red는 리드. Plexi 모드 있음"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -1077,6 +1328,7 @@
   {
    "id": "tang-r100",
    "name": "Tang R100",
+   "family": "orange",
    "real": "Orange Rockerverb 100",
    "channels": [
     "Hi Gain"
@@ -1087,7 +1339,10 @@
    "gain": 3,
    "tele": 1,
    "strat": 0,
-   "note": "두껍고 어두운 스토너 록",
+   "note": {
+    "en": "Thick, dark stoner rock",
+    "ko": "두껍고 어두운 스토너 록"
+   },
    "knobs": [
     "Gain",
     "Master",
@@ -1100,6 +1355,7 @@
   {
    "id": "eddie-51",
    "name": "Eddie 51",
+   "family": "modern",
    "real": "Peavey 5150 (Lead)",
    "channels": [
     "Hi Gain"
@@ -1110,7 +1366,10 @@
    "gain": 3,
    "tele": 0,
    "strat": 1,
-   "note": "'브라운 메탈', 날 선 하이게인",
+   "note": {
+    "en": "'Brown metal', edgy high gain",
+    "ko": "'브라운 메탈', 날 선 하이게인"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -1124,10 +1383,14 @@
   {
    "id": "engle-saga-1",
    "name": "Engle Saga 1 · 2",
+   "family": "modern",
    "real": "ENGL Savage 120 (CH4)",
    "channels": [
     "Contour off",
-    "Contour on (스쿱)"
+    {
+     "en": "Contour on (scooped)",
+     "ko": "Contour on (스쿱)"
+    }
    ],
    "bright": 3,
    "mid": "f",
@@ -1135,7 +1398,10 @@
    "gain": 3,
    "tele": 0,
    "strat": 0,
-   "note": "모던 독일 록. 2는 컨투어로 미드가 빠짐",
+   "note": {
+    "en": "Modern German rock. 2 scoops the mids with contour",
+    "ko": "모던 독일 록. 2는 컨투어로 미드가 빠짐"
+   },
    "knobs": [
     "Input",
     "Gain",
@@ -1150,6 +1416,7 @@
   {
    "id": "powerengle-lead",
    "name": "Powerengle Lead",
+   "family": "modern",
    "real": "ENGL Powerball II (CH4)",
    "channels": [
     "Hi Gain"
@@ -1160,7 +1427,10 @@
    "gain": 3,
    "tele": 0,
    "strat": 0,
-   "note": "모던 메탈, 아주 타이트한 저음",
+   "note": {
+    "en": "Modern metal, very tight lows",
+    "ko": "모던 메탈, 아주 타이트한 저음"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -1174,6 +1444,7 @@
   {
    "id": "dizzle-vh",
    "name": "Dizzle VH · VH+ (B/S)",
+   "family": "modern",
    "real": "Diezel VH4 (CH3 / CH4)",
    "channels": [
     "VH (CH3)",
@@ -1185,7 +1456,10 @@
    "gain": 3,
    "tele": 0,
    "strat": 1,
-   "note": "CH3은 단단한 하이게인, CH4는 미드 많은 리드",
+   "note": {
+    "en": "CH3 is firm high gain, CH4 is a mid-heavy lead",
+    "ko": "CH3은 단단한 하이게인, CH4는 미드 많은 리드"
+   },
    "knobs": [
     "Gain",
     "Presence",
@@ -1199,6 +1473,7 @@
   {
    "id": "rector-dual-v",
    "name": "Rector Dual V · M",
+   "family": "mesa",
    "real": "Mesa/Boogie Dual Rectifier (CH3)",
    "channels": [
     "Vintage",
@@ -1210,7 +1485,10 @@
    "gain": 3,
    "tele": 0,
    "strat": 0,
-   "note": "90s 이후 헤비의 기준, 묵직한 저음",
+   "note": {
+    "en": "The heavy benchmark since the '90s, weighty lows",
+    "ko": "90s 이후 헤비의 기준, 묵직한 저음"
+   },
    "knobs": [
     "Gain",
     "Presence",

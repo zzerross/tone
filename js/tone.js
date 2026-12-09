@@ -1,20 +1,21 @@
-// 톤 계산 모델. DOM에 의존하지 않는 순수 함수만 둔다 (node:test로 테스트).
-// 모든 값은 감으로 정한 휴리스틱이다. 실제 소리를 측정한 값이 아니다.
+// Tone model. Pure functions only, no DOM (tested with node:test).
+// Every number is a hand-tuned heuristic, not a measurement of real sound.
+// Text comes back as i18n keys (knob notes "n.*", values "v.*", advice "adv.*"); the UI translates them.
 
 export const MID = { s: -1.5, f: 0, m: 1.5 };
 export const VOICING = { flat: 0, mid: 1.2, scoop: -1.2 };
 export const TARGETS = {
-  clean: { label: "클린", need: 0.8 },
-  edge: { label: "엣지 오브 브레이크업", need: 2.0 },
-  crunch: { label: "크런치", need: 3.0 },
-  lead: { label: "리드 · 하이게인", need: 4.3 },
+  clean: { need: 0.8 },
+  edge: { need: 2.0 },
+  crunch: { need: 3.0 },
+  lead: { need: 4.3 },
 };
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const r5 = (v) => Math.round(v / 5) * 5;
 const r1 = (v) => Math.round(v * 10) / 10;
 
-// ---- 주파수 밸런스 ----------------------------------------------------
+// ---- frequency balance ----------------------------------------------------
 
 export function guitarPart(pos) {
   return { low: pos.low, mid: pos.mid, high: pos.high };
@@ -43,7 +44,7 @@ export function cabPart(c) {
 
 export function profile({ pos, pedals = [], amp, cab }) {
   const parts = [];
-  if (pos) parts.push({ label: "기타", ...guitarPart(pos) });
+  if (pos) parts.push({ label: "guitar", ...guitarPart(pos) });
   pedals.forEach((d) => parts.push({ label: d.name, ...pedalPart(d) }));
   if (amp) parts.push({ label: amp.name, ...ampPart(amp) });
   if (cab) parts.push({ label: cab.name, ...cabPart(cab) });
@@ -53,7 +54,7 @@ export function profile({ pos, pedals = [], amp, cab }) {
   return { parts, total };
 }
 
-// ---- 게인 배분 --------------------------------------------------------
+// ---- gain staging --------------------------------------------------------
 
 export function ampMaxSat(a) {
   return 1 + (5 - a.headroom) * 0.6 + (a.gain - 1) * 1.2;
@@ -73,10 +74,10 @@ export function pedalSat(d, knob) {
 }
 
 export function satLabel(s) {
-  if (s < 1.3) return "클린";
-  if (s < 2.5) return "엣지";
-  if (s < 3.6) return "크런치";
-  return "리드 · 하이게인";
+  if (s < 1.3) return "clean";
+  if (s < 2.5) return "edge";
+  if (s < 3.6) return "crunch";
+  return "lead";
 }
 
 export function gainPlan({ pos, pedals = [], amp, target = "crunch" }) {
@@ -103,7 +104,7 @@ export function gainPlan({ pos, pedals = [], amp, target = "crunch" }) {
   };
 }
 
-// ---- 추천 세팅 --------------------------------------------------------
+// ---- suggested settings --------------------------------------------------------
 
 const GAIN_NAMES = ["Gain", "Drive", "Sustain", "Fuzz", "Boost"];
 
@@ -115,17 +116,17 @@ export function ampSettings(amp, total, plan, voicing = "flat") {
   const comp = { low: 0, mid: 0, high: 0 };
   for (const n of amp.knobs) {
     let v, note = "";
-    if (n === gainName) { v = plan.ampKnob; note = "목표 게인에 맞춘 값"; }
-    else if (n === "Input") { v = 50; note = "입력 감도, 기본값에서 시작"; }
+    if (n === gainName) { v = plan.ampKnob; note = "gainTarget"; }
+    else if (n === "Input") { v = 50; note = "input"; }
     else if (n === "Bass") { v = clamp(r5(50 - total.low * 8), 10, 90); comp.low += (50 - v) / 8; }
     else if (n === "Middle") { v = clamp(r5(50 + (vt - total.mid) * 7), 10, 90); comp.mid += (v - 50) / 7; }
     else if (n === "Treble") { v = clamp(r5(50 - total.high * (has("Presence") ? 6 : 8)), 10, 90); comp.high += (50 - v) / 8; }
     else if (n === "Presence") { v = clamp(r5(50 - total.high * 3), 10, 90); comp.high += ((50 - v) / 8) * 0.5; }
     else if (n === "Tone") { v = clamp(r5(50 - total.high * 8), 10, 90); comp.high += (50 - v) / 8; }
-    else if (n === "Tone Cut") { v = clamp(r5(30 + total.high * 12), 0, 90); comp.high += (v - 30) / 12; note = "올릴수록 고음이 깎임"; }
+    else if (n === "Tone Cut") { v = clamp(r5(30 + total.high * 12), 0, 90); comp.high += (v - 30) / 12; note = "toneCut"; }
     else if (n === "Edge") { v = clamp(r5(50 - total.high * 6), 10, 90); comp.high += ((50 - v) / 8) * 0.7; }
-    else if (n === "Bright") { v = total.high < -0.8 ? "켬" : "끔"; if (v === "켬") comp.high -= 0.8; }
-    else { v = 50; note = "전체 음량에 맞춰 조절"; }
+    else if (n === "Bright") { v = total.high < -0.8 ? "on" : "off"; if (v === "on") comp.high -= 0.8; }
+    else { v = 50; note = "level"; }
     out.push({ name: n, value: v, note });
   }
   const after = {
@@ -138,22 +139,22 @@ export function ampSettings(amp, total, plan, voicing = "flat") {
 
 export function pedalSettings(d, plan, total, voicing = "flat", ampGainy = false) {
   const p = plan.pedals.find((x) => x.id === d.id);
-  const inv = d.id === "magic-t"; // Timmy 계열 EQ는 돌릴수록 깎인다
+  const inv = d.id === "magic-t"; // Timmy-style EQ cuts as you turn it up
   return d.knobs.map((n) => {
     let v, note = "";
-    if (GAIN_NAMES.includes(n)) { v = p ? p.knob : 30; note = "목표 게인 기준"; }
+    if (GAIN_NAMES.includes(n)) { v = p ? p.knob : 30; note = "gainTarget"; }
     else if (n === "Tone" || n === "Spectrum") v = clamp(r5(50 - total.high * 6), 20, 80);
-    else if (n === "Filter") { v = clamp(r5(50 + total.high * 6), 20, 80); note = "시계 방향이 어두움"; }
+    else if (n === "Filter") { v = clamp(r5(50 + total.high * 6), 20, 80); note = "filter"; }
     else if (n === "Treble") v = clamp(r5(inv ? 50 + total.high * 6 : 50 - total.high * 6), 20, 80);
     else if (n === "Bass") v = clamp(r5(inv ? 50 + total.low * 6 : 50 - total.low * 6), 20, 80);
     else if (n === "Middle") v = clamp(r5(50 + (VOICING[voicing] - total.mid) * 5), 20, 80);
     else if (n === "Volume" || n === "Level") {
       const push = ampGainy && (d.type === "od" || d.type === "boost");
-      v = push ? 65 : 50; note = push ? "앰프 입력을 밀어줌" : "바이패스와 음량 맞춤";
+      v = push ? 65 : 50; note = push ? "pushAmp" : "matchLevel";
     }
     else if (n === "Tight" || n === "Low Cut") v = total.low > 1 ? 60 : 40;
     else if (n === "Gate") v = plan.need >= 4 ? 30 : 10;
-    else if (n === "Attack") { v = "3단"; note = "6단 중, 올릴수록 타이트"; }
+    else if (n === "Attack") { v = "attack3"; note = "attack"; }
     else v = 50;
     return { name: n, value: v, note };
   });
@@ -161,36 +162,35 @@ export function pedalSettings(d, plan, total, voicing = "flat", ampGainy = false
 
 export function cabSettings(after, plan) {
   const s = plan.total;
-  const lowCut = s >= 3 && after.low > 1 ? "100~120Hz" : s >= 3 ? "80Hz 안팎" : "60~80Hz";
-  const highCut = after.high > 1.5 ? "6~7kHz" : s >= 3 ? "8kHz 안팎" : "10kHz 이상";
+  const lowCut = s >= 3 && after.low > 1 ? "lc100" : s >= 3 ? "lc80" : "lc60";
+  const highCut = after.high > 1.5 ? "hc6" : s >= 3 ? "hc8" : "hc10";
   return [
-    { name: "Low Cut", value: lowCut, note: s >= 3 ? "게인이 높을수록 저음을 정리" : "" },
-    { name: "High Cut", value: highCut, note: after.high > 1.5 ? "쏘는 고음 정리" : "" },
+    { name: "Low Cut", value: lowCut, note: s >= 3 ? "lowCutGain" : "" },
+    { name: "High Cut", value: highCut, note: after.high > 1.5 ? "highCutHarsh" : "" },
   ];
 }
 
-// ---- 경고와 팁 --------------------------------------------------------
+// ---- warnings and tips --------------------------------------------------------
 
 export function advice({ guitar, pos, pedals = [], amp }, plan, after, target) {
   const warn = [], tips = [];
   const tele = guitar && guitar.id.startsWith("tele");
-  if (after.high > 1.5) warn.push(tele && pos && pos.id === "bridge"
-    ? "텔레 브릿지에 고음이 쏠 수 있어요. 캐비닛 High Cut을 낮추거나 어두운 스피커를 써 보세요."
-    : "고음이 많이 남아요. 캐비닛 High Cut을 낮추거나 어두운 스피커를 써 보세요.");
-  if (after.low > 1.5 && plan.total >= 3) warn.push("게인이 높은데 저음이 많아 뭉칠 수 있어요. Low Cut을 올리거나 TS 계열 부스트를 앞에 두세요.");
-  if (after.mid < -1.5) warn.push("미드가 많이 빠졌어요. 혼자 칠 땐 좋지만 밴드 안에선 묻힐 수 있어요.");
-  if (amp && !plan.reachable) warn.push(`${amp.name}만으로는 목표 게인에 못 미쳐요. 드라이브 페달을 더하거나 더 하이게인 앰프를 고르세요.`);
-  if (target === "clean" && plan.pedals.some((p) => p.sat > 1)) warn.push("목표는 클린인데 게인 페달이 켜져 있어요.");
+  const g = tele ? "tele" : "strat";
+  if (after.high > 1.5) warn.push({ k: tele && pos && pos.id === "bridge" ? "teleBridgeHigh" : "highLeft" });
+  if (after.low > 1.5 && plan.total >= 3) warn.push({ k: "lowMud" });
+  if (after.mid < -1.5) warn.push({ k: "midScoop" });
+  if (amp && !plan.reachable) warn.push({ k: "unreachable", amp: amp.name });
+  if (target === "clean" && plan.pedals.some((p) => p.sat > 1)) warn.push({ k: "cleanGain" });
   const fz = pedals.findIndex((d) => d.type === "fuzz");
-  if (fz > 0) warn.push("퍼즈는 체인 맨 앞에 둘 때 기타 볼륨으로 클린업이 잘 돼요.");
-  if (amp && pedals.length && plan.ampNeed < 0.5) tips.push("게인은 페달이 거의 다 만들고 있어요. 앰프는 클린하게 두는 '페달 플랫폼' 구성이에요.");
-  if (amp && amp.gain === 3 && pedals.some((d) => d.tight >= 1 && d.gain <= 2)) tips.push("로우게인 부스트로 저음을 조여 타이트한 하이게인을 만드는 고전적인 조합이에요.");
+  if (fz > 0) warn.push({ k: "fuzzFirst" });
+  if (amp && pedals.length && plan.ampNeed < 0.5) tips.push({ k: "pedalPlatform" });
+  if (amp && amp.gain === 3 && pedals.some((d) => d.tight >= 1 && d.gain <= 2)) tips.push({ k: "tightBoost" });
   if (guitar && amp) {
     const fit = tele ? amp.tele : amp.strat;
-    if (fit === 0) warn.push(`${amp.name}은 ${tele ? "텔레" : "스트랫"}와 궁합이 낮은 편이에요.`);
-    if (fit === 2) tips.push(`${amp.name}은 ${tele ? "텔레" : "스트랫"}와 잘 맞는 앰프예요.`);
+    if (fit === 0) warn.push({ k: "fitBad", amp: amp.name, g });
+    if (fit === 2) tips.push({ k: "fitGood", amp: amp.name, g });
   }
-  if (pos && (pos.id === "bridge-mid" || pos.id === "mid-neck")) tips.push("하프톤 포지션은 미드가 빠져 '쿽' 소리가 나요. 앰프 Middle을 조금 올려도 좋아요.");
+  if (pos && (pos.id === "bridge-mid" || pos.id === "mid-neck")) tips.push({ k: "halfTone" });
   return { warn, tips };
 }
 

@@ -1,9 +1,10 @@
 import { buildChain, TARGETS, satLabel } from "./tone.js";
-import { esc, col, MID_LABEL, GAIN_LABEL, TYPE_LABEL, store } from "./util.js";
+import { esc, col, store } from "./util.js";
+import { t, tx } from "./i18n.js";
 
 const KEY = "tone.chain.v1";
 const DEFAULT = { guitar: "tele-ultra2", pos: "bridge", pedals: [null, null], amp: "black-deluxe", cab: "black-dlx-1x12-b", target: "edge", voicing: "flat" };
-const VOICES = [["flat", "균형"], ["mid", "미드 강조"], ["scoop", "스쿱"]];
+const TYPES = ["boost", "od", "dist", "fuzz"];
 
 export function initChain(data) {
   const find = (arr, id) => arr.find((x) => x.id === id) || null;
@@ -22,22 +23,22 @@ export function initChain(data) {
   });
 
   const opt = (v, l, selv) => `<option value="${esc(v)}"${v === selv ? " selected" : ""}>${esc(l)}</option>`;
-  const groups = (arr, key, labels, selv, none) => (none ? opt("", "없음", selv || "") : "")
+  const groups = (arr, key, labels, selv, none) => (none ? opt("", t("c.none"), selv || "") : "")
     + Object.entries(labels).map(([g, l]) => `<optgroup label="${esc(l)}">${arr.filter((x) => String(x[key]) === g).map((x) => opt(x.id, x.name, selv)).join("")}</optgroup>`).join("");
   const seg = (name, opts, v) => `<div class="seg" data-name="${name}">${opts.map(([k, l]) => `<button type="button" data-v="${esc(k)}" aria-pressed="${k === v}">${esc(l)}</button>`).join("")}</div>`;
 
   function controls() {
-    const g = guitar();
+    const g = guitar(), typeLabels = Object.fromEntries(TYPES.map((k) => [k, t(`type.${k}`)]));
     form.innerHTML = `
-      <div class="ctl"><span class="lbl">기타</span>${seg("guitar", data.guitars.map((x) => [x.id, `${x.role} · ${x.short}`]), st.guitar)}<p class="sub">${esc(g.name)} · ${esc(g.spec)}</p></div>
-      <div class="ctl"><span class="lbl">픽업 포지션</span>${seg("pos", g.positions.map((p) => [p.id, p.name]), pos().id)}</div>
-      <div class="ctl"><label for="ped0">페달 1</label><select id="ped0" data-k="ped0">${groups(data.drives, "type", TYPE_LABEL, st.pedals[0], true)}</select></div>
-      <div class="ctl"><label for="ped1">페달 2</label><select id="ped1" data-k="ped1">${groups(data.drives, "type", TYPE_LABEL, st.pedals[1], true)}</select></div>
-      <div class="ctl"><label for="amp">앰프</label><select id="amp" data-k="amp">${groups(data.amps, "gain", { 1: "클린", 2: "크런치", 3: "하이게인" }, st.amp, true)}</select></div>
-      <div class="ctl"><label for="cab">캐비닛 / IR</label><select id="cab" data-k="cab">${groups(data.cabs, "block", { "Guitar Cab S": "Guitar Cab S", "Guitar Cab L": "Guitar Cab L", "Celestion IR": "Celestion IR" }, st.cab, true)}</select></div>
-      <div class="ctl"><span class="lbl">목표 게인</span>${seg("target", Object.entries(TARGETS).map(([k, t]) => [k, t.label]), st.target)}</div>
-      <div class="ctl"><span class="lbl">원하는 미드</span>${seg("voicing", VOICES, st.voicing)}</div>
-      <div class="ctl"><button type="button" class="f" id="reset">처음 상태로</button></div>`;
+      <div class="ctl"><span class="lbl">${t("c.guitar")}</span>${seg("guitar", data.guitars.map((x) => [x.id, `${tx(x.role)} · ${x.short}`]), st.guitar)}<p class="sub">${esc(g.name)} · ${esc(tx(g.spec))}</p></div>
+      <div class="ctl"><span class="lbl">${t("c.pos")}</span>${seg("pos", g.positions.map((p) => [p.id, tx(p.name)]), pos().id)}</div>
+      <div class="ctl"><label for="ped0">${t("c.pedal", { n: 1 })}</label><select id="ped0" data-k="ped0">${groups(data.drives, "type", typeLabels, st.pedals[0], true)}</select></div>
+      <div class="ctl"><label for="ped1">${t("c.pedal", { n: 2 })}</label><select id="ped1" data-k="ped1">${groups(data.drives, "type", typeLabels, st.pedals[1], true)}</select></div>
+      <div class="ctl"><label for="amp">${t("c.amp")}</label><select id="amp" data-k="amp">${groups(data.amps, "gain", { 1: t("gain.1"), 2: t("gain.2"), 3: t("gain.3") }, st.amp, true)}</select></div>
+      <div class="ctl"><label for="cab">${t("c.cab")}</label><select id="cab" data-k="cab">${groups(data.cabs, "block", { "Guitar Cab S": "Guitar Cab S", "Guitar Cab L": "Guitar Cab L", "Celestion IR": "Celestion IR" }, st.cab, true)}</select></div>
+      <div class="ctl"><span class="lbl">${t("c.target")}</span>${seg("target", Object.keys(TARGETS).map((k) => [k, t(`target.${k}`)]), st.target)}</div>
+      <div class="ctl"><span class="lbl">${t("c.voicing")}</span>${seg("voicing", ["flat", "mid", "scoop"].map((k) => [k, t(`voicing.${k}`)]), st.voicing)}</div>
+      <div class="ctl"><button type="button" class="f" id="reset">${t("c.reset")}</button></div>`;
   }
 
   form.addEventListener("click", (e) => {
@@ -58,47 +59,50 @@ export function initChain(data) {
   function flow(c) {
     const node = (label, name, m, off) => `<div class="node${off ? " off" : ""}" style="--c:${m ? col(m) : "var(--line)"}"><small>${esc(label)}</small><b>${esc(name)}</b></div>`;
     const arrow = `<div class="arrow" aria-hidden="true">→</div>`;
-    const ps = st.pedals.map((id, i) => { const d = find(data.drives, id); return node(`페달 ${i + 1}`, d ? d.name : "없음", d && d.mid, !d); });
-    return [node(c.guitar.role, `${c.guitar.short} · ${c.pos.name}`, null, false), ...ps,
-      node("앰프", c.amp ? c.amp.name : "없음", c.amp && c.amp.mid, !c.amp), node("캐비닛", c.cab ? c.cab.name : "없음", c.cab && c.cab.mid, !c.cab)].join(arrow);
+    const none = t("c.none");
+    const ps = st.pedals.map((id, i) => { const d = find(data.drives, id); return node(t("c.pedal", { n: i + 1 }), d ? d.name : none, d && d.mid, !d); });
+    return [node(tx(c.guitar.role), `${c.guitar.short} · ${tx(c.pos.name)}`, null, false), ...ps,
+      node(t("c.amp"), c.amp ? c.amp.name : none, c.amp && c.amp.mid, !c.amp), node(t("c.cabNode"), c.cab ? c.cab.name : none, c.cab && c.cab.mid, !c.cab)].join(arrow);
   }
 
   function balance(r, vt) {
     const pre = { ...r.prof.total, mid: r.prof.total.mid - vt };
     const bar = (v, cls) => { const w = Math.min(Math.abs(v), 4) / 8 * 100; const left = v < 0 ? 50 - w : 50; return `<i class="${cls}" style="left:${left}%;width:${w}%"></i>`; };
     const row = (k, l) => `<span>${l}</span><div class="track">${bar(pre[k], "pre")}${bar(r.after[k], "post")}</div><span class="num">${r.after[k] > 0 ? "+" : ""}${r.after[k]}</span>`;
-    return `<div class="bal">${row("low", "저음")}${row("mid", "중음")}${row("high", "고음")}</div>
-      <div class="legend"><span><i style="background:color-mix(in srgb,var(--ink) 25%,transparent)"></i>체인 합계</span><span><i style="background:var(--ink)"></i>추천 EQ 적용 후</span><span>가운데 = 균형${vt ? " (중음은 원하는 미드 기준)" : ""}</span></div>`;
+    return `<div class="bal">${row("low", t("b.low"))}${row("mid", t("b.mid"))}${row("high", t("b.high"))}</div>
+      <div class="legend"><span><i style="background:color-mix(in srgb,var(--ink) 25%,transparent)"></i>${t("b.pre")}</span><span><i style="background:var(--ink)"></i>${t("b.post")}</span><span>${t("b.center")}${vt ? t("b.vt") : ""}</span></div>`;
   }
 
   function gain(r) {
     const p = r.plan, pct = (v) => Math.min(Math.max(v, 0), 5) / 5 * 100;
     const parts = [];
-    if (p.pedals.length) parts.push(`페달 ${p.pedals.reduce((s, x) => s + x.sat, 0).toFixed(1)}`);
-    parts.push(`앰프 ${p.ampKnob}%`);
-    return `<div class="sat"><span></span><span></span><span></span><span></span><strong style="left:${pct(p.need)}%" title="목표"></strong><em style="left:calc(${pct(p.total)}% - 1px)" title="예상"></em></div><div class="satlab"><span>클린</span><span>엣지</span><span>크런치</span><span>리드</span></div>
-      <p class="satnote">예상 <b>${satLabel(p.total)}</b> · 목표 ${TARGETS[st.target].label} (점선) · ${parts.join(", ")}${p.reachable ? "" : " · 목표에 못 미침"}</p>`;
+    if (p.pedals.length) parts.push(t("g.pedals", { v: p.pedals.reduce((s, x) => s + x.sat, 0).toFixed(1) }));
+    parts.push(t("g.amp", { v: p.ampKnob }));
+    return `<div class="sat"><span></span><span></span><span></span><span></span><strong style="left:${pct(p.need)}%" title="${t("g.target")}"></strong><em style="left:calc(${pct(p.total)}% - 1px)" title="${t("g.pred")}"></em></div><div class="satlab">${["clean", "edge", "crunch", "lead"].map((k) => `<span>${t(`satlab.${k}`)}</span>`).join("")}</div>
+      <p class="satnote">${t("g.note", { sat: esc(t(`sat.${satLabel(p.total)}`)), target: esc(t(`target.${st.target}`)), parts: esc(parts.join(", ")) })}${p.reachable ? "" : t("g.short")}</p>`;
   }
 
   const setCard = (title, sub, knobs) => `<div class="set"><h3>${esc(title)}</h3><small>${esc(sub)}</small><table>${knobs.map((k) =>
-    `<tr><td>${esc(k.name)}${k.note ? `<span class="n">${esc(k.note)}</span>` : ""}</td><td>${esc(k.value)}</td></tr>`).join("")}</table></div>`;
+    `<tr><td>${esc(k.name)}${k.note ? `<span class="n">${esc(t(`n.${k.note}`))}</span>` : ""}</td><td>${esc(typeof k.value === "number" ? k.value : t(`v.${k.value}`))}</td></tr>`).join("")}</table></div>`;
 
   function render() {
     const c = ctx(), r = buildChain(c);
     $("flow").innerHTML = flow(c);
     const vt = { flat: 0, mid: 1.2, scoop: -1.2 }[st.voicing];
     const sets = [
-      ...r.pedals.map(({ d, knobs }) => setCard(d.name, `${TYPE_LABEL[d.type]} · ${d.real}`, knobs)),
-      c.amp ? setCard(c.amp.name, `AMP 블록 · ${c.amp.real}`, r.amp.knobs) : "",
-      c.cab ? setCard(c.cab.name, `${c.cab.block} · ${c.cab.speaker}`, r.cab) : "",
+      ...r.pedals.map(({ d, knobs }) => setCard(d.name, `${t(`type.${d.type}`)} · ${tx(d.real)}`, knobs)),
+      c.amp ? setCard(c.amp.name, t("p.ampBlock", { real: tx(c.amp.real) }), r.amp.knobs) : "",
+      c.cab ? setCard(c.cab.name, `${c.cab.block} · ${tx(c.cab.speaker)}`, r.cab) : "",
     ].join("");
-    const adv = r.advice;
+    const tr = (a) => t(`adv.${a.k}`, { amp: a.amp, g: a.g && t(`gt.${a.g}`) });
+    const adv = { warn: r.advice.warn.map(tr), tips: r.advice.tips.map(tr) };
+    const ampInfo = c.amp ? t("p.ampinfo", { amp: c.amp.name, mid: t(`mid.${c.amp.mid}`), gain: t(`gain.${c.amp.gain}`) }) : "";
     $("result").innerHTML = `
-      <div class="panel"><h2>주파수 밸런스</h2>${balance(r, vt)}</div>
-      <div class="panel"><h2>게인</h2>${gain(r)}</div>
-      <div class="panel"><h2>추천 시작 세팅</h2>${sets ? `<div class="sets">${sets}</div>` : "<p>앰프나 페달을 골라 주세요.</p>"}
-        <p class="hint">0~100 기준의 출발점입니다. ${c.amp ? `${esc(c.amp.name)}: ${MID_LABEL[c.amp.mid]}, ${GAIN_LABEL[c.amp.gain]}까지.` : ""} 귀로 들으며 조정하세요.</p></div>
-      ${adv.warn.length || adv.tips.length ? `<div class="panel"><h2>체크할 점</h2>
+      <div class="panel"><h2>${t("p.balance")}</h2>${balance(r, vt)}</div>
+      <div class="panel"><h2>${t("p.gain")}</h2>${gain(r)}</div>
+      <div class="panel"><h2>${t("p.sets")}</h2>${sets ? `<div class="sets">${sets}</div>` : `<p>${t("p.pick")}</p>`}
+        <p class="hint">${esc(t("p.hint", { amp: ampInfo }))}</p></div>
+      ${adv.warn.length || adv.tips.length ? `<div class="panel"><h2>${t("p.check")}</h2>
         ${adv.warn.length ? `<ul class="adv w">${adv.warn.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${adv.tips.length ? `<ul class="adv t" style="margin-top:${adv.warn.length ? 10 : 0}px">${adv.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>` : ""}`;
   }
@@ -114,5 +118,5 @@ export function initChain(data) {
   }
 
   controls();
-  return { render, put };
+  return { render, put, relabel() { controls(); render(); } };
 }

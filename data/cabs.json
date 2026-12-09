@@ -1,138 +1,273 @@
 {
  "meta": {
   "source": "Hotone Ampero II Effect List, Firmware V1.4.0",
-  "note": "원본 앰프·페달 이름과 노브 목록은 Hotone 문서 기준. bright/mid/headroom/gain/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
+  "note": {
+   "en": "Model names, original gear and knob lists follow the Hotone document. bright/mid/headroom/gain/tele/strat values are subjective ratings (1-5) based on the original gear's general reputation, not measurements.",
+   "ko": "원본 앰프·페달 이름과 노브 목록은 Hotone 문서 기준. bright/mid/headroom/gain/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
+  },
+  "families": [
+   {
+    "id": "v30",
+    "en": "Vintage 30",
+    "ko": "빈티지 30"
+   },
+   {
+    "id": "greenback",
+    "en": "Greenback",
+    "ko": "그린백"
+   },
+   {
+    "id": "creamback",
+    "en": "Creamback",
+    "ko": "크림백"
+   },
+   {
+    "id": "alnico",
+    "en": "Alnico (Blue, Gold, Cream)",
+    "ko": "알니코 (블루 · 골드 · 크림)"
+   },
+   {
+    "id": "g12h",
+    "en": "G12H & High Power",
+    "ko": "G12H · 하이파워"
+   },
+   {
+    "id": "fender",
+    "en": "Fender & Jensen",
+    "ko": "펜더 · 젠센"
+   },
+   {
+    "id": "british",
+    "en": "Marshall & Orange (unlisted)",
+    "ko": "마샬 · 오렌지 (미표기)"
+   },
+   {
+    "id": "voxgibson",
+    "en": "Vox & Gibson (unlisted)",
+    "ko": "복스 · 깁슨 (미표기)"
+   },
+   {
+    "id": "modern",
+    "en": "Mesa, Bogner, EVH (unlisted)",
+    "ko": "메사 · 보그너 · EVH (미표기)"
+   }
+  ]
  },
  "items": [
   {
    "id": "voxy-1x10-a",
    "name": "Voxy 1x10 A",
+   "family": "voxgibson",
    "block": "Guitar Cab S",
-   "desc": "VOX 1x10 콤보",
+   "desc": {
+    "en": "VOX 1x10 combo",
+    "ko": "VOX 1x10 콤보"
+   },
    "size": "1x10",
-   "speaker": "VOX 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "VOX style (speaker not listed)",
+    "ko": "VOX 계열 (스피커 미표기)"
+   },
    "open": true,
    "bright": 4,
    "mid": "m",
    "low": 1,
-   "note": "브리티시 차임",
+   "note": {
+    "en": "British chime",
+    "ko": "브리티시 차임"
+   },
    "estimated": true
   },
   {
    "id": "voxy-1x10-b",
    "name": "Voxy 1x10 B",
+   "family": "voxgibson",
    "block": "Guitar Cab S",
-   "desc": "빈티지 VOX 1x10 콤보",
+   "desc": {
+    "en": "Vintage VOX 1x10 combo",
+    "ko": "빈티지 VOX 1x10 콤보"
+   },
    "size": "1x10",
-   "speaker": "VOX 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "VOX style (speaker not listed)",
+    "ko": "VOX 계열 (스피커 미표기)"
+   },
    "open": true,
    "bright": 4,
    "mid": "m",
    "low": 1,
-   "note": "브리티시 차임",
+   "note": {
+    "en": "British chime",
+    "ko": "브리티시 차임"
+   },
    "estimated": true
   },
   {
    "id": "voxy-grn-1x10",
    "name": "Voxy GRN 1x10",
+   "family": "greenback",
    "block": "Guitar Cab S",
-   "desc": "VOX 1x10 콤보",
+   "desc": {
+    "en": "VOX 1x10 combo",
+    "ko": "VOX 1x10 콤보"
+   },
    "size": "1x10",
    "speaker": "Celestion Greenback",
    "open": true,
    "bright": 3,
    "mid": "m",
    "low": 1,
-   "note": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시",
+   "note": {
+    "en": "Warm mids, vintage British that breaks up early",
+    "ko": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시"
+   },
    "estimated": false
   },
   {
    "id": "voxy-custom-1x10",
    "name": "Voxy Custom 1x10",
+   "family": "voxgibson",
    "block": "Guitar Cab S",
-   "desc": "커스텀 VOX AC4",
+   "desc": {
+    "en": "Custom VOX AC4",
+    "ko": "커스텀 VOX AC4"
+   },
    "size": "1x10",
-   "speaker": "VOX 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "VOX style (speaker not listed)",
+    "ko": "VOX 계열 (스피커 미표기)"
+   },
    "open": true,
    "bright": 4,
    "mid": "m",
    "low": 1,
-   "note": "브리티시 차임",
+   "note": {
+    "en": "British chime",
+    "ko": "브리티시 차임"
+   },
    "estimated": true
   },
   {
    "id": "twd-1x10",
    "name": "TWD 1x10",
+   "family": "fender",
    "block": "Guitar Cab S",
-   "desc": "빈티지 Fender Tweed 1x10",
+   "desc": {
+    "en": "Vintage Fender Tweed 1x10",
+    "ko": "빈티지 Fender Tweed 1x10"
+   },
    "size": "1x10",
-   "speaker": "Fender Tweed 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Fender Tweed style (speaker not listed)",
+    "ko": "Fender Tweed 계열 (스피커 미표기)"
+   },
    "open": true,
    "bright": 3,
    "mid": "m",
    "low": 1,
-   "note": "빈티지 트위드, 미드가 있음",
+   "note": {
+    "en": "Vintage tweed, with mids",
+    "ko": "빈티지 트위드, 미드가 있음"
+   },
    "estimated": true
   },
   {
    "id": "twd-vn-1x10",
    "name": "TWD VN 1x10",
+   "family": "fender",
    "block": "Guitar Cab S",
-   "desc": "커스텀 Fender Tweed 1x10",
+   "desc": {
+    "en": "Custom Fender Tweed 1x10",
+    "ko": "커스텀 Fender Tweed 1x10"
+   },
    "size": "1x10",
    "speaker": "Celestion G10 Vintage",
    "open": true,
    "bright": 4,
    "mid": "m",
    "low": 1,
-   "note": "10인치 빈티지, 가볍고 밝음",
+   "note": {
+    "en": "10-inch vintage, light and bright",
+    "ko": "10인치 빈티지, 가볍고 밝음"
+   },
    "estimated": false
   },
   {
    "id": "golden-1x10",
    "name": "Golden 1x10",
+   "family": "voxgibson",
    "block": "Guitar Cab S",
-   "desc": "빈티지 Gibson 1x10",
+   "desc": {
+    "en": "Vintage Gibson 1x10",
+    "ko": "빈티지 Gibson 1x10"
+   },
    "size": "1x10",
-   "speaker": "Gibson 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Gibson style (speaker not listed)",
+    "ko": "Gibson 계열 (스피커 미표기)"
+   },
    "open": true,
    "bright": 3,
    "mid": "m",
    "low": 1,
-   "note": "빈티지 미국식, 부드러움",
+   "note": {
+    "en": "Vintage American, soft",
+    "ko": "빈티지 미국식, 부드러움"
+   },
    "estimated": true
   },
   {
    "id": "uk-custom-1x12",
    "name": "UK Custom 1x12",
+   "family": "british",
    "block": "Guitar Cab S",
-   "desc": "커스텀 Marshall 1x12",
+   "desc": {
+    "en": "Custom Marshall 1x12",
+    "ko": "커스텀 Marshall 1x12"
+   },
    "size": "1x12",
-   "speaker": "Marshall 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Marshall style (speaker not listed)",
+    "ko": "Marshall 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 2,
-   "note": "브리티시 미드",
+   "note": {
+    "en": "British mids",
+    "ko": "브리티시 미드"
+   },
    "estimated": true
   },
   {
    "id": "twd-1x12",
    "name": "TWD 1x12",
+   "family": "fender",
    "block": "Guitar Cab S",
-   "desc": "빈티지 Fender Tweed 1x12",
+   "desc": {
+    "en": "Vintage Fender Tweed 1x12",
+    "ko": "빈티지 Fender Tweed 1x12"
+   },
    "size": "1x12",
-   "speaker": "Fender Tweed 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Fender Tweed style (speaker not listed)",
+    "ko": "Fender Tweed 계열 (스피커 미표기)"
+   },
    "open": true,
    "bright": 3,
    "mid": "m",
    "low": 1,
-   "note": "빈티지 트위드, 미드가 있음",
+   "note": {
+    "en": "Vintage tweed, with mids",
+    "ko": "빈티지 트위드, 미드가 있음"
+   },
    "estimated": true
   },
   {
    "id": "twd-dlx-1x12",
    "name": "TWD Dlx 1x12",
+   "family": "fender",
    "block": "Guitar Cab S",
    "desc": "Fender Tweed Deluxe 1x12 (Jensen P12R)",
    "size": "1x12",
@@ -141,40 +276,61 @@
    "bright": 4,
    "mid": "s",
    "low": 1,
-   "note": "맑고 반짝이는 미국식",
+   "note": {
+    "en": "Clear, sparkly American",
+    "ko": "맑고 반짝이는 미국식"
+   },
    "estimated": false
   },
   {
    "id": "black-1x12",
    "name": "Black 1x12",
+   "family": "v30",
    "block": "Guitar Cab S",
-   "desc": "Fender 1x12 콤보",
+   "desc": {
+    "en": "Fender 1x12 combo",
+    "ko": "Fender 1x12 콤보"
+   },
    "size": "1x12",
    "speaker": "Celestion Vintage 30",
    "open": true,
    "bright": 4,
    "mid": "m",
    "low": 1,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "black-dlx-1x12-a",
    "name": "Black Dlx 1x12 A",
+   "family": "fender",
    "block": "Guitar Cab S",
-   "desc": "빈티지 Fender Deluxe Reverb",
+   "desc": {
+    "en": "Vintage Fender Deluxe Reverb",
+    "ko": "빈티지 Fender Deluxe Reverb"
+   },
    "size": "1x12",
-   "speaker": "Fender 순정 스피커",
+   "speaker": {
+    "en": "Stock Fender speaker",
+    "ko": "Fender 순정 스피커"
+   },
    "open": true,
    "bright": 4,
    "mid": "s",
    "low": 1,
-   "note": "빈티지 펜더의 맑은 고음",
+   "note": {
+    "en": "The clear highs of vintage Fender",
+    "ko": "빈티지 펜더의 맑은 고음"
+   },
    "estimated": false
   },
   {
    "id": "black-dlx-1x12-b",
    "name": "Black Dlx 1x12 B",
+   "family": "fender",
    "block": "Guitar Cab S",
    "desc": "Fender Deluxe Reverb (Jensen C12R)",
    "size": "1x12",
@@ -183,40 +339,64 @@
    "bright": 4,
    "mid": "s",
    "low": 1,
-   "note": "맑고 반짝이는 미국식",
+   "note": {
+    "en": "Clear, sparkly American",
+    "ko": "맑고 반짝이는 미국식"
+   },
    "estimated": false
   },
   {
    "id": "black-dlx-1x12-c",
    "name": "Black Dlx 1x12 C",
+   "family": "fender",
    "block": "Guitar Cab S",
-   "desc": "Fender Deluxe Reverb (커스텀 스피커)",
+   "desc": {
+    "en": "Fender Deluxe Reverb (custom speaker)",
+    "ko": "Fender Deluxe Reverb (커스텀 스피커)"
+   },
    "size": "1x12",
-   "speaker": "커스텀/미표기",
+   "speaker": {
+    "en": "Custom / not listed",
+    "ko": "커스텀/미표기"
+   },
    "open": true,
    "bright": 3,
    "mid": "f",
    "low": 1,
-   "note": "정보 부족, 중립으로 표시",
+   "note": {
+    "en": "Little information, shown as neutral",
+    "ko": "정보 부족, 중립으로 표시"
+   },
    "estimated": true
   },
   {
    "id": "golden-1x12",
    "name": "Golden 1x12",
+   "family": "voxgibson",
    "block": "Guitar Cab S",
-   "desc": "빈티지 Gibson 1x12",
+   "desc": {
+    "en": "Vintage Gibson 1x12",
+    "ko": "빈티지 Gibson 1x12"
+   },
    "size": "1x12",
-   "speaker": "Gibson 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Gibson style (speaker not listed)",
+    "ko": "Gibson 계열 (스피커 미표기)"
+   },
    "open": true,
    "bright": 3,
    "mid": "m",
    "low": 1,
-   "note": "빈티지 미국식, 부드러움",
+   "note": {
+    "en": "Vintage American, soft",
+    "ko": "빈티지 미국식, 부드러움"
+   },
    "estimated": true
   },
   {
    "id": "boger-2x12-a",
    "name": "Boger 2x12 A",
+   "family": "greenback",
    "block": "Guitar Cab S",
    "desc": "Bogner 2x12",
    "size": "2x12",
@@ -225,12 +405,16 @@
    "bright": 3,
    "mid": "m",
    "low": 3,
-   "note": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시",
+   "note": {
+    "en": "Warm mids, vintage British that breaks up early",
+    "ko": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시"
+   },
    "estimated": false
   },
   {
    "id": "boger-2x12-b",
    "name": "Boger 2x12 B",
+   "family": "v30",
    "block": "Guitar Cab S",
    "desc": "Bogner 2x12",
    "size": "2x12",
@@ -239,26 +423,37 @@
    "bright": 4,
    "mid": "m",
    "low": 3,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "glacian-2x12-a",
    "name": "Glacian 2x12 A",
+   "family": "modern",
    "block": "Guitar Cab S",
    "desc": "Bogner Shiva 2x12",
    "size": "2x12",
-   "speaker": "Bogner 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Bogner style (speaker not listed)",
+    "ko": "Bogner 계열 (스피커 미표기)"
+   },
    "open": true,
    "bright": 3,
    "mid": "f",
    "low": 2,
-   "note": "부티크, 균형 잡힘",
+   "note": {
+    "en": "Boutique, balanced",
+    "ko": "부티크, 균형 잡힘"
+   },
    "estimated": true
   },
   {
    "id": "glacian-2x12-b",
    "name": "Glacian 2x12 B",
+   "family": "alnico",
    "block": "Guitar Cab S",
    "desc": "Bogner Shiva 2x12",
    "size": "2x12",
@@ -267,54 +462,85 @@
    "bright": 4,
    "mid": "f",
    "low": 2,
-   "note": "알니코 블루를 부드럽게 다듬음",
+   "note": {
+    "en": "A smoother take on the Alnico Blue",
+    "ko": "알니코 블루를 부드럽게 다듬음"
+   },
    "estimated": false
   },
   {
    "id": "tang-2x12-a",
    "name": "Tang 2x12 A",
+   "family": "british",
    "block": "Guitar Cab S",
-   "desc": "커스텀 Orange PPC212",
+   "desc": {
+    "en": "Custom Orange PPC212",
+    "ko": "커스텀 Orange PPC212"
+   },
    "size": "2x12",
-   "speaker": "Orange 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Orange style (speaker not listed)",
+    "ko": "Orange 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 3,
-   "note": "두툼한 미드",
+   "note": {
+    "en": "Thick mids",
+    "ko": "두툼한 미드"
+   },
    "estimated": true
   },
   {
    "id": "tang-2x12-b",
    "name": "Tang 2x12 B",
+   "family": "british",
    "block": "Guitar Cab S",
    "desc": "Orange PPC212",
    "size": "2x12",
-   "speaker": "Orange 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Orange style (speaker not listed)",
+    "ko": "Orange 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 3,
-   "note": "두툼한 미드",
+   "note": {
+    "en": "Thick mids",
+    "ko": "두툼한 미드"
+   },
    "estimated": true
   },
   {
    "id": "messe-2x12",
    "name": "Messe 2x12",
+   "family": "modern",
    "block": "Guitar Cab S",
-   "desc": "커스텀 Mesa/Boogie 2x12",
+   "desc": {
+    "en": "Custom Mesa/Boogie 2x12",
+    "ko": "커스텀 Mesa/Boogie 2x12"
+   },
    "size": "2x12",
-   "speaker": "Mesa 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Mesa style (speaker not listed)",
+    "ko": "Mesa 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 3,
-   "note": "단단한 미드",
+   "note": {
+    "en": "Firm mids",
+    "ko": "단단한 미드"
+   },
    "estimated": true
   },
   {
    "id": "rector-2x12-a",
    "name": "Rector 2x12 A",
+   "family": "v30",
    "block": "Guitar Cab S",
    "desc": "Mesa Rectifier 2x12",
    "size": "2x12",
@@ -323,12 +549,16 @@
    "bright": 4,
    "mid": "m",
    "low": 3,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "rector-2x12-b",
    "name": "Rector 2x12 B",
+   "family": "g12h",
    "block": "Guitar Cab S",
    "desc": "Mesa Rectifier 2x12",
    "size": "2x12",
@@ -337,124 +567,187 @@
    "bright": 3,
    "mid": "f",
    "low": 3,
-   "note": "단단한 저음과 명료함",
+   "note": {
+    "en": "Firm lows and clarity",
+    "ko": "단단한 저음과 명료함"
+   },
    "estimated": false
   },
   {
    "id": "rector-2x12-c",
    "name": "Rector 2x12 C",
+   "family": "greenback",
    "block": "Guitar Cab S",
-   "desc": "모디파이 Mesa Rectifier 2x12",
+   "desc": {
+    "en": "Modified Mesa Rectifier 2x12",
+    "ko": "모디파이 Mesa Rectifier 2x12"
+   },
    "size": "2x12",
    "speaker": "Celestion G12M",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 3,
-   "note": "그린백에 힘을 더한 미드",
+   "note": {
+    "en": "Greenback-style mids with more power",
+    "ko": "그린백에 힘을 더한 미드"
+   },
    "estimated": false
   },
   {
    "id": "voxy-2x12-a",
    "name": "Voxy 2x12 A",
+   "family": "alnico",
    "block": "Guitar Cab S",
-   "desc": "VOX AC30 콤보",
+   "desc": {
+    "en": "VOX AC30 combo",
+    "ko": "VOX AC30 콤보"
+   },
    "size": "2x12",
    "speaker": "Celestion Alnico Blue",
    "open": true,
    "bright": 5,
    "mid": "m",
    "low": 2,
-   "note": "반짝이는 차임, 섬세함",
+   "note": {
+    "en": "Sparkly chime, delicate",
+    "ko": "반짝이는 차임, 섬세함"
+   },
    "estimated": false
   },
   {
    "id": "voxy-2x12-b",
    "name": "Voxy 2x12 B",
+   "family": "g12h",
    "block": "Guitar Cab S",
-   "desc": "VOX AC30 콤보",
+   "desc": {
+    "en": "VOX AC30 combo",
+    "ko": "VOX AC30 콤보"
+   },
    "size": "2x12",
    "speaker": "Celestion G12H-30",
    "open": true,
    "bright": 3,
    "mid": "f",
    "low": 2,
-   "note": "단단한 저음과 명료함",
+   "note": {
+    "en": "Firm lows and clarity",
+    "ko": "단단한 저음과 명료함"
+   },
    "estimated": false
   },
   {
    "id": "voxy-cream-2x12",
    "name": "Voxy Cream 2x12",
+   "family": "alnico",
    "block": "Guitar Cab S",
-   "desc": "VOX AC30 콤보",
+   "desc": {
+    "en": "VOX AC30 combo",
+    "ko": "VOX AC30 콤보"
+   },
    "size": "2x12",
    "speaker": "Celestion Alnico Cream",
    "open": true,
    "bright": 4,
    "mid": "f",
    "low": 2,
-   "note": "달콤하고 넓은 대역",
+   "note": {
+    "en": "Sweet and full-range",
+    "ko": "달콤하고 넓은 대역"
+   },
    "estimated": false
   },
   {
    "id": "voxy-green-2x12",
    "name": "Voxy Green 2x12",
+   "family": "greenback",
    "block": "Guitar Cab S",
-   "desc": "VOX AC30 콤보",
+   "desc": {
+    "en": "VOX AC30 combo",
+    "ko": "VOX AC30 콤보"
+   },
    "size": "2x12",
    "speaker": "Celestion Greenback",
    "open": true,
    "bright": 3,
    "mid": "m",
    "low": 2,
-   "note": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시",
+   "note": {
+    "en": "Warm mids, vintage British that breaks up early",
+    "ko": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시"
+   },
    "estimated": false
   },
   {
    "id": "voxy-gold-2x12",
    "name": "Voxy Gold 2x12",
+   "family": "alnico",
    "block": "Guitar Cab S",
-   "desc": "VOX AC30 콤보",
+   "desc": {
+    "en": "VOX AC30 combo",
+    "ko": "VOX AC30 콤보"
+   },
    "size": "2x12",
    "speaker": "Celestion Alnico Gold",
    "open": true,
    "bright": 4,
    "mid": "f",
    "low": 2,
-   "note": "알니코 블루를 부드럽게 다듬음",
+   "note": {
+    "en": "A smoother take on the Alnico Blue",
+    "ko": "알니코 블루를 부드럽게 다듬음"
+   },
    "estimated": false
   },
   {
    "id": "boger-4x10-a",
    "name": "Boger 4x10 A",
+   "family": "modern",
    "block": "Guitar Cab L",
    "desc": "Bogner 4x10",
    "size": "4x10",
-   "speaker": "Bogner 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Bogner style (speaker not listed)",
+    "ko": "Bogner 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "f",
    "low": 3,
-   "note": "부티크, 균형 잡힘",
+   "note": {
+    "en": "Boutique, balanced",
+    "ko": "부티크, 균형 잡힘"
+   },
    "estimated": true
   },
   {
    "id": "boger-4x10-b",
    "name": "Boger 4x10 B",
+   "family": "modern",
    "block": "Guitar Cab L",
-   "desc": "모디파이 Bogner 4x10",
+   "desc": {
+    "en": "Modified Bogner 4x10",
+    "ko": "모디파이 Bogner 4x10"
+   },
    "size": "4x10",
-   "speaker": "Bogner 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Bogner style (speaker not listed)",
+    "ko": "Bogner 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "f",
    "low": 3,
-   "note": "부티크, 균형 잡힘",
+   "note": {
+    "en": "Boutique, balanced",
+    "ko": "부티크, 균형 잡힘"
+   },
    "estimated": true
   },
   {
    "id": "super-4x10-a",
    "name": "Super 4x10 A",
+   "family": "fender",
    "block": "Guitar Cab L",
    "desc": "Fender Super Reverb 4x10",
    "size": "4x10",
@@ -463,26 +756,40 @@
    "bright": 4,
    "mid": "s",
    "low": 2,
-   "note": "맑고 반짝이는 미국식",
+   "note": {
+    "en": "Clear, sparkly American",
+    "ko": "맑고 반짝이는 미국식"
+   },
    "estimated": false
   },
   {
    "id": "super-4x10-b",
    "name": "Super 4x10 B",
+   "family": "fender",
    "block": "Guitar Cab L",
-   "desc": "빈티지 Fender Super Reverb 4x10",
+   "desc": {
+    "en": "Vintage Fender Super Reverb 4x10",
+    "ko": "빈티지 Fender Super Reverb 4x10"
+   },
    "size": "4x10",
-   "speaker": "Fender 순정 스피커",
+   "speaker": {
+    "en": "Stock Fender speaker",
+    "ko": "Fender 순정 스피커"
+   },
    "open": true,
    "bright": 4,
    "mid": "s",
    "low": 2,
-   "note": "빈티지 펜더의 맑은 고음",
+   "note": {
+    "en": "The clear highs of vintage Fender",
+    "ko": "빈티지 펜더의 맑은 고음"
+   },
    "estimated": false
   },
   {
    "id": "boger-4x12-a",
    "name": "Boger 4x12 A",
+   "family": "g12h",
    "block": "Guitar Cab L",
    "desc": "Bogner 4x12",
    "size": "4x12",
@@ -491,12 +798,16 @@
    "bright": 4,
    "mid": "s",
    "low": 5,
-   "note": "미드가 빠진 80s 하이게인",
+   "note": {
+    "en": "Scooped '80s high gain",
+    "ko": "미드가 빠진 80s 하이게인"
+   },
    "estimated": false
   },
   {
    "id": "boger-4x12-b",
    "name": "Boger 4x12 B",
+   "family": "v30",
    "block": "Guitar Cab L",
    "desc": "Bogner 4x12",
    "size": "4x12",
@@ -505,12 +816,16 @@
    "bright": 4,
    "mid": "m",
    "low": 5,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "dizzle-4x12-a",
    "name": "Dizzle 4x12 A",
+   "family": "g12h",
    "block": "Guitar Cab L",
    "desc": "Diezel 4x12",
    "size": "4x12",
@@ -519,12 +834,16 @@
    "bright": 3,
    "mid": "f",
    "low": 5,
-   "note": "헤드룸 크고 타이트",
+   "note": {
+    "en": "Big headroom, tight",
+    "ko": "헤드룸 크고 타이트"
+   },
    "estimated": false
   },
   {
    "id": "dizzle-4x12-b",
    "name": "Dizzle 4x12 B",
+   "family": "v30",
    "block": "Guitar Cab L",
    "desc": "Diezel 4x12",
    "size": "4x12",
@@ -533,40 +852,61 @@
    "bright": 4,
    "mid": "m",
    "low": 5,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "eddie-4x12-a",
    "name": "Eddie 4x12 A",
+   "family": "modern",
    "block": "Guitar Cab L",
    "desc": "EVH 5150III 4x12",
    "size": "4x12",
-   "speaker": "EVH 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "EVH style (speaker not listed)",
+    "ko": "EVH 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "하이게인용 타이트한 미드",
+   "note": {
+    "en": "Tight mids for high gain",
+    "ko": "하이게인용 타이트한 미드"
+   },
    "estimated": true
   },
   {
    "id": "eddie-4x12-b",
    "name": "Eddie 4x12 B",
+   "family": "modern",
    "block": "Guitar Cab L",
-   "desc": "모디파이 EVH 5150III 4x12",
+   "desc": {
+    "en": "Modified EVH 5150III 4x12",
+    "ko": "모디파이 EVH 5150III 4x12"
+   },
    "size": "4x12",
-   "speaker": "EVH 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "EVH style (speaker not listed)",
+    "ko": "EVH 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "하이게인용 타이트한 미드",
+   "note": {
+    "en": "Tight mids for high gain",
+    "ko": "하이게인용 타이트한 미드"
+   },
    "estimated": true
   },
   {
    "id": "engle-4x12-a",
    "name": "Engle 4x12 A",
+   "family": "v30",
    "block": "Guitar Cab L",
    "desc": "ENGL 4x12",
    "size": "4x12",
@@ -575,12 +915,16 @@
    "bright": 4,
    "mid": "m",
    "low": 5,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "engle-4x12-b",
    "name": "Engle 4x12 B",
+   "family": "greenback",
    "block": "Guitar Cab L",
    "desc": "ENGL 4x12",
    "size": "4x12",
@@ -589,40 +933,58 @@
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시",
+   "note": {
+    "en": "Warm mids, vintage British that breaks up early",
+    "ko": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시"
+   },
    "estimated": false
   },
   {
    "id": "fryman-4x12-a",
    "name": "Fryman 4x12 A",
+   "family": "greenback",
    "block": "Guitar Cab L",
-   "desc": "부티크 UK 스타일 4x12",
+   "desc": {
+    "en": "Boutique UK-style 4x12",
+    "ko": "부티크 UK 스타일 4x12"
+   },
    "size": "4x12",
    "speaker": "Celestion Greenback",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시",
+   "note": {
+    "en": "Warm mids, vintage British that breaks up early",
+    "ko": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시"
+   },
    "estimated": false
   },
   {
    "id": "fryman-4x12-b",
    "name": "Fryman 4x12 B",
+   "family": "v30",
    "block": "Guitar Cab L",
-   "desc": "부티크 UK 스타일 4x12",
+   "desc": {
+    "en": "Boutique UK-style 4x12",
+    "ko": "부티크 UK 스타일 4x12"
+   },
    "size": "4x12",
    "speaker": "Celestion Vintage 30",
    "open": false,
    "bright": 4,
    "mid": "m",
    "low": 5,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "uk-cream-4x12",
    "name": "UK Cream 4x12",
+   "family": "g12h",
    "block": "Guitar Cab L",
    "desc": "Marshall 4x12",
    "size": "4x12",
@@ -631,138 +993,217 @@
    "bright": 3,
    "mid": "f",
    "low": 5,
-   "note": "단단한 저음과 명료함",
+   "note": {
+    "en": "Firm lows and clarity",
+    "ko": "단단한 저음과 명료함"
+   },
    "estimated": false
   },
   {
    "id": "uk-check-4x12",
    "name": "UK Check 4x12",
+   "family": "british",
    "block": "Guitar Cab L",
-   "desc": "빈티지 Marshall 'Checkerboard' 4x12",
+   "desc": {
+    "en": "Vintage Marshall 'Checkerboard' 4x12",
+    "ko": "빈티지 Marshall 'Checkerboard' 4x12"
+   },
    "size": "4x12",
-   "speaker": "Marshall 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Marshall style (speaker not listed)",
+    "ko": "Marshall 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "브리티시 미드",
+   "note": {
+    "en": "British mids",
+    "ko": "브리티시 미드"
+   },
    "estimated": true
   },
   {
    "id": "uk-green-4x12",
    "name": "UK Green 4x12",
+   "family": "greenback",
    "block": "Guitar Cab L",
-   "desc": "빈티지 Marshall 4x12",
+   "desc": {
+    "en": "Vintage Marshall 4x12",
+    "ko": "빈티지 Marshall 4x12"
+   },
    "size": "4x12",
    "speaker": "Celestion Greenback",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시",
+   "note": {
+    "en": "Warm mids, vintage British that breaks up early",
+    "ko": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시"
+   },
    "estimated": false
   },
   {
    "id": "uk-custom-4x12",
    "name": "UK Custom 4x12",
+   "family": "g12h",
    "block": "Guitar Cab L",
-   "desc": "커스텀 빈티지 Marshall 4x12",
+   "desc": {
+    "en": "Custom vintage Marshall 4x12",
+    "ko": "커스텀 빈티지 Marshall 4x12"
+   },
    "size": "4x12",
    "speaker": "Electro-Voice EVM12L",
    "open": false,
    "bright": 3,
    "mid": "f",
    "low": 5,
-   "note": "하이파이, 아주 단단함",
+   "note": {
+    "en": "Hi-fi, very firm",
+    "ko": "하이파이, 아주 단단함"
+   },
    "estimated": false
   },
   {
    "id": "uk-vintage-4x12",
    "name": "UK Vintage 4x12",
+   "family": "british",
    "block": "Guitar Cab L",
-   "desc": "빈티지 Marshall 4x12 (Marshall 스피커)",
+   "desc": {
+    "en": "Vintage Marshall 4x12 (Marshall speakers)",
+    "ko": "빈티지 Marshall 4x12 (Marshall 스피커)"
+   },
    "size": "4x12",
-   "speaker": "Marshall 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Marshall style (speaker not listed)",
+    "ko": "Marshall 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "브리티시 미드",
+   "note": {
+    "en": "British mids",
+    "ko": "브리티시 미드"
+   },
    "estimated": true
   },
   {
    "id": "uk-black-4x12",
    "name": "UK Black 4x12",
+   "family": "greenback",
    "block": "Guitar Cab L",
-   "desc": "빈티지 Marshall 4x12",
+   "desc": {
+    "en": "Vintage Marshall 4x12",
+    "ko": "빈티지 Marshall 4x12"
+   },
    "size": "4x12",
    "speaker": "Celestion Blackback",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "빈티지 마샬 스피커, 거친 미드",
+   "note": {
+    "en": "Vintage Marshall speakers, rough mids",
+    "ko": "빈티지 마샬 스피커, 거친 미드"
+   },
    "estimated": false
   },
   {
    "id": "uk-82-4x12",
    "name": "UK 82 4x12",
+   "family": "british",
    "block": "Guitar Cab L",
    "desc": "Marshall 1982B 4x12",
    "size": "4x12",
-   "speaker": "Marshall 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Marshall style (speaker not listed)",
+    "ko": "Marshall 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "브리티시 미드",
+   "note": {
+    "en": "British mids",
+    "ko": "브리티시 미드"
+   },
    "estimated": true
   },
   {
    "id": "tang-4x12-a",
    "name": "Tang 4x12 A",
+   "family": "british",
    "block": "Guitar Cab L",
    "desc": "Orange PPC412",
    "size": "4x12",
-   "speaker": "Orange 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Orange style (speaker not listed)",
+    "ko": "Orange 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "두툼한 미드",
+   "note": {
+    "en": "Thick mids",
+    "ko": "두툼한 미드"
+   },
    "estimated": true
   },
   {
    "id": "tang-4x12-b",
    "name": "Tang 4x12 B",
+   "family": "british",
    "block": "Guitar Cab L",
-   "desc": "빈티지 Orange 4x12",
+   "desc": {
+    "en": "Vintage Orange 4x12",
+    "ko": "빈티지 Orange 4x12"
+   },
    "size": "4x12",
-   "speaker": "Orange 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Orange style (speaker not listed)",
+    "ko": "Orange 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "두툼한 미드",
+   "note": {
+    "en": "Thick mids",
+    "ko": "두툼한 미드"
+   },
    "estimated": true
   },
   {
    "id": "tang-4x12-c",
    "name": "Tang 4x12 C",
+   "family": "british",
    "block": "Guitar Cab L",
-   "desc": "커스텀 빈티지 Orange 4x12",
+   "desc": {
+    "en": "Custom vintage Orange 4x12",
+    "ko": "커스텀 빈티지 Orange 4x12"
+   },
    "size": "4x12",
-   "speaker": "Orange 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Orange style (speaker not listed)",
+    "ko": "Orange 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "두툼한 미드",
+   "note": {
+    "en": "Thick mids",
+    "ko": "두툼한 미드"
+   },
    "estimated": true
   },
   {
    "id": "messe-4x12-a",
    "name": "Messe 4x12 A",
+   "family": "g12h",
    "block": "Guitar Cab L",
    "desc": "Mesa/Boogie 4x12",
    "size": "4x12",
@@ -771,12 +1212,16 @@
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "메사 순정, 단단한 미드",
+   "note": {
+    "en": "Stock Mesa, firm mids",
+    "ko": "메사 순정, 단단한 미드"
+   },
    "estimated": false
   },
   {
    "id": "messe-4x12-b",
    "name": "Messe 4x12 B",
+   "family": "v30",
    "block": "Guitar Cab L",
    "desc": "Mesa/Boogie 4x12",
    "size": "4x12",
@@ -785,343 +1230,514 @@
    "bright": 4,
    "mid": "m",
    "low": 5,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "rector-4x12-a",
    "name": "Rector 4x12 A",
+   "family": "g12h",
    "block": "Guitar Cab L",
-   "desc": "커스텀 Mesa Rectifier 4x12",
+   "desc": {
+    "en": "Custom Mesa Rectifier 4x12",
+    "ko": "커스텀 Mesa Rectifier 4x12"
+   },
    "size": "4x12",
    "speaker": "Eminence",
    "open": false,
    "bright": 3,
    "mid": "s",
    "low": 5,
-   "note": "묵직한 저음의 모던 렉티파이어",
+   "note": {
+    "en": "Modern Rectifier with weighty lows",
+    "ko": "묵직한 저음의 모던 렉티파이어"
+   },
    "estimated": false
   },
   {
    "id": "rector-4x12-b",
    "name": "Rector 4x12 B",
+   "family": "modern",
    "block": "Guitar Cab L",
    "desc": "Mesa Rectifier 'Traditional' 4x12",
    "size": "4x12",
-   "speaker": "Mesa 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Mesa style (speaker not listed)",
+    "ko": "Mesa 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "단단한 미드",
+   "note": {
+    "en": "Firm mids",
+    "ko": "단단한 미드"
+   },
    "estimated": true
   },
   {
    "id": "rector-4x12-c",
    "name": "Rector 4x12 C",
+   "family": "modern",
    "block": "Guitar Cab L",
    "desc": "Mesa Rectifier 'Oversized' 4x12",
    "size": "4x12",
-   "speaker": "Mesa 계열 (스피커 미표기)",
+   "speaker": {
+    "en": "Mesa style (speaker not listed)",
+    "ko": "Mesa 계열 (스피커 미표기)"
+   },
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "단단한 미드",
+   "note": {
+    "en": "Firm mids",
+    "ko": "단단한 미드"
+   },
    "estimated": true
   },
   {
    "id": "rector-4x12-d",
    "name": "Rector 4x12 D",
+   "family": "creamback",
    "block": "Guitar Cab L",
-   "desc": "커스텀 Mesa Rectifier 4x12",
+   "desc": {
+    "en": "Custom Mesa Rectifier 4x12",
+    "ko": "커스텀 Mesa Rectifier 4x12"
+   },
    "size": "4x12",
    "speaker": "Celestion G12M-65",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "단단한 미드, 하이파워",
+   "note": {
+    "en": "Firm mids, high power",
+    "ko": "단단한 미드, 하이파워"
+   },
    "estimated": false
   },
   {
    "id": "blue-1x12-close",
    "name": "Blue 1x12 Close",
+   "family": "alnico",
    "block": "Celestion IR",
-   "desc": "1x12 클로즈드 백",
+   "desc": {
+    "en": "1x12 closed back",
+    "ko": "1x12 클로즈드 백"
+   },
    "size": "1x12",
    "speaker": "Celestion Alnico Blue",
    "open": false,
    "bright": 5,
    "mid": "m",
    "low": 2,
-   "note": "반짝이는 차임, 섬세함",
+   "note": {
+    "en": "Sparkly chime, delicate",
+    "ko": "반짝이는 차임, 섬세함"
+   },
    "estimated": false
   },
   {
    "id": "blue-1x12-open",
    "name": "Blue 1x12 Open",
+   "family": "alnico",
    "block": "Celestion IR",
-   "desc": "1x12 오픈 백",
+   "desc": {
+    "en": "1x12 open back",
+    "ko": "1x12 오픈 백"
+   },
    "size": "1x12",
    "speaker": "Celestion Alnico Blue",
    "open": true,
    "bright": 5,
    "mid": "m",
    "low": 1,
-   "note": "반짝이는 차임, 섬세함",
+   "note": {
+    "en": "Sparkly chime, delicate",
+    "ko": "반짝이는 차임, 섬세함"
+   },
    "estimated": false
   },
   {
    "id": "g12h-c-1x12-close",
    "name": "G12H-C 1x12 Close",
+   "family": "creamback",
    "block": "Celestion IR",
-   "desc": "1x12 클로즈드 백",
+   "desc": {
+    "en": "1x12 closed back",
+    "ko": "1x12 클로즈드 백"
+   },
    "size": "1x12",
    "speaker": "Celestion G12H Creamback",
    "open": false,
    "bright": 3,
    "mid": "f",
    "low": 2,
-   "note": "굵은 저음, 단단하고 플랫",
+   "note": {
+    "en": "Big lows, firm and flat",
+    "ko": "굵은 저음, 단단하고 플랫"
+   },
    "estimated": false
   },
   {
    "id": "g12h-c-1x12-open",
    "name": "G12H-C 1x12 Open",
+   "family": "creamback",
    "block": "Celestion IR",
-   "desc": "1x12 오픈 백",
+   "desc": {
+    "en": "1x12 open back",
+    "ko": "1x12 오픈 백"
+   },
    "size": "1x12",
    "speaker": "Celestion G12H Creamback",
    "open": true,
    "bright": 3,
    "mid": "f",
    "low": 1,
-   "note": "굵은 저음, 단단하고 플랫",
+   "note": {
+    "en": "Big lows, firm and flat",
+    "ko": "굵은 저음, 단단하고 플랫"
+   },
    "estimated": false
   },
   {
    "id": "blue-2x12-close",
    "name": "Blue 2x12 Close",
+   "family": "alnico",
    "block": "Celestion IR",
-   "desc": "2x12 클로즈드 백",
+   "desc": {
+    "en": "2x12 closed back",
+    "ko": "2x12 클로즈드 백"
+   },
    "size": "2x12",
    "speaker": "Celestion Alnico Blue",
    "open": false,
    "bright": 5,
    "mid": "m",
    "low": 3,
-   "note": "반짝이는 차임, 섬세함",
+   "note": {
+    "en": "Sparkly chime, delicate",
+    "ko": "반짝이는 차임, 섬세함"
+   },
    "estimated": false
   },
   {
    "id": "blue-2x12-open",
    "name": "Blue 2x12 Open",
+   "family": "alnico",
    "block": "Celestion IR",
-   "desc": "2x12 오픈 백",
+   "desc": {
+    "en": "2x12 open back",
+    "ko": "2x12 오픈 백"
+   },
    "size": "2x12",
    "speaker": "Celestion Alnico Blue",
    "open": true,
    "bright": 5,
    "mid": "m",
    "low": 2,
-   "note": "반짝이는 차임, 섬세함",
+   "note": {
+    "en": "Sparkly chime, delicate",
+    "ko": "반짝이는 차임, 섬세함"
+   },
    "estimated": false
   },
   {
    "id": "g12h-a-2x12-close",
    "name": "G12H-A 2x12 Close",
+   "family": "g12h",
    "block": "Celestion IR",
-   "desc": "2x12 클로즈드 백",
+   "desc": {
+    "en": "2x12 closed back",
+    "ko": "2x12 클로즈드 백"
+   },
    "size": "2x12",
    "speaker": "Celestion G12H Anniversary",
    "open": false,
    "bright": 4,
    "mid": "f",
    "low": 3,
-   "note": "두꺼운 저음과 또렷한 고음",
+   "note": {
+    "en": "Thick lows and defined highs",
+    "ko": "두꺼운 저음과 또렷한 고음"
+   },
    "estimated": false
   },
   {
    "id": "g12h-a-2x12-open",
    "name": "G12H-A 2x12 Open",
+   "family": "g12h",
    "block": "Celestion IR",
-   "desc": "2x12 오픈 백",
+   "desc": {
+    "en": "2x12 open back",
+    "ko": "2x12 오픈 백"
+   },
    "size": "2x12",
    "speaker": "Celestion G12H Anniversary",
    "open": true,
    "bright": 4,
    "mid": "f",
    "low": 2,
-   "note": "두꺼운 저음과 또렷한 고음",
+   "note": {
+    "en": "Thick lows and defined highs",
+    "ko": "두꺼운 저음과 또렷한 고음"
+   },
    "estimated": false
   },
   {
    "id": "g12h-c-2x12-close",
    "name": "G12H-C 2x12 Close",
+   "family": "creamback",
    "block": "Celestion IR",
-   "desc": "2x12 클로즈드 백",
+   "desc": {
+    "en": "2x12 closed back",
+    "ko": "2x12 클로즈드 백"
+   },
    "size": "2x12",
    "speaker": "Celestion G12H Creamback",
    "open": false,
    "bright": 3,
    "mid": "f",
    "low": 3,
-   "note": "굵은 저음, 단단하고 플랫",
+   "note": {
+    "en": "Big lows, firm and flat",
+    "ko": "굵은 저음, 단단하고 플랫"
+   },
    "estimated": false
   },
   {
    "id": "g12h-c-2x12-open",
    "name": "G12H-C 2x12 Open",
+   "family": "creamback",
    "block": "Celestion IR",
-   "desc": "2x12 오픈 백",
+   "desc": {
+    "en": "2x12 open back",
+    "ko": "2x12 오픈 백"
+   },
    "size": "2x12",
    "speaker": "Celestion G12H Creamback",
    "open": true,
    "bright": 3,
    "mid": "f",
    "low": 2,
-   "note": "굵은 저음, 단단하고 플랫",
+   "note": {
+    "en": "Big lows, firm and flat",
+    "ko": "굵은 저음, 단단하고 플랫"
+   },
    "estimated": false
   },
   {
    "id": "g12m-c-2x12-close",
    "name": "G12M-C 2x12 Close",
+   "family": "creamback",
    "block": "Celestion IR",
-   "desc": "2x12 클로즈드 백",
+   "desc": {
+    "en": "2x12 closed back",
+    "ko": "2x12 클로즈드 백"
+   },
    "size": "2x12",
    "speaker": "Celestion G12M Creamback",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 3,
-   "note": "그린백 성향에 파워 추가",
+   "note": {
+    "en": "Greenback character with more power",
+    "ko": "그린백 성향에 파워 추가"
+   },
    "estimated": false
   },
   {
    "id": "g12m-c-2x12-open",
    "name": "G12M-C 2x12 Open",
+   "family": "creamback",
    "block": "Celestion IR",
-   "desc": "2x12 오픈 백",
+   "desc": {
+    "en": "2x12 open back",
+    "ko": "2x12 오픈 백"
+   },
    "size": "2x12",
    "speaker": "Celestion G12M Creamback",
    "open": true,
    "bright": 3,
    "mid": "m",
    "low": 2,
-   "note": "그린백 성향에 파워 추가",
+   "note": {
+    "en": "Greenback character with more power",
+    "ko": "그린백 성향에 파워 추가"
+   },
    "estimated": false
   },
   {
    "id": "green-2x12",
    "name": "Green 2x12",
+   "family": "greenback",
    "block": "Celestion IR",
-   "desc": "2x12 클로즈드 백",
+   "desc": {
+    "en": "2x12 closed back",
+    "ko": "2x12 클로즈드 백"
+   },
    "size": "2x12",
    "speaker": "Celestion Greenback",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 3,
-   "note": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시",
+   "note": {
+    "en": "Warm mids, vintage British that breaks up early",
+    "ko": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시"
+   },
    "estimated": false
   },
   {
    "id": "v30-2x12",
    "name": "V30 2x12",
+   "family": "v30",
    "block": "Celestion IR",
-   "desc": "2x12 클로즈드 백",
+   "desc": {
+    "en": "2x12 closed back",
+    "ko": "2x12 클로즈드 백"
+   },
    "size": "2x12",
    "speaker": "Celestion Vintage 30",
    "open": false,
    "bright": 4,
    "mid": "m",
    "low": 3,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   },
   {
    "id": "g12-65-4x12",
    "name": "G12-65 4x12",
+   "family": "g12h",
    "block": "Celestion IR",
-   "desc": "4x12 클로즈드 백",
+   "desc": {
+    "en": "4x12 closed back",
+    "ko": "4x12 클로즈드 백"
+   },
    "size": "4x12",
    "speaker": "Celestion G12-65",
    "open": false,
    "bright": 3,
    "mid": "f",
    "low": 5,
-   "note": "따뜻하고 부드러운 고음",
+   "note": {
+    "en": "Warm, smooth highs",
+    "ko": "따뜻하고 부드러운 고음"
+   },
    "estimated": false
   },
   {
    "id": "g12h-a-4x12",
    "name": "G12H-A 4x12",
+   "family": "g12h",
    "block": "Celestion IR",
-   "desc": "4x12 클로즈드 백",
+   "desc": {
+    "en": "4x12 closed back",
+    "ko": "4x12 클로즈드 백"
+   },
    "size": "4x12",
    "speaker": "Celestion G12H Anniversary",
    "open": false,
    "bright": 4,
    "mid": "f",
    "low": 5,
-   "note": "두꺼운 저음과 또렷한 고음",
+   "note": {
+    "en": "Thick lows and defined highs",
+    "ko": "두꺼운 저음과 또렷한 고음"
+   },
    "estimated": false
   },
   {
    "id": "g12h-c-4x12",
    "name": "G12H-C 4x12",
+   "family": "creamback",
    "block": "Celestion IR",
-   "desc": "4x12 클로즈드 백",
+   "desc": {
+    "en": "4x12 closed back",
+    "ko": "4x12 클로즈드 백"
+   },
    "size": "4x12",
    "speaker": "Celestion G12H Creamback",
    "open": false,
    "bright": 3,
    "mid": "f",
    "low": 5,
-   "note": "굵은 저음, 단단하고 플랫",
+   "note": {
+    "en": "Big lows, firm and flat",
+    "ko": "굵은 저음, 단단하고 플랫"
+   },
    "estimated": false
   },
   {
    "id": "g12m-c-4x12",
    "name": "G12M-C 4x12",
+   "family": "creamback",
    "block": "Celestion IR",
-   "desc": "4x12 클로즈드 백",
+   "desc": {
+    "en": "4x12 closed back",
+    "ko": "4x12 클로즈드 백"
+   },
    "size": "4x12",
    "speaker": "Celestion G12M Creamback",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "그린백 성향에 파워 추가",
+   "note": {
+    "en": "Greenback character with more power",
+    "ko": "그린백 성향에 파워 추가"
+   },
    "estimated": false
   },
   {
    "id": "green-4x12",
    "name": "Green 4x12",
+   "family": "greenback",
    "block": "Celestion IR",
-   "desc": "4x12 클로즈드 백",
+   "desc": {
+    "en": "4x12 closed back",
+    "ko": "4x12 클로즈드 백"
+   },
    "size": "4x12",
    "speaker": "Celestion Greenback",
    "open": false,
    "bright": 3,
    "mid": "m",
    "low": 5,
-   "note": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시",
+   "note": {
+    "en": "Warm mids, vintage British that breaks up early",
+    "ko": "따뜻한 미드, 일찍 찌그러지는 빈티지 브리티시"
+   },
    "estimated": false
   },
   {
    "id": "v30-4x12",
    "name": "V30 4x12",
+   "family": "v30",
    "block": "Celestion IR",
-   "desc": "4x12 클로즈드 백",
+   "desc": {
+    "en": "4x12 closed back",
+    "ko": "4x12 클로즈드 백"
+   },
    "size": "4x12",
    "speaker": "Celestion Vintage 30",
    "open": false,
    "bright": 4,
    "mid": "m",
    "low": 5,
-   "note": "공격적인 어퍼 미드, 록·메탈 표준",
+   "note": {
+    "en": "Aggressive upper mids, the rock and metal standard",
+    "ko": "공격적인 어퍼 미드, 록·메탈 표준"
+   },
    "estimated": false
   }
  ]

@@ -49,3 +49,39 @@ test("앰프 노브 추천은 해당 앰프에 있는 노브만 낸다", () => {
   const s = ampSettings(a, { low: 0, mid: 0, high: 1 }, gainPlan({ amp: a, target: "edge" }));
   assert.deepEqual(s.knobs.map((k) => k.name), a.knobs);
 });
+
+test("i18n: every key tone.js can emit has English and Korean text", async () => {
+  const { DICT } = await import("../js/i18n.js");
+  const keys = new Set();
+  for (const g of guitars) for (const pos of g.positions) for (const amp of amps.slice(0, 51)) for (const target of ["clean", "edge", "crunch", "lead"]) {
+    const ped = [drives[amps.indexOf(amp) % drives.length], drives.find((d) => d.type === "fuzz")];
+    const r = buildChain({ guitar: g, pos, amp, cab: cabs[amps.indexOf(amp)], pedals: ped, target, voicing: "scoop" });
+    for (const a of [...r.advice.warn, ...r.advice.tips]) keys.add(`adv.${a.k}`);
+    for (const k of [...r.amp.knobs, ...r.cab, ...r.pedals.flatMap((p) => p.knobs)]) {
+      if (k.note) keys.add(`n.${k.note}`);
+      if (typeof k.value === "string") keys.add(`v.${k.value}`);
+    }
+  }
+  assert.ok(keys.size > 10);
+  for (const k of keys) for (const l of ["en", "ko"]) assert.ok(DICT[l][k], `${l} ${k}`);
+  assert.deepEqual(Object.keys(DICT.en).sort(), Object.keys(DICT.ko).sort());
+});
+
+test("data: text fields are bilingual and every item belongs to a family", () => {
+  const walk = (o, path) => {
+    if (o && typeof o === "object" && !Array.isArray(o) && ("en" in o || "ko" in o)) {
+      assert.ok(o.en && o.ko, path);
+      assert.ok(!/[가-힣]/.test(o.en), `Korean in en: ${path}`);
+    } else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) walk(v, `${path}.${k}`);
+    else if (typeof o === "string") assert.ok(!/[가-힣]/.test(o), `untranslated: ${path}`);
+  };
+  for (const f of ["amps", "drives", "cabs", "guitars"]) {
+    const j = JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+    walk(j.items, f);
+    if (f !== "guitars") {
+      const ids = new Set(j.meta.families.map((x) => x.id));
+      for (const x of j.items) assert.ok(ids.has(x.family), `${f} ${x.id} family`);
+      for (const id of ids) assert.ok(j.items.some((x) => x.family === id), `${f} empty family ${id}`);
+    }
+  }
+});
