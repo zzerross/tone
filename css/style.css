@@ -4,7 +4,7 @@
    COLOUR white ground, silver panel, ink; scooped blue, flat graphite, mid-push orange
    TYPE Archivo for names and figures + Noto Sans KR for text
    LAYOUT panel header with tabs; map + detail side by side, stacked under 760px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#141518,#eceef1);--mute:light-dark(#5d6168,#a4a9b1);--panel:light-dark(#e3e5e8,#1d1f24);--line:light-dark(#d3d6db,#2e3138);--card:light-dark(#f6f7f8,#191b1f);--s:light-dark(#1f5fd1,#5b93f5);--f:light-dark(#5b6068,#9aa0a8);--m:light-dark(#e2560f,#ff8a4c);--warn:light-dark(#b42318,#ff7a6e);--ok:light-dark(#1f5fd1,#5b93f5);--gx0:light-dark(#4b3a7a,#7e6bc4);--gx1:light-dark(#e3b505,#f4cf4a);--gy:light-dark(#1d9a5f,#36c283);--gy0:light-dark(#d4ece0,#1f3a2e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#141518,#eceef1);--mute:light-dark(#5d6168,#a4a9b1);--panel:light-dark(#e3e5e8,#1d1f24);--line:light-dark(#d3d6db,#2e3138);--card:light-dark(#f6f7f8,#191b1f);--s:light-dark(#1f5fd1,#5b93f5);--f:light-dark(#5b6068,#9aa0a8);--m:light-dark(#e2560f,#ff8a4c);--warn:light-dark(#b42318,#ff7a6e);--ok:light-dark(#1f5fd1,#5b93f5)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -153,15 +153,16 @@ button,select,input{font:inherit;color:inherit}
 @media(max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr)}.fig{height:min(118vw,560px)}}
 
 /* ---- shared: icon map, pips, axis wash ---- */
-:root{--map-font:Archivo,"Noto Sans KR",sans-serif;--icon-ink:light-dark(#22252a,#8f96a0);--accent:light-dark(#b98a2e,#d9b25a);--wx0:var(--gx0);--wx1:var(--gx1);--wy:var(--gy);--wash:.13}
-@media (prefers-color-scheme:dark){:root{--wash:.11}}
-:root[data-theme=dark]{--wash:.11}
-:root[data-theme=light]{--wash:.13}
+:root{--map-font:Archivo,"Noto Sans KR",sans-serif;--icon-ink:light-dark(#22252a,#8f96a0);--accent:light-dark(#b98a2e,#d9b25a);--wx0:light-dark(var(--ink),#000);--wx1:light-dark(var(--card),var(--ink));--wy:light-dark(var(--ink),#000);--wash:.08}
+@media (prefers-color-scheme:dark){:root{--wash:.1}}
+:root[data-theme=dark]{--wash:.1}
+:root[data-theme=light]{--wash:.08}
 .fig{height:clamp(500px,46vw,600px)}
 .fig svg .frame{fill:none;stroke:var(--line);stroke-width:1}
 .fig svg .quad{font-size:12px;fill:var(--mute);opacity:.8}
 .fig svg .wx0{stop-color:var(--wx0)}.fig svg .wx1{stop-color:var(--wx1)}
-.fig svg .wy0{stop-color:var(--wy);stop-opacity:0}.fig svg .wy1{stop-color:var(--wy);stop-opacity:1}
+/* ink deepens toward low values on both axes (bottom-left = dark, breaks up early) */
+.fig svg .wy0{stop-color:var(--wy);stop-opacity:1}.fig svg .wy1{stop-color:var(--wy);stop-opacity:0}
 .fig svg .wx{opacity:var(--wash)}.fig svg .wy{opacity:calc(var(--wash) * .9)}
 .fig svg .lead{stroke:var(--mute);stroke-width:.8;stroke-dasharray:1.5 2;pointer-events:none}
 .fig svg .bub .b{fill:var(--accent);fill-opacity:0;stroke:none}
@@ -172,8 +173,7 @@ button,select,input{font:inherit;color:inherit}
 .fig svg .ico{filter:drop-shadow(0 1.5px 1.5px light-dark(rgba(0,0,0,.18),rgba(0,0,0,.5)))}
 .pips{display:inline-flex;gap:5px;align-items:center}
 .pips i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line);box-sizing:border-box}
-.pips.px i.on{background:var(--wx1);border-color:var(--wx1)}
-.pips.py i.on{background:var(--wy);border-color:var(--wy)}
+.pips i.on{background:var(--ink);border-color:var(--ink)}
 .mini .pips i{width:9px;height:9px}
 
 /* ---- style switch ---- */
@@ -191,7 +191,7 @@ button,select,input{font:inherit;color:inherit}
   --paper:light-dark(#f2f0e9,#0f1b30);--card:light-dark(#f7f6f1,#13213a);--bg:var(--paper);--panel:var(--paper);
   --ink:light-dark(#2f68cc,#b3c9f2);--mute:color-mix(in srgb,var(--ink) 74%,var(--paper));--line:color-mix(in srgb,var(--ink) 42%,var(--paper));
   --s:var(--ink);--f:color-mix(in srgb,var(--ink) 45%,var(--paper));--m:var(--ink);--warn:var(--ink);--ok:var(--ink);
-  --accent:var(--ink);--wx0:light-dark(var(--ink),#000);--wx1:light-dark(var(--card),var(--ink));--wy:light-dark(var(--ink),#000);--wash:.1;--duo:1;
+  --accent:var(--ink);--wash:.1;--duo:1;
   --hand:"Nanum Pen Script","Noto Sans KR",cursive;--type:"Times New Roman",Times,"Noto Sans KR",serif;
   --map-font:var(--hand);--map-fs:1.42}
 @media(max-width:560px){:root[data-style=field]{--map-fs:1.28}}
@@ -265,6 +265,3 @@ button,select,input{font:inherit;color:inherit}
 [data-style=field] .fig svg .frame{rx:0}
 [data-style=field] #reset{text-decoration:underline;text-underline-offset:3px;padding-left:0}
 [data-style=field] #reset::before{display:none}
-[data-style=field] .pips i.on{background:var(--ink);border-color:var(--ink)}
-/* field: ink deepens toward low values on both axes (bottom-left = dark, breaks up early) */
-[data-style=field] .fig svg .wy0{stop-opacity:1}[data-style=field] .fig svg .wy1{stop-opacity:0}
