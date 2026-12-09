@@ -83,7 +83,7 @@ export function initChain(data) {
   }
 
   const setCard = (title, sub, knobs) => `<div class="set"><h3>${esc(title)}</h3><small>${esc(sub)}</small><table>${knobs.map((k) =>
-    `<tr><td>${esc(k.name)}${k.note ? `<span class="n">${esc(t(`n.${k.note}`))}</span>` : ""}</td><td>${esc(typeof k.value === "number" ? k.value : t(`v.${k.value}`))}</td></tr>`).join("")}</table></div>`;
+    `<tr><td>${esc(k.name)}${k.note ? `<span class="n">${esc(t(`n.${k.note}`))}</span>` : ""}</td><td>${esc(typeof k.value === "number" ? `${k.value}%` : t(`v.${k.value}`))}</td></tr>`).join("")}</table></div>`;
 
   function render() {
     const c = ctx(), r = buildChain(c);

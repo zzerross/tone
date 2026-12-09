@@ -18,7 +18,7 @@ Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도�
 - **빌드 없는 정적 HTML/JS.** 프레임워크, 번들러, npm 의존성을 넣지 않는다. ES 모듈을 `<script type="module">`로 바로 쓴다. 외부 리소스는 Google Fonts만 쓴다(Archivo, Nanum Pen Script, Noto Sans KR).
 - **데이터와 로직을 분리한다.** 장비 정보는 `data/*.json`, 계산은 `js/tone.js`(DOM 없는 순수 함수), 화면은 `js/map.js`·`js/chain.js`에 둔다.
 - **출처를 구분한다.** 모델 이름, 원본 장비, 노브 목록(`knobs`)은 Hotone의 *Ampero II Effect List (Firmware V1.4.0)* PDF에서 옮긴 사실이다. `bright`, `mid`, `headroom`, `gain`, `tight`, `low`, `tele`, `strat`와 추천 노브 값은 원본 장비의 평판을 바탕으로 한 **주관적 추정**이다. UI와 문서에서 이 구분을 지운다거나 측정값처럼 쓰지 않는다.
-- 노브 추천은 해당 모델의 `knobs`에 있는 노브만 낸다. Ampero II 노브 범위는 0~100으로 가정한다(미확인).
+- 노브 추천은 해당 모델의 `knobs`에 있는 노브만 낸다. Ampero II 노브는 단위(dB, Hz 등) 표기가 없으면 0~100이고, 기본값은 대개 50(12시, 중립)이다(사용자 확인. Effect List 54쪽의 "set to 50 to keep neutral"도 같은 뜻). 화면에는 단위 없는 값을 `%`로 표시한다.
 - **문구는 `js/i18n.js`의 `DICT.en`/`DICT.ko`에.** HTML 정적 문구는 `data-i18n`(텍스트)·`data-i18n-aria`(aria-label) 속성으로 넣는다. `js/tone.js`는 문자열 대신 키를 돌려준다(노브 메모 `n.*`, 값 `v.*`, 경고·팁 `adv.*`, 게인 단계 `sat.*`).
 - 데이터의 설명 문구(`note`, `desc`, `speaker`, 일부 `real`, 기타의 `role`·`spec`·`tip`·포지션 이름)는 `{ "en": ..., "ko": ... }` 객체이고 화면에선 `tx()`로 고른다. 모델 이름·노브 이름은 영어 문자열 그대로.
 - 라이트/다크 테마 모두 읽혀야 한다. CSS 변수는 `css/style.css`의 `:root`에 있다.
