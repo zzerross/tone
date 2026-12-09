@@ -32,6 +32,8 @@ const CATS = {
   },
 };
 const D0 = { x0: 0.5, x1: 5.5, y0: 0.5, y1: 5.5 };
+// Meter in the same colors as the map background: the fill shows the slice of the full 1-5 gradient up to v.
+const bar = (v, k) => `<div class="bar g${k}"><i style="width:${v * 20}%;background-size:${(500 / v).toFixed(1)}% 100%"></i></div>`;
 const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2);
 const lerpD = (a, b, p) => ({ x0: a.x0 + (b.x0 - a.x0) * p, x1: a.x1 + (b.x1 - a.x1) * p, y0: a.y0 + (b.y0 - a.y0) * p, y1: a.y1 + (b.y1 - a.y1) * p });
 
@@ -99,11 +101,11 @@ export function initMap(data, { addToChain }) {
     const d = cur().find((x) => x.id === sel[st.cat]);
     if (!d || !ok(d)) { $("info").innerHTML = `<p class="real">${t("none")}</p>`; return; }
     const c = CATS[st.cat];
-    const m = (l, v) => `<div class="meter"><span>${l}</span><div class="bar"><i style="width:${v * 20}%"></i></div></div>`;
+    const m = (l, v, k) => `<div class="meter"><span>${l}</span>${bar(v, k)}</div>`;
     $("info").innerHTML = `<p class="famtag"><button type="button" class="linkish" data-fam="${d.fam}">${esc(famName(d.fam))}</button></p>
       <h2>${esc(d.name)}</h2><p class="real">${esc(d.sub)}</p>
       <div class="chips">${d.chips.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}<span class="chip" style="border-color:${col(d.m)};color:${col(d.m)}">${t(`mid.${d.m}`)}</span></div>
-      ${m(t("x.name"), d.x)}${m(t(`${st.cat}.y.name`), d.y)}<p style="margin:0">${esc(d.note)}</p>
+      ${m(t("x.name"), d.x, "x")}${m(t(`${st.cat}.y.name`), d.y, "y")}<p style="margin:0">${esc(d.note)}</p>
       ${c.fit ? `<div class="fit"><span>${t("tele")} <b>${FIT[d.tele]}</b></span><span>${t("strat")} <b>${FIT[d.strat]}</b></span><span style="color:var(--mute)">${t("fit.key")}</span></div>` : ""}
       <div><button type="button" class="btn" id="add">${t("add")}</button></div>`;
     $("add").onclick = () => addToChain(c.kind, d.id);
@@ -238,8 +240,17 @@ export function initMap(data, { addToChain }) {
     const k = (D0.x1 - D0.x0) / (D.x1 - D.x0); // zoom factor for bubble radii
     const X = (x) => sx(g, D, x), Y = (y) => sy(g, D, y);
     const yl = g.sm ? "ys" : "y", pw = g.W - g.R, ph = g.H - g.B;
-    let o = `<defs><clipPath id="plot"><rect x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/></clipPath></defs>`;
+    // Background gradients are anchored to data values 1 and 5 (userSpaceOnUse), so a zoomed view
+    // shows only the matching slice of the full color range.
+    const gx = `x1="${X(1)}" y1="0" x2="${X(5)}" y2="0" gradientUnits="userSpaceOnUse"`, gy = `x1="0" y1="${Y(1)}" x2="0" y2="${Y(5)}" gradientUnits="userSpaceOnUse"`;
+    let o = `<defs><clipPath id="plot"><rect x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/></clipPath>
+      <linearGradient id="gx" ${gx}><stop offset="0" style="stop-color:var(--gx0)"/><stop offset="1" style="stop-color:var(--gx1)"/></linearGradient>
+      <linearGradient id="gy" ${gy}><stop offset="0" style="stop-color:var(--gy);stop-opacity:0"/><stop offset="1" style="stop-color:var(--gy);stop-opacity:1"/></linearGradient>
+      <linearGradient id="gys" ${gy}><stop offset="0" style="stop-color:var(--gy0)"/><stop offset="1" style="stop-color:var(--gy)"/></linearGradient></defs>`;
     o += `<rect class="bg" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/>`;
+    o += `<rect class="tint tx" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}" fill="url(#gx)"/>`;
+    o += `<rect class="tint ty" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}" fill="url(#gy)"/>`;
+    o += `<rect x="${g.L}" y="${ph}" width="${pw - g.L}" height="4" fill="url(#gx)"/><rect x="${g.L - 4}" y="${g.T}" width="4" height="${ph - g.T}" fill="url(#gys)"/>`;
     o += `<g clip-path="url(#plot)">`;
     for (let i = 1; i <= 5; i++) {
       o += `<line class="grid" x1="${X(i)}" y1="${g.T}" x2="${X(i)}" y2="${ph}"/><line class="grid" x1="${g.L}" y1="${Y(i)}" x2="${pw}" y2="${Y(i)}"/>`;
@@ -247,8 +258,8 @@ export function initMap(data, { addToChain }) {
     o += "</g>";
     for (let i = 1; i <= 5; i++) {
       const x = X(i), y = Y(i);
-      if (x > g.L + 4 && x < pw - 4) o += `<text class="tick" x="${x}" y="${ph + 12}" text-anchor="middle">${i}</text>`;
-      if (y > g.T + 4 && y < ph - 4) o += `<text class="tick" x="${g.L - 5}" y="${y + 3.5}" text-anchor="end">${i}</text>`;
+      if (x > g.L + 4 && x < pw - 4) o += `<text class="tick" x="${x}" y="${ph + 15}" text-anchor="middle">${i}</text>`;
+      if (y > g.T + 4 && y < ph - 4) o += `<text class="tick" x="${g.L - 7}" y="${y + 3.5}" text-anchor="end">${i}</text>`;
     }
     o += `<text class="axis" x="${g.L}" y="${ph + 25}">← ${esc(t("x.lo"))}</text><text class="axis" x="${pw}" y="${ph + 25}" text-anchor="end">${esc(t("x.hi"))} →</text>`;
     o += `<text class="axis" transform="translate(${g.sm ? 10 : 14},${ph}) rotate(-90)">${esc(t(`${st.cat}.${yl}.lo`))} ←</text><text class="axis" transform="translate(${g.sm ? 10 : 14},${g.T}) rotate(-90)" text-anchor="end">→ ${esc(t(`${st.cat}.${yl}.hi`))}</text>`;
@@ -355,7 +366,7 @@ export function initMap(data, { addToChain }) {
         <div class="list">${ms.map((d) => `<article class="item${d.id === sel[st.cat] ? " on" : ""}" style="--c:${col(d.m)}" data-id="${d.id}" tabindex="0">
           <h4>${esc(d.name)}</h4><p class="real">${esc(d.sub)}</p>
           <div class="chips">${d.chips.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>
-          <div class="mini"><span>${t("x.name")}</span><div class="bar"><i style="width:${d.x * 20}%"></i></div><span>${t(`${st.cat}.y.name`)}</span><div class="bar"><i style="width:${d.y * 20}%"></i></div></div>
+          <div class="mini"><span>${t("x.name")}</span>${bar(d.x, "x")}<span>${t(`${st.cat}.y.name`)}</span>${bar(d.y, "y")}</div>
           <p class="note">${esc(d.note)}</p>
           <div class="fit" style="font-size:13px"><span>${esc(d.meta)}</span>${c.fit ? `<span>${t("tele")} <b>${FIT[d.tele]}</b> ${t("strat")} <b>${FIT[d.strat]}</b></span>` : ""}</div>
         </article>`).join("")}</div></section>`;

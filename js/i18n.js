@@ -45,7 +45,7 @@ export const DICT = {
     "crumb.all": "All families", "crumb.back": "All", "crumb.tip": "Tap a bubble to open a family",
     "crumb.in": "{n} of {total} shown",
     "map.aria": "Tone map",
-    "hint": "Each bubble is a family of similar gear, placed at its members' average position. The dots inside show each model's midrange voicing. Tap a bubble to zoom in, then tap a model for details.",
+    "hint": "Each bubble is a family of similar gear, placed at its members' average position. The dots inside show each model's midrange voicing. Tap a bubble to zoom in, then tap a model for details. The background color shows where you are on each axis, even when zoomed: violet to yellow is dark to bright, and more green means higher on the vertical axis.",
 
     "c.guitar": "Guitar", "c.pos": "Pickup position", "c.pedal": "Pedal {n}", "c.amp": "Amp", "c.cab": "Cabinet / IR",
     "c.cabNode": "Cabinet", "c.target": "Target gain", "c.voicing": "Desired mids", "c.reset": "Reset", "c.none": "None",
@@ -109,7 +109,7 @@ export const DICT = {
     "crumb.all": "전체 패밀리", "crumb.back": "전체", "crumb.tip": "버블을 누르면 패밀리가 펼쳐집니다",
     "crumb.in": "{total}개 중 {n}개 표시",
     "map.aria": "성향 지도",
-    "hint": "버블 하나가 비슷한 장비를 묶은 패밀리이고, 멤버들의 평균 위치에 놓입니다. 안쪽 점은 모델별 미드 성향입니다. 버블을 누르면 확대되고, 모델을 누르면 자세히 보입니다.",
+    "hint": "버블 하나가 비슷한 장비를 묶은 패밀리이고, 멤버들의 평균 위치에 놓입니다. 안쪽 점은 모델별 미드 성향입니다. 버블을 누르면 확대되고, 모델을 누르면 자세히 보입니다. 배경색은 확대해도 각 축에서의 위치를 알려 줍니다. 보라에서 노랑으로 갈수록 밝고, 초록이 짙을수록 세로축 값이 큽니다.",
 
     "c.guitar": "기타", "c.pos": "픽업 포지션", "c.pedal": "페달 {n}", "c.amp": "앰프", "c.cab": "캐비닛 / IR",
     "c.cabNode": "캐비닛", "c.target": "목표 게인", "c.voicing": "원하는 미드", "c.reset": "처음 상태로", "c.none": "없음",
