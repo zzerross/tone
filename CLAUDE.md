@@ -1,0 +1,81 @@
+# CLAUDE.md
+
+Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도와 시그널 체인 빌더가 있다. 사용자와는 **한국어**로 대화하고, UI 문구도 한국어로 쓴다.
+
+- 배포: GitHub Pages, `main` 브랜치 루트 → https://zzerross.github.io/tone/
+- 사용자는 주로 휴대폰으로 확인한다. 모바일(390px) 화면이 1순위다.
+
+## 사용자의 장비
+
+- 메인: Fender American Ultra II Telecaster (Ultra II Noiseless Vintage Tele, 알니코 5)
+- 서브: Fender American Series Stratocaster 2005 (Z5 시리얼, 알니코 5 싱글 3개, 조금 더 감은 브릿지, 노로드 톤)
+- 멀티이펙터: Hotone Ampero II
+
+추천과 궁합(`tele`, `strat`)은 이 두 기타를 기준으로 판단한다.
+
+## 원칙
+
+- **빌드 없는 정적 HTML/JS.** 프레임워크, 번들러, npm 의존성을 넣지 않는다. ES 모듈을 `<script type="module">`로 바로 쓴다. 외부 리소스는 Google Fonts만 쓴다.
+- **데이터와 로직을 분리한다.** 장비 정보는 `data/*.json`, 계산은 `js/tone.js`(DOM 없는 순수 함수), 화면은 `js/map.js`·`js/chain.js`에 둔다.
+- **출처를 구분한다.** 모델 이름, 원본 장비, 노브 목록(`knobs`)은 Hotone의 *Ampero II Effect List (Firmware V1.4.0)* PDF에서 옮긴 사실이다. `bright`, `mid`, `headroom`, `gain`, `tight`, `low`, `tele`, `strat`와 추천 노브 값은 원본 장비의 평판을 바탕으로 한 **주관적 추정**이다. UI와 문서에서 이 구분을 지운다거나 측정값처럼 쓰지 않는다.
+- 노브 추천은 해당 모델의 `knobs`에 있는 노브만 낸다. Ampero II 노브 범위는 0~100으로 가정한다(미확인).
+- 라이트/다크 테마 모두 읽혀야 한다. CSS 변수는 `css/style.css`의 `:root`에 있다.
+
+## 구조
+
+```
+index.html        뼈대. 탭 2개: #map 성향 지도, #chain 체인 빌더 (hash 라우팅)
+css/style.css     전체 스타일
+js/app.js         JSON 로드, 탭 라우팅, 지도 → 체인 연결
+js/map.js         카테고리(CATS: amps/drives/cabs)별 축·필터·정규화, SVG 산점도, 목록
+js/chain.js       체인 빌더 폼과 결과 패널. 상태는 localStorage "tone.chain.v1"
+js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain
+js/util.js        esc, 라벨 상수, localStorage 래퍼
+data/amps.json    51개. 원본 앰프 1대 = 1항목. Clean/Drive/Lead 채널과 AMP·PRE AMP 중복은 channels로 묶음
+data/drives.json  44개. type: boost | od | dist | fuzz (베이스용 드라이브는 제외)
+data/cabs.json    80개. Guitar Cab S 30, Guitar Cab L 30, Celestion IR 20. estimated=true면 스피커 추정
+data/guitars.json 기타 2대와 픽업 포지션별 low/mid/high/out
+tests/            node:test
+```
+
+JSON 파일이 원본이다. 생성 스크립트는 없으니 직접 고친다. 모든 JSON은 `{ "meta": {...}, "items": [...] }` 모양이다.
+
+### 데이터 필드
+
+| 필드 | 값 |
+|---|---|
+| `id` | 이름에서 만든 slug. 파일 안에서 고유해야 함 |
+| `bright` | 1 어두움 ~ 5 밝음 |
+| `mid` | `s` 스쿱드, `f` 플랫, `m` 미드 강조 |
+| `headroom` | 앰프. 1 빨리 깨짐 ~ 5 클린 유지 |
+| `gain` | 앰프 1 클린 / 2 크런치 / 3 하이게인. 드라이브 1~5 |
+| `tight` | 드라이브가 저음을 조이는 정도 0~2 |
+| `low` | 캐비닛 저음 1~5 (크기 기준, 오픈 백이면 1 낮춤) |
+| `tele`, `strat` | 0 비추천, 1 조정하면 좋음, 2 잘 맞음 |
+| `knobs` | Ampero II 문서상의 노브 이름. 주 채널 기준 |
+
+지도 색: 스쿱드 `--s` 파랑, 플랫 `--f` 회색, 미드 강조 `--m` 주황.
+
+## 개발과 확인
+
+```sh
+python3 -m http.server 8000      # file://로 열면 fetch가 실패한다
+npm test                         # node --test tests/*.test.mjs, 의존성 없음
+python3 scripts/screenshot.py    # 서버가 8000에서 떠 있을 때. Playwright가 있으면 데스크톱/모바일 스크린샷
+```
+
+- 로직(`js/tone.js`)을 바꾸면 테스트를 추가하거나 고친다.
+- UI를 바꾸면 390px와 1280px에서 확인한다. 가로 스크롤(`scrollWidth`가 뷰포트보다 큼)이 생기면 안 된다.
+- 값은 텍스트로 넣는다. HTML 문자열에 데이터를 넣을 땐 `esc()`를 거친다.
+
+## 커밋
+
+- 메시지는 영어 명령형 제목 한 줄 + 필요하면 본문.
+- 사용자는 main에 바로 push하는 방식을 허락했다. 큰 변경이나 데이터를 대량으로 바꿀 땐 브랜치와 PR을 먼저 제안한다.
+
+## 다음 할 일 (사용자 요청 후보)
+
+- 성향 지도에서 점 옆에 이름을 바로 표시 (지금은 필터 결과가 12개 이하이거나 선택한 점만 표시). 점이 많은 칸에서 라벨이 겹치지 않게 처리해야 한다.
+- 모듈레이션, 딜레이, 리버브 블록 추가
+- 체인을 프리셋처럼 저장하고 링크로 공유 (hash는 `#map`, `#chain`만 쓰고 있음)
+- 실제로 들어 본 결과로 성향 값 보정

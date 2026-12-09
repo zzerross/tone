@@ -29,7 +29,10 @@ python3 -m http.server 8000
 
 ```sh
 npm test   # node 20 이상, 의존성 없음
+python3 scripts/screenshot.py   # 로컬 서버(8000)를 띄운 상태에서, Playwright로 데스크톱/모바일 스크린샷
 ```
+
+Claude Code로 작업할 때의 규칙과 맥락은 `CLAUDE.md`에 있습니다.
 
 ## GitHub Pages 배포
 
