@@ -52,7 +52,7 @@ async function start() {
     map.relabel();
     chain.relabel();
   });
-  // page style (storybook | modern); the inline script in index.html applies the saved one before paint
+  // page style (field | modern); the inline script in index.html applies the saved one before paint
   document.querySelector(".styles").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-style]");
     if (!b || b.dataset.style === document.documentElement.dataset.style) return;

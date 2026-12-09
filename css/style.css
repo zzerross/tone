@@ -184,54 +184,84 @@ button,select,input{font:inherit;color:inherit}
 .styles button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:560px){.prefs{position:static;justify-content:flex-end;flex-wrap:wrap;margin-bottom:-4px}}
 
-/* ===== Storybook style (default): warm paper, Fraunces, double rules ===== */
-:root[data-style=story]{--bg:light-dark(#f7f0e3,#1f1b17);--card:light-dark(#fbf7ee,#27221d);--panel:light-dark(#efe4d0,#2b251f);
-  --ink:light-dark(#3a2e26,#f0e6d6);--mute:light-dark(#7d6c5f,#b3a593);--line:light-dark(#d9c9ae,#463b30);
-  --s:light-dark(#3c72b0,#5a8ee6);--f:light-dark(#a3a09a,#878580);--m:light-dark(#c4552a,#e26f3c);
-  --ochre:light-dark(#b98a2e,#d9b25a);--sage:light-dark(#5f8f6e,#86b393);--rose:light-dark(#a8606b,#d4939c);
-  --icon-ink:light-dark(#2a211b,#9a8b7a);--wx0:light-dark(#4f6a9a,#7d96c8);--wx1:var(--ochre);--wy:var(--sage);--wash:.13;
-  --serif:Fraunces,"Noto Sans KR",Georgia,serif;--map-font:var(--serif)}
-[data-style=story] body{background-color:var(--bg);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .18  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-[data-style=story] .top{background:var(--panel);border-bottom:3px double var(--line)}
-[data-style=story] .top h1{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;font-variation-settings:"opsz" 144}
-[data-style=story] .top h1 span{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--rose)}
-[data-style=story] .tabs a{font-family:var(--serif);font-weight:600}
-[data-style=story] .tabs a[aria-current=page]{background:var(--bg)}
-[data-style=story] .seg button:not([aria-pressed=true]),[data-style=story] .f:not([aria-pressed=true]){background:var(--card)}
-[data-style=story] .crumb b,[data-style=story] .info h2,[data-style=story] .panel h2,[data-style=story] .famh,[data-style=story] .item h4,[data-style=story] .node b,[data-style=story] .set h3{font-family:var(--serif);font-weight:600;letter-spacing:0}
-[data-style=story] .fig{background:var(--card);border-color:var(--line);border-radius:14px;box-shadow:0 1px 0 var(--card),0 2px 10px light-dark(rgba(90,60,30,.08),rgba(0,0,0,.3))}
-[data-style=story] .fig svg .bg{fill:var(--card)}
-[data-style=story] .fig svg .frame{fill:none;stroke:var(--line);stroke-width:1}
-[data-style=story] .fig svg .grid{stroke:var(--line);stroke-dasharray:2 4}
-[data-style=story] .fig svg .tick{font-style:italic}
-[data-style=story] .fig svg .axis{font-style:italic;font-size:12.5px;fill:var(--mute)}
-[data-style=story] .fig svg .quad{font-style:italic;font-size:12px;fill:var(--rose);opacity:.75}
-[data-style=story] .fig svg .ico{filter:drop-shadow(0 1.5px 1.5px light-dark(rgba(90,60,30,.22),rgba(0,0,0,.5)))}
-[data-style=story] .fig svg .bub .b{fill:light-dark(rgba(185,138,46,.0),rgba(217,178,90,0));stroke:none}
-[data-style=story] .fig svg .bub:hover .b{fill:light-dark(rgba(185,138,46,.14),rgba(217,178,90,.14))}
-[data-style=story] .fig svg .bub .b.on{fill:light-dark(rgba(185,138,46,.22),rgba(217,178,90,.2));stroke:var(--ochre)!important;stroke-width:1.2}
-[data-style=story] .fig svg .bub:focus-visible .b{stroke:var(--s)!important;stroke-width:2}
-[data-style=story] .fig svg .bub circle{stroke:var(--card);stroke-width:.9}
-[data-style=story] .fig svg .mem circle:not(.tap){stroke:var(--card);stroke-width:1.5}
-[data-style=story] .fig svg .flab,[data-style=story] .fig svg .mlab{font-weight:600;stroke:var(--card)}
-[data-style=story] .fig svg .flab .cnt{font-style:italic;font-weight:500;fill:var(--rose)}
-[data-style=story] .fig svg .labbg{fill:var(--panel);stroke:var(--ochre)}
-[data-style=story] .fig svg .mlab.on{stroke:var(--panel)}
-[data-style=story] .info,[data-style=story] .panel,[data-style=story] .item{background:var(--card);border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px light-dark(#e8dcc6,#3a3129)}
-[data-style=story] .info{border-radius:14px;padding:22px}
-[data-style=story] .item{border-left:1px solid var(--line);position:relative}
-[data-style=story] .item::before{content:"";position:absolute;left:12px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--c)}
-[data-style=story] .item h4,[data-style=story] .item .real,[data-style=story] .item .note{padding-left:16px}
-[data-style=story] .item.on{outline:2px solid var(--ochre)}
-[data-style=story] .famtag .linkish{font-family:var(--serif);font-style:italic;text-decoration:none;color:var(--rose);font-size:15px}
-[data-style=story] .famtag .linkish::before{content:"❧ ";font-style:normal}
-[data-style=story] .chip{background:transparent;border-color:var(--line)}
-[data-style=story] .famh{border-bottom:3px double var(--line);font-size:21px}
-[data-style=story] .famh small{font-family:var(--serif);font-style:italic;color:var(--rose)}
-[data-style=story] .meter{grid-template-columns:6.5em auto}
-[data-style=story] .mini{grid-template-columns:auto auto auto auto;justify-content:start;gap:4px 10px}
-[data-style=story] .foot{background:var(--panel);border-top:3px double var(--line)}
-[data-style=story] .btn{background:var(--ink);border-radius:999px;font-family:var(--serif);font-weight:600}
-[data-style=story] .langs{background:var(--card)}
-@media (prefers-color-scheme:dark){:root[data-style=story]{--wash:.16}}
-:root[data-style=story][data-theme=dark]{--wash:.16}
+/* ===== Field note style (default): one ink on paper, like a printed survey form =====
+   Ink and paper only: voicing is told by fill (scooped = open ring, flat = tint, mid-forward = solid),
+   icons go through the #duo filter, handwriting for names, typewriter-ish serif capitals for labels. */
+:root[data-style=field]{color-scheme:light dark;
+  --paper:light-dark(#f2f0e9,#0f1b30);--card:light-dark(#f7f6f1,#13213a);--bg:var(--paper);--panel:var(--paper);
+  --ink:light-dark(#2f68cc,#b3c9f2);--mute:color-mix(in srgb,var(--ink) 74%,var(--paper));--line:color-mix(in srgb,var(--ink) 42%,var(--paper));
+  --s:var(--ink);--f:color-mix(in srgb,var(--ink) 45%,var(--paper));--m:var(--ink);--warn:var(--ink);--ok:var(--ink);
+  --accent:var(--ink);--wx0:var(--card);--wx1:var(--ink);--wy:var(--ink);--wash:.07;--duo:1;
+  --hand:"Nanum Pen Script","Noto Sans KR",cursive;--type:"Times New Roman",Times,"Noto Sans KR",serif;
+  --map-font:var(--hand);--map-fs:1.42}
+@media(max-width:560px){:root[data-style=field]{--map-fs:1.28}}
+[data-style=field] body{font-family:var(--type);background-color:var(--paper);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .3  0 0 0 0 .5  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+[data-style=field] .top{background:none;border-bottom:2px dotted var(--ink)}
+[data-style=field] .top h1{font:400 clamp(52px,7vw,72px)/.9 var(--hand);letter-spacing:0;color:var(--ink)}
+[data-style=field] .top h1 span,[data-style=field] .ctl label,[data-style=field] .ctl .lbl,[data-style=field] .grp>span,[data-style=field] .node small,
+[data-style=field] .meter>span,[data-style=field] .mini>span,[data-style=field] .fit span,[data-style=field] .bal>span:nth-child(3n+1){font-family:var(--type);text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;font-weight:400;color:var(--ink)}
+[data-style=field] .top h1 span{font-size:15px;display:inline-block;margin-left:.6em}
+[data-style=field] .lede,[data-style=field] .hint,[data-style=field] .foot{color:var(--mute)}
+[data-style=field] .tabs a{border-radius:0;font-family:var(--type);text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:400}
+[data-style=field] .tabs a[aria-current=page]{background:var(--card);border:1px solid var(--ink);border-bottom:0}
+[data-style=field] .langs,[data-style=field] .styles{border-radius:0;border-color:var(--ink);background:none}
+[data-style=field] .langs button,[data-style=field] .styles button{border-radius:0;font-weight:400;font-family:var(--type)}
+/* filter chips read as form check boxes */
+[data-style=field] .seg button,[data-style=field] .f{border:0;background:none;border-radius:0;padding:6px 8px 6px 4px;display:inline-flex;align-items:center;gap:8px;font-family:var(--type)}
+[data-style=field] .seg button::before,[data-style=field] .f::before{content:"";width:16px;height:16px;border:1.5px solid var(--ink);flex:none;box-sizing:border-box}
+[data-style=field] .seg button[aria-pressed=true],[data-style=field] .f[aria-pressed=true]{background:none;color:var(--ink);border:0}
+[data-style=field] .seg button[aria-pressed=true]::before,[data-style=field] .f[aria-pressed=true]::before{background:var(--ink);box-shadow:inset 0 0 0 2.5px var(--paper)}
+[data-style=field] .seg button small{font-size:inherit;color:var(--mute)}
+[data-style=field] .dot.v-s{background:transparent!important;box-shadow:inset 0 0 0 1.6px var(--ink)}
+[data-style=field] .voices button[aria-pressed=true] .dot{box-shadow:inset 0 0 0 1.6px var(--ink)}
+/* boxes: thin ink rules, square corners */
+[data-style=field] .fig,[data-style=field] .info,[data-style=field] .panel,[data-style=field] .item,[data-style=field] .node,[data-style=field] .set,[data-style=field] .chip,
+[data-style=field] .crumb .back,[data-style=field] .crumb .cnav button{border-radius:0;border-color:var(--ink);box-shadow:none}
+[data-style=field] .fig{background:var(--card)}
+[data-style=field] .info,[data-style=field] .panel{border-width:1px;background:var(--card);outline:1px solid var(--ink);outline-offset:3px;margin:4px}
+[data-style=field] .crumb b,[data-style=field] .info h2,[data-style=field] .panel h2,[data-style=field] .item h4,[data-style=field] .node b,[data-style=field] .set h3,[data-style=field] .famh{font-family:var(--hand);font-weight:400;letter-spacing:0;color:var(--ink)}
+[data-style=field] .info h2{font-size:38px;line-height:1}
+[data-style=field] .panel h2{font-size:32px}
+[data-style=field] .crumb b{font-size:26px}
+[data-style=field] .item h4{font-size:25px;line-height:1.05}
+[data-style=field] .node b{font-size:22px;line-height:1.05}
+[data-style=field] .set h3{font-size:22px}
+[data-style=field] .famh{font-size:30px;border-bottom:2px dotted var(--ink)}
+[data-style=field] .famh small{font-family:var(--type);color:var(--mute)}
+[data-style=field] .meter{border-bottom:1px dotted var(--line);padding-bottom:4px}
+[data-style=field] .item{border-left:1px solid var(--ink);position:relative;padding-left:34px}
+[data-style=field] .item::before{content:"";position:absolute;left:12px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+[data-style=field] .item.on{outline:2px solid var(--ink);outline-offset:2px}
+[data-style=field] .node{border-top:1px solid var(--ink)}
+[data-style=field] .node.off{border-style:dashed}
+[data-style=field] .famtag .linkish{font-family:var(--type);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--ink);font-size:13px}
+[data-style=field] .famtag .linkish::before{content:"FAMILY: ";color:var(--mute)}
+[data-style=field] .btn{background:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:0;font-family:var(--type);font-weight:400;text-transform:uppercase;letter-spacing:.1em}
+[data-style=field] .btn:hover{background:var(--ink);color:var(--paper)}
+[data-style=field] .ctl select,[data-style=field] #q{border:0;border-bottom:1px dotted var(--ink);border-radius:0;background:none;font-family:var(--hand);font-size:24px;padding:4px 2px;color:var(--ink)}
+[data-style=field] .filters{background:var(--paper);border-bottom:2px dotted var(--ink)}
+[data-style=field] .foot{background:none;border-top:2px dotted var(--ink)}
+[data-style=field] .pips i{border-color:var(--ink);border-radius:0;width:10px;height:10px}
+[data-style=field] .mixbar{border:1px solid var(--ink);border-radius:0}
+[data-style=field] .track,[data-style=field] .sat{border-radius:0}
+/* map */
+[data-style=field] .fig svg .bg{fill:var(--card)}
+[data-style=field] .fig svg .frame{stroke:var(--ink);stroke-width:.8}
+[data-style=field] .fig svg .grid{stroke:var(--ink);stroke-opacity:.35;stroke-dasharray:1 3}
+[data-style=field] .fig svg .tick,[data-style=field] .fig svg .axis,[data-style=field] .fig svg .quad{font-family:var(--type);text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;fill:var(--ink);font-style:normal}
+[data-style=field] .fig svg .quad{opacity:.55}
+[data-style=field] .fig svg .ico,[data-style=field] .fig svg .wm{filter:url(#duo)}
+[data-style=field] .fig svg .flab,[data-style=field] .fig svg .mlab{font-weight:400;fill:var(--ink);stroke:var(--card);stroke-width:4px}
+[data-style=field] .fig svg .flab .cnt{font-family:var(--type);font-size:.62em;fill:var(--mute)}
+[data-style=field] .fig svg .labbg{fill:var(--card);stroke:var(--ink)}
+[data-style=field] .fig svg .bub .b.on{fill-opacity:0;stroke-dasharray:3 3}
+[data-style=field] .fig svg .v-s{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+[data-style=field] .fig svg .v-f{fill:var(--f);stroke:none}
+[data-style=field] .fig svg .v-m{fill:var(--ink);stroke:none}
+[data-style=field] .fig svg .bub circle{stroke-width:1.1}
+[data-style=field] .fig svg .seld{stroke:var(--ink);stroke-width:2}
+[data-style=field] .fig svg .lead{stroke:var(--ink)}
+[data-style=field] .meter{grid-template-columns:8.5em minmax(0,1fr)}
+[data-style=field] .fig svg .frame{rx:0}
+[data-style=field] #reset{text-decoration:underline;text-underline-offset:3px;padding-left:0}
+[data-style=field] #reset::before{display:none}

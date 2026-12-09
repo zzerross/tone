@@ -15,7 +15,7 @@ Hotone Ampero II(펌웨어 1.4.0)용 웹 톤 메이킹 도구다. 성향 지도�
 
 ## 원칙
 
-- **빌드 없는 정적 HTML/JS.** 프레임워크, 번들러, npm 의존성을 넣지 않는다. ES 모듈을 `<script type="module">`로 바로 쓴다. 외부 리소스는 Google Fonts만 쓴다(Archivo, Fraunces, Noto Sans KR).
+- **빌드 없는 정적 HTML/JS.** 프레임워크, 번들러, npm 의존성을 넣지 않는다. ES 모듈을 `<script type="module">`로 바로 쓴다. 외부 리소스는 Google Fonts만 쓴다(Archivo, Nanum Pen Script, Noto Sans KR).
 - **데이터와 로직을 분리한다.** 장비 정보는 `data/*.json`, 계산은 `js/tone.js`(DOM 없는 순수 함수), 화면은 `js/map.js`·`js/chain.js`에 둔다.
 - **출처를 구분한다.** 모델 이름, 원본 장비, 노브 목록(`knobs`)은 Hotone의 *Ampero II Effect List (Firmware V1.4.0)* PDF에서 옮긴 사실이다. `bright`, `mid`, `headroom`, `gain`, `tight`, `low`, `tele`, `strat`와 추천 노브 값은 원본 장비의 평판을 바탕으로 한 **주관적 추정**이다. UI와 문서에서 이 구분을 지운다거나 측정값처럼 쓰지 않는다.
 - 노브 추천은 해당 모델의 `knobs`에 있는 노브만 낸다. Ampero II 노브 범위는 0~100으로 가정한다(미확인).
@@ -67,7 +67,11 @@ JSON 파일이 원본이다. 생성 스크립트는 없으니 직접 고친다. 
 
 ### 스타일
 
-`<html data-style>`로 고른다: `story`(기본, 동화책: 종이 질감, Fraunces 세리프, 이중 괘선) | `modern`(흰 바탕, Archivo). 헤더의 스위치, localStorage "tone.style", `index.html` 머리의 인라인 스크립트가 첫 페인트 전에 적용한다. CSS 기본 규칙이 modern이고 `[data-style=story]` 블록이 덮어쓴다. 새 스타일은 `[data-style=이름]` 블록과 버튼, `style.이름` 문구(en/ko)를 추가하면 된다. 지도 라벨은 `--map-font`로 재므로 스타일마다 이 변수를 정한다.
+`<html data-style>`로 고른다: `field`(기본, 필드 노트: 종이 바탕에 잉크 한 색, 이름은 손글씨 Nanum Pen Script, 항목 이름은 대문자 세리프, 필터는 체크박스, 점선 구분) | `modern`(흰 바탕, Archivo). 헤더의 스위치, localStorage "tone.style", `index.html` 머리의 인라인 스크립트가 첫 페인트 전에 적용한다. CSS 기본 규칙이 modern이고 `[data-style=field]` 블록이 덮어쓴다. 새 스타일은 `[data-style=이름]` 블록과 버튼, `style.이름` 문구(en/ko)를 추가하면 된다. 스타일 하나를 더하면 확인할 화면이 그만큼 늘어나니 꼭 필요할 때만.
+
+- 지도 라벨은 `--map-font`(글꼴)와 `--map-fs`(크기 배율)로 재고 그리므로 스타일마다 정한다.
+- `--duo:1`이면 아이콘을 `#duo` 필터로 잉크 한 색(`--ink`↔`--card`)에 찍는다. 색은 페이지에서 읽어 오므로 다크 모드도 따라간다.
+- 잉크 한 색 스타일에서 미드 성향은 점의 클래스(`v-s`, `v-f`, `v-m`)로 채움을 바꿔 구분한다: 스쿱드 빈 원, 플랫 연한 점, 미드 강조 진한 점.
 
 ## 개발과 확인
 

@@ -74,7 +74,7 @@ export function initMap(data, { addToChain }) {
 
   function voices() {
     $("voices").innerHTML = `<button type="button" data-v="all" aria-pressed="${st.mid === "all"}">${t("voice.all")}</button>`
-      + MIDS.map((m) => `<button type="button" data-v="${m}" aria-pressed="${st.mid === m}" title="${esc(t(`mid.${m}.d`))}"><i class="dot" style="background:${col(m)}"></i>${t(`mid.${m}`)}</button>`).join("");
+      + MIDS.map((m) => `<button type="button" data-v="${m}" aria-pressed="${st.mid === m}" title="${esc(t(`mid.${m}.d`))}"><i class="dot v-${m}" style="background:${col(m)}"></i>${t(`mid.${m}`)}</button>`).join("");
   }
   $("voices").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -122,7 +122,7 @@ export function initMap(data, { addToChain }) {
 
   function geom() {
     const W = svg.clientWidth, H = svg.clientHeight, sm = W < 520;
-    return { W, H, sm, L: sm ? 26 : 40, R: sm ? 6 : 10, T: sm ? 8 : 10, B: sm ? 28 : 34, fs: sm ? 11.5 : 13 };
+    return { W, H, sm, L: sm ? 26 : 40, R: sm ? 6 : 10, T: sm ? 8 : 10, B: sm ? 28 : 34, fs: (sm ? 11.5 : 13) * (parseFloat(getComputedStyle(svg).getPropertyValue("--map-fs")) || 1) };
   }
   const sx = (g, D, x) => g.L + (x - D.x0) / (D.x1 - D.x0) * (g.W - g.L - g.R);
   const sy = (g, D, y) => g.T + (D.y1 - y) / (D.y1 - D.y0) * (g.H - g.T - g.B);
@@ -274,6 +274,18 @@ export function initMap(data, { addToChain }) {
     return { D, pts, ctx: vis.filter((d) => !ms.includes(d)) };
   }
 
+  // Duotone filter: icons in one ink on paper (used by styles that set --duo:1). Colours are read from
+  // the page so they follow the style and light/dark scheme.
+  const probe = document.createElement("i");
+  probe.hidden = true; document.body.append(probe);
+  const rgb = (v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map((n) => (n / 255).toFixed(3)); };
+  function duo() {
+    if (getComputedStyle(svg).getPropertyValue("--duo").trim() !== "1") return "";
+    const ink = rgb("--ink"), paper = rgb("--card");
+    return `<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0 0.3 0.59 0.11 0 0 0.3 0.59 0.11 0 0 0 0 0 1 0"/>`
+      + `<feComponentTransfer>${[0, 1, 2].map((i) => `<feFunc${"RGB"[i]} type="table" tableValues="${ink[i]} ${paper[i]}"/>`).join("")}</feComponentTransfer></filter>`;
+  }
+
   // ---- painting ---------------------------------------------------------
   function paint() {
     if (!view) return;
@@ -284,9 +296,9 @@ export function initMap(data, { addToChain }) {
     const k = (D0.x1 - D0.x0) / (D.x1 - D.x0); // zoom factor for bubble radii
     const X = (x) => sx(g, D, x), Y = (y) => sy(g, D, y);
     const yl = g.sm ? "ys" : "y", pw = g.W - g.R, ph = g.H - g.B;
-    // Storybook frame: paper plot, an inset hairline frame, a faint axis wash, and italic
+    // Plot frame: paper plot, an inset hairline frame, a faint axis wash, and italic
     // quadrant captions (faded out when zoomed in) so position reads in words, not colors.
-    let o = `<defs>${ICON_DEFS}<clipPath id="plot"><rect x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/></clipPath>`
+    let o = `<defs>${ICON_DEFS}${duo()}<clipPath id="plot"><rect x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/></clipPath>`
       + `<linearGradient id="wx" gradientUnits="userSpaceOnUse" x1="${X(1)}" y1="0" x2="${X(5)}" y2="0"><stop offset="0" class="wx0"/><stop offset="1" class="wx1"/></linearGradient>`
       + `<linearGradient id="wy" gradientUnits="userSpaceOnUse" x1="0" y1="${Y(1)}" x2="0" y2="${Y(5)}"><stop offset="0" class="wy0"/><stop offset="1" class="wy1"/></linearGradient></defs>`;
     o += `<rect class="bg" x="${g.L}" y="${g.T}" width="${pw - g.L}" height="${ph - g.T}"/>`;
@@ -330,7 +342,7 @@ export function initMap(data, { addToChain }) {
           + `<title>${esc(`${b.name} (${b.ms.length})\n${b.ms.map((d) => d.label).join(", ")}`)}</title>`
           + `<rect class="b${on ? " on" : ""}" x="${cx - (b.sz * s) / 2 - 5}" y="${cy - (b.sz * s) / 2 - 8}" width="${b.sz * s + 10}" height="${(b.r * 2 - 2) * s}" rx="8"/>`
           + `<g class="ico" transform="translate(${cx - (b.sz * s) / 2},${cy - (b.sz * s) / 2 - 4}) scale(${(b.sz * s) / 48})">${icon(st.cat, b.id)}</g>`
-          + b.dots.map(({ d, ox, oy }) => `<circle cx="${cx + ox * s}" cy="${cy + oy * s}" r="${b.dr * (d.id === selId ? 1.45 : 1)}" fill="${col(d.m)}"${d.id === selId ? ' class="seld"' : ""}/>`).join("")
+          + b.dots.map(({ d, ox, oy }) => `<circle cx="${cx + ox * s}" cy="${cy + oy * s}" r="${b.dr * (d.id === selId ? 1.45 : 1)}" fill="${col(d.m)}" class="v-${d.m}${d.id === selId ? " seld" : ""}"/>`).join("")
           + "</g>";
         if (ob > 0.15) {
           const lx = cx + b.lab.dx * s, ly = cy + b.lab.dy * s, n = b.lab.ln.length;
@@ -353,13 +365,13 @@ export function initMap(data, { addToChain }) {
         const [wx, wy] = cs.reduce((a, c) => (hits(c) < hits(a) ? c : a));
         body += `<g class="wm" opacity="${0.14 * p}" transform="translate(${wx},${wy}) scale(${wm / 48})">${icon(st.cat, famId)}</g>`;
       }
-      body += `<g opacity="${p}" clip-path="url(#plot)">` + z.ctx.map((d) => `<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="2.6" fill="${col(d.m)}" opacity=".35"/>`).join("") + "</g>";
+      body += `<g opacity="${p}" clip-path="url(#plot)">` + z.ctx.map((d) => `<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="2.6" fill="${col(d.m)}" class="v-${d.m}" opacity=".35"/>`).join("") + "</g>";
       for (const q of z.pts) {
         const cx = X(q.dx), cy = Y(q.dy), on = q.d.id === selId;
         if (on) labs += `<rect class="labbg" x="${cx + q.lab.dx - 3}" y="${cy + q.lab.dy - 1}" width="${q.lab.w + 6}" height="${q.lab.h + 2}" rx="4" opacity="${p}"/>`;
         body += `<g class="mem hit" data-id="${q.d.id}" tabindex="${p > 0.5 ? 0 : -1}" role="button" aria-label="${esc(q.d.name)}" opacity="${p}"><title>${esc(`${q.d.name}\n${q.d.sub}`)}</title>`
           + `<circle class="tap" cx="${cx}" cy="${cy}" r="${q.r + 9}"/>`
-          + `<circle cx="${cx}" cy="${cy}" r="${on ? q.r + 2.5 : q.r}" fill="${col(q.d.m)}" class="${on ? "seld" : ""}"/></g>`;
+          + `<circle cx="${cx}" cy="${cy}" r="${on ? q.r + 2.5 : q.r}" fill="${col(q.d.m)}" class="v-${q.d.m}${on ? " seld" : ""}"/></g>`;
         if (q.lab.far) { const lx = cx + q.lab.dx, ly = cy + q.lab.dy, ex = Math.max(lx, Math.min(cx, lx + q.lab.w)), ey = Math.max(ly, Math.min(cy, ly + q.lab.h)), dd = Math.hypot(ex - cx, ey - cy) || 1;
           labs += `<line class="lead" opacity="${p}" x1="${cx + (ex - cx) / dd * (q.r + 1)}" y1="${cy + (ey - cy) / dd * (q.r + 1)}" x2="${ex - (ex - cx) / dd * 2}" y2="${ey - (ey - cy) / dd * 2}"/>`; }
         labs += `<text class="mlab${on ? " on" : ""}" x="${cx + q.lab.dx}" y="${cy + q.lab.dy + fs * 0.95}" opacity="${p}" style="font-size:${fs}px" data-id="${q.d.id}">${esc(q.d.label)}</text>`;
