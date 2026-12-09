@@ -191,7 +191,7 @@ button,select,input{font:inherit;color:inherit}
   --paper:light-dark(#f2f0e9,#0f1b30);--card:light-dark(#f7f6f1,#13213a);--bg:var(--paper);--panel:var(--paper);
   --ink:light-dark(#2f68cc,#b3c9f2);--mute:color-mix(in srgb,var(--ink) 74%,var(--paper));--line:color-mix(in srgb,var(--ink) 42%,var(--paper));
   --s:var(--ink);--f:color-mix(in srgb,var(--ink) 45%,var(--paper));--m:var(--ink);--warn:var(--ink);--ok:var(--ink);
-  --accent:var(--ink);--wx0:var(--card);--wx1:var(--ink);--wy:var(--ink);--wash:.07;--duo:1;
+  --accent:var(--ink);--wx0:light-dark(var(--ink),#000);--wx1:light-dark(var(--card),var(--ink));--wy:var(--ink);--wash:.07;--duo:1;
   --hand:"Nanum Pen Script","Noto Sans KR",cursive;--type:"Times New Roman",Times,"Noto Sans KR",serif;
   --map-font:var(--hand);--map-fs:1.42}
 @media(max-width:560px){:root[data-style=field]{--map-fs:1.28}}
@@ -265,3 +265,4 @@ button,select,input{font:inherit;color:inherit}
 [data-style=field] .fig svg .frame{rx:0}
 [data-style=field] #reset{text-decoration:underline;text-underline-offset:3px;padding-left:0}
 [data-style=field] #reset::before{display:none}
+[data-style=field] .pips i.on{background:var(--ink);border-color:var(--ink)}
