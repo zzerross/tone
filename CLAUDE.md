@@ -41,6 +41,7 @@ js/util.js        esc, 라벨 상수, localStorage 래퍼
 data/amps.json    51개. 원본 앰프 1대 = 1항목. Clean/Drive/Lead 채널과 AMP·PRE AMP 중복은 channels로 묶음
 data/drives.json  44개. type: boost | od | dist | fuzz (베이스용 드라이브는 제외)
 data/cabs.json    80개. Guitar Cab S 30, Guitar Cab L 30, Celestion IR 20. estimated=true면 스피커 추정
+                  Bass Cab 8, Acoustic IR 10, User IR 1~50은 사용자 결정으로 넣지 않음
 data/guitars.json 기타 2대와 픽업 포지션별 low/mid/high/out
 tests/            node:test
 ```
