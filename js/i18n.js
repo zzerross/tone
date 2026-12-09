@@ -19,7 +19,7 @@ export function t(key, vars = {}) {
 
 export const DICT = {
   en: {
-    "lede": "51 amps, 44 drives and 80 cabinets from the Ampero II, mapped by character. Pick from the map, build a chain, and get starting settings.",
+    "lede": "69 amps, 44 drives and 80 cabinets from the Ampero II, mapped by character. Pick from the map, build a chain, and get starting settings.",
     "tab.map": "Tone Map", "tab.chain": "Chain Builder", "nav": "Views", "lang": "Language",
     "load.fail": "Couldn't load the data. If you opened the file directly, serve it from a local server (see README).",
     "foot": "Model names, original gear and knob lists follow the Hotone Ampero II Effect List (firmware 1.4.0). Brightness, mids, headroom, gain, guitar fit and suggested knob values are subjective estimates based on the original gear's general reputation, not measurements. Check by ear.",
@@ -95,7 +95,7 @@ export const DICT = {
     "adv.halfTone": "In-between positions scoop the mids for that 'quack'. You can raise the amp's Middle a little.",
   },
   ko: {
-    "lede": "앰프 51대, 드라이브 44개, 캐비닛 80개를 성향 지도에 올렸습니다. 지도에서 고르고, 체인을 짜서 시작 세팅을 받아 보세요.",
+    "lede": "앰프 69개, 드라이브 44개, 캐비닛 80개를 성향 지도에 올렸습니다. 지도에서 고르고, 체인을 짜서 시작 세팅을 받아 보세요.",
     "tab.map": "성향 지도", "tab.chain": "체인 빌더", "nav": "화면", "lang": "언어",
     "load.fail": "데이터를 불러오지 못했습니다. 파일을 직접 열었다면 로컬 서버로 열어 주세요 (README 참고).",
     "foot": "모델 이름, 원본 장비, 노브 목록은 Hotone Ampero II Effect List(펌웨어 1.4.0) 기준입니다. 밝기, 미드, 헤드룸, 게인, 기타 궁합과 추천 노브 값은 원본 장비의 일반적인 평판을 바탕으로 한 주관적 추정이며 측정값이 아닙니다. 귀로 확인하며 조정하세요.",

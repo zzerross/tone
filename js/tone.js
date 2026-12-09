@@ -110,7 +110,8 @@ const GAIN_NAMES = ["Gain", "Drive", "Sustain", "Fuzz", "Boost"];
 
 export function ampSettings(amp, total, plan, voicing = "flat") {
   const has = (n) => amp.knobs.includes(n);
-  const gainName = has("Gain") ? "Gain" : "Volume";
+  // Gain knob: "Gain", else "Volume", else "Volume 1" (Superb Dual Drive has two linked channels).
+  const gainName = ["Gain", "Volume", "Volume 1"].find(has) || "Gain";
   const vt = VOICING[voicing];
   const out = [];
   const comp = { low: 0, mid: 0, high: 0 };
@@ -122,6 +123,7 @@ export function ampSettings(amp, total, plan, voicing = "flat") {
     else if (n === "Middle") { v = clamp(r5(50 + (vt - total.mid) * 7), 10, 90); comp.mid += (v - 50) / 7; }
     else if (n === "Treble") { v = clamp(r5(50 - total.high * (has("Presence") ? 6 : 8)), 10, 90); comp.high += (50 - v) / 8; }
     else if (n === "Presence") { v = clamp(r5(50 - total.high * 3), 10, 90); comp.high += ((50 - v) / 8) * 0.5; }
+    else if (n === "Tone 1" || n === "Tone 2") { v = clamp(r5(50 - total.high * 8), 10, 90); comp.high += (50 - v) / 16; }
     else if (n === "Tone") { v = clamp(r5(50 - total.high * 8), 10, 90); comp.high += (50 - v) / 8; }
     else if (n === "Tone Cut") { v = clamp(r5(30 + total.high * 12), 0, 90); comp.high += (v - 30) / 12; note = "toneCut"; }
     else if (n === "Edge") { v = clamp(r5(50 - total.high * 6), 10, 90); comp.high += ((50 - v) / 8) * 0.7; }

@@ -15,7 +15,7 @@ test("데이터: id가 고유하고 필수 값이 범위 안에 있다", () => {
       for (const k of keys) assert.ok(x[k] >= 1 && x[k] <= 5, `${x.id}.${k}`);
     }
   }
-  assert.equal(amps.length, 51);
+  assert.equal(amps.length, 69);
   assert.equal(cabs.length, 80);
 });
 
@@ -53,7 +53,7 @@ test("앰프 노브 추천은 해당 앰프에 있는 노브만 낸다", () => {
 test("i18n: every key tone.js can emit has English and Korean text", async () => {
   const { DICT } = await import("../js/i18n.js");
   const keys = new Set();
-  for (const g of guitars) for (const pos of g.positions) for (const amp of amps.slice(0, 51)) for (const target of ["clean", "edge", "crunch", "lead"]) {
+  for (const g of guitars) for (const pos of g.positions) for (const amp of amps) for (const target of ["clean", "edge", "crunch", "lead"]) {
     const ped = [drives[amps.indexOf(amp) % drives.length], drives.find((d) => d.type === "fuzz")];
     const r = buildChain({ guitar: g, pos, amp, cab: cabs[amps.indexOf(amp)], pedals: ped, target, voicing: "scoop" });
     for (const a of [...r.advice.warn, ...r.advice.tips]) keys.add(`adv.${a.k}`);
@@ -127,4 +127,13 @@ test("체인 결과는 픽업 포지션과 무관하고, 튀는 포지션은 경
   const avg = avgPos(tele);
   const w = advice({ guitar: tele, pos: avg, pedals: [] }, { total: 2, pedals: [], reachable: true, ampNeed: 1 }, { low: 0, mid: 0, high: 1.0 }, "edge").warn.map((x) => x.k);
   assert.deepEqual(w, ["teleBridgeHigh"]);
+});
+
+test("amps with clean and dirty channels are split into one item per gain class", () => {
+  for (const id of ["dumbell-ods-1", "dumbell-ods-2", "soloist-100-crunch", "petrus-lead", "fryman-hb", "boger-xt-red"]) assert.ok(byId(amps, id), id);
+  assert.equal(byId(amps, "dumbell-ods-1").gain, 1);
+  assert.equal(byId(amps, "dumbell-ods-2").gain, 2);
+  const r = ampSettings(byId(amps, "superb-dual-drive"), { low: 0, mid: 0, high: 1 }, { ampKnob: 60 });
+  assert.equal(r.knobs.find((k) => k.name === "Volume 1").value, 60);
+  assert.ok(r.knobs.find((k) => k.name === "Tone 2").value < 50);
 });

@@ -158,22 +158,52 @@
   },
   {
    "id": "baseman-norm",
-   "name": "Baseman Norm · Bright",
+   "name": "Baseman Norm",
    "family": "tweed",
    "real": "Fender Bassman 5F6-A",
    "channels": [
-    "Normal (Clean)",
-    "Bright (Drive)"
+    "Normal"
    ],
    "bright": 3,
    "mid": "f",
    "headroom": 3,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
-    "en": "Big lows and twang. The original blues crunch",
-    "ko": "굵은 저음과 트왱. 블루스 크런치의 원형"
+    "en": "Big lows and twang. Breaks up when pushed",
+    "ko": "굵은 저음과 트왱. 밀어붙이면 깨짐"
+   },
+   "knobs": [
+    "Volume",
+    "Presence",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "super-4x10-a"
+   ],
+   "hq": false
+  },
+  {
+   "id": "baseman-bright",
+   "name": "Baseman Bright",
+   "family": "tweed",
+   "real": "Fender Bassman 5F6-A",
+   "channels": [
+    "Bright"
+   ],
+   "bright": 4,
+   "mid": "f",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": {
+    "en": "The original blues crunch, brighter channel",
+    "ko": "블루스 크런치의 원형. 더 밝은 채널"
    },
    "knobs": [
     "Volume",
@@ -343,22 +373,51 @@
   },
   {
    "id": "brown-king-clean",
-   "name": "Brown King Clean · Drive",
+   "name": "Brown King Clean",
    "family": "brownface",
    "real": "Fender Vibro-King",
    "channels": [
-    "FAT off (Clean)",
-    "FAT on (Drive)"
+    "FAT off"
    ],
    "bright": 3,
    "mid": "f",
    "headroom": 4,
+   "gain": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Sparkly, touch-sensitive clean",
+    "ko": "반짝이고 터치에 반응하는 클린"
+   },
+   "knobs": [
+    "Volume",
+    "Output",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "super-4x10-a"
+   ],
+   "hq": false
+  },
+  {
+   "id": "brown-king-drive",
+   "name": "Brown King Drive",
+   "family": "brownface",
+   "real": "Fender Vibro-King",
+   "channels": [
+    "FAT on"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 2,
    "gain": 2,
    "tele": 2,
    "strat": 2,
    "note": {
-    "en": "Sparkly clean, touch-sensitive dirty crunch",
-    "ko": "반짝이는 클린, 터치에 반응하는 더티 크런치"
+    "en": "Fat, dirty crunch with more mids",
+    "ko": "미드가 붙은 굵은 더티 크런치"
    },
    "knobs": [
     "Volume",
@@ -523,12 +582,36 @@
   },
   {
    "id": "superb-dual-clean",
-   "name": "Superb Dual Clean · Drive",
+   "name": "Superb Dual Clean",
    "family": "smallus",
    "real": "Supro Dual-Tone 1624T",
    "channels": [
-    "CH1 (Clean)",
-    "CH1+2 (Drive)"
+    "CH1"
+   ],
+   "bright": 2,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 1,
+   "tele": 2,
+   "strat": 1,
+   "note": {
+    "en": "Dark, rough '60s combo. Breaks up early",
+    "ko": "어둡고 거친 60s 콤보. 일찍 깨짐"
+   },
+   "knobs": [
+    "Volume",
+    "Tone",
+    "Output"
+   ],
+   "hq": false
+  },
+  {
+   "id": "superb-dual-drive",
+   "name": "Superb Dual Drive",
+   "family": "smallus",
+   "real": "Supro Dual-Tone 1624T",
+   "channels": [
+    "CH1+2"
    ],
    "bright": 2,
    "mid": "m",
@@ -537,12 +620,14 @@
    "tele": 2,
    "strat": 1,
    "note": {
-    "en": "Rough, dark '60s crunch. A top match for Tele",
-    "ko": "거칠고 어두운 60s 크런치. 텔레와 상성 최고"
+    "en": "Both channels linked: raw, dark '60s crunch. A top match for Tele",
+    "ko": "두 채널을 이은 거칠고 어두운 60s 크런치. 텔레와 상성 최고"
    },
    "knobs": [
-    "Volume",
-    "Tone",
+    "Volume 1",
+    "Volume 2",
+    "Tone 1",
+    "Tone 2",
     "Output"
    ],
    "hq": false
@@ -579,12 +664,41 @@
   },
   {
    "id": "voxy-30hw-norm",
-   "name": "Voxy 30HW Norm · TB",
+   "name": "Voxy 30HW Norm",
    "family": "classa",
    "real": "VOX AC30HW",
    "channels": [
-    "Normal (Clean)",
-    "Top Boost (Drive)"
+    "Normal"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 4,
+   "gain": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Round, chiming clean",
+    "ko": "둥글고 차임이 있는 클린"
+   },
+   "knobs": [
+    "Volume",
+    "Tone Cut",
+    "Master",
+    "Bright"
+   ],
+   "stock": [
+    "voxy-2x12-a",
+    "blue-2x12-open"
+   ],
+   "hq": false
+  },
+  {
+   "id": "voxy-30hw-tb",
+   "name": "Voxy 30HW TB",
+   "family": "classa",
+   "real": "VOX AC30HW",
+   "channels": [
+    "Top Boost"
    ],
    "bright": 4,
    "mid": "m",
@@ -696,22 +810,52 @@
   },
   {
    "id": "emperor-clean",
-   "name": "Emperor Clean · Drive",
+   "name": "Emperor Clean",
    "family": "classa",
    "real": "Matchless Chieftain 212",
    "channels": [
-    "Clean",
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 4,
+   "gain": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": {
+    "en": "Class A chime with plenty of headroom",
+    "ko": "헤드룸 넉넉한 클래스 A 차임"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "g12h-a-2x12-open"
+   ],
+   "hq": false
+  },
+  {
+   "id": "emperor-drive",
+   "name": "Emperor Drive",
+   "family": "classa",
+   "real": "Matchless Chieftain 212",
+   "channels": [
     "Drive"
    ],
    "bright": 4,
    "mid": "m",
-   "headroom": 3,
+   "headroom": 2,
    "gain": 2,
    "tele": 1,
    "strat": 2,
    "note": {
-    "en": "Class A chime and rich harmonics",
-    "ko": "클래스 A 차임과 풍부한 배음"
+    "en": "Class A crunch with rich harmonics",
+    "ko": "풍부한 배음의 클래스 A 크런치"
    },
    "knobs": [
     "Gain",
@@ -759,16 +903,45 @@
   },
   {
    "id": "tang-a30-clean",
-   "name": "Tang A30 Clean · Drive",
+   "name": "Tang A30 Clean",
    "family": "orange",
    "real": "Orange AD30",
    "channels": [
-    "CH1 (Clean)",
-    "CH2 (Drive)"
+    "CH1"
    ],
    "bright": 2,
    "mid": "m",
-   "headroom": 3,
+   "headroom": 4,
+   "gain": 1,
+   "tele": 2,
+   "strat": 1,
+   "note": {
+    "en": "Warm, dark clean",
+    "ko": "따뜻하고 어두운 클린"
+   },
+   "knobs": [
+    "Gain",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "tang-2x12-b"
+   ],
+   "hq": false
+  },
+  {
+   "id": "tang-a30-drive",
+   "name": "Tang A30 Drive",
+   "family": "orange",
+   "real": "Orange AD30",
+   "channels": [
+    "CH2"
+   ],
+   "bright": 2,
+   "mid": "m",
+   "headroom": 2,
    "gain": 2,
    "tele": 2,
    "strat": 1,
@@ -790,22 +963,21 @@
   },
   {
    "id": "superstar-clean",
-   "name": "Superstar Clean · Drive",
+   "name": "Superstar Clean",
    "family": "mesa",
    "real": "Mesa/Boogie Lone Star",
    "channels": [
-    "Clean",
-    "Drive"
+    "Clean"
    ],
    "bright": 3,
    "mid": "f",
-   "headroom": 4,
-   "gain": 2,
+   "headroom": 5,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
-    "en": "Balanced American clean and drive",
-    "ko": "균형 잡힌 미국식 클린과 드라이브"
+    "en": "Lush, balanced American clean",
+    "ko": "풍성하고 균형 잡힌 미국식 클린"
    },
    "knobs": [
     "Gain",
@@ -821,23 +993,86 @@
    "hq": false
   },
   {
-   "id": "glacian-clean",
-   "name": "Glacian Clean · Drive",
-   "family": "hotbrit",
-   "real": "Bogner Shiva (KT88)",
+   "id": "superstar-drive",
+   "name": "Superstar Drive",
+   "family": "mesa",
+   "real": "Mesa/Boogie Lone Star",
    "channels": [
-    "Clean",
     "Drive"
    ],
    "bright": 3,
-   "mid": "f",
-   "headroom": 5,
+   "mid": "m",
+   "headroom": 2,
    "gain": 2,
    "tele": 2,
    "strat": 2,
    "note": {
-    "en": "Hi-fi, big headroom, firm lows",
-    "ko": "하이파이, 큰 헤드룸, 단단한 저음"
+    "en": "Smooth, singing American drive",
+    "ko": "매끈하게 노래하는 미국식 드라이브"
+   },
+   "knobs": [
+    "Input",
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "messe-2x12"
+   ],
+   "hq": false
+  },
+  {
+   "id": "glacian-clean",
+   "name": "Glacian Clean",
+   "family": "hotbrit",
+   "real": "Bogner Shiva (KT88)",
+   "channels": [
+    "Clean"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 5,
+   "gain": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Hi-fi clean, big headroom, firm lows",
+    "ko": "하이파이 클린, 큰 헤드룸, 단단한 저음"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Treble",
+    "Bright"
+   ],
+   "stock": [
+    "glacian-2x12-b",
+    "glacian-2x12-a"
+   ],
+   "hq": false
+  },
+  {
+   "id": "glacian-drive",
+   "name": "Glacian Drive",
+   "family": "hotbrit",
+   "real": "Bogner Shiva (KT88)",
+   "channels": [
+    "Drive"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Tight, modern-leaning British drive",
+    "ko": "단단하고 모던한 쪽의 브리티시 드라이브"
    },
    "knobs": [
     "Gain",
@@ -855,22 +1090,49 @@
   },
   {
    "id": "dr-38-clean",
-   "name": "Dr. 38 Clean · Drive",
+   "name": "Dr. 38 Clean",
    "family": "boutique",
    "real": "Dr. Z Maz 38 Sr.",
    "channels": [
-    "Clean",
-    "Drive"
+    "Clean"
    ],
    "bright": 3,
    "mid": "f",
    "headroom": 4,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
     "en": "Between American twang and British chime. A pedal platform",
     "ko": "미국 트왱과 영국 차임 사이. 페달 플랫폼"
+   },
+   "knobs": [
+    "Gain",
+    "Tone Cut",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "dr-38-drive",
+   "name": "Dr. 38 Drive",
+   "family": "boutique",
+   "real": "Dr. Z Maz 38 Sr.",
+   "channels": [
+    "Drive"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Thick, juicy crunch",
+    "ko": "두툼하고 촉촉한 크런치"
    },
    "knobs": [
     "Gain",
@@ -910,23 +1172,49 @@
   },
   {
    "id": "pendragon-clean",
-   "name": "Pendragon Clean · Clean+ · Drive",
+   "name": "Pendragon Clean · Clean+",
    "family": "boutique",
    "real": "Grindrod Pendragon PG20C",
    "channels": [
     "Normal",
-    "Normal + Bright",
-    "Boost (Drive)"
+    "Normal + Bright"
    ],
    "bright": 3,
    "mid": "m",
-   "headroom": 3,
+   "headroom": 4,
+   "gain": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Warm British clean. Clean+ has bright on",
+    "ko": "따뜻한 브리티시 클린. Clean+는 브라이트 켬"
+   },
+   "knobs": [
+    "Gain",
+    "Volume",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "hq": false
+  },
+  {
+   "id": "pendragon-drive",
+   "name": "Pendragon Drive",
+   "family": "boutique",
+   "real": "Grindrod Pendragon PG20C",
+   "channels": [
+    "Boost"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 2,
    "gain": 2,
    "tele": 2,
    "strat": 2,
    "note": {
-    "en": "Warm British. Clean+ has bright on",
-    "ko": "따뜻한 브리티시. Clean+는 브라이트 켬"
+    "en": "Warm British crunch",
+    "ko": "따뜻한 브리티시 크런치"
    },
    "knobs": [
     "Gain",
@@ -997,16 +1285,40 @@
   },
   {
    "id": "hot-kitty-clean",
-   "name": "Hot Kitty Clean · Drive",
+   "name": "Hot Kitty Clean",
    "family": "classa",
    "real": "Bad Cat Hot Cat 30",
    "channels": [
-    "Clean",
+    "Clean"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 4,
+   "gain": 1,
+   "tele": 1,
+   "strat": 2,
+   "note": {
+    "en": "Class A clean with rich upper harmonics",
+    "ko": "윗배음이 풍부한 클래스 A 클린"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master"
+   ],
+   "hq": false
+  },
+  {
+   "id": "hot-kitty-drive",
+   "name": "Hot Kitty Drive",
+   "family": "classa",
+   "real": "Bad Cat Hot Cat 30",
+   "channels": [
     "Drive"
    ],
    "bright": 4,
    "mid": "m",
-   "headroom": 3,
+   "headroom": 2,
    "gain": 2,
    "tele": 1,
    "strat": 2,
@@ -1026,23 +1338,83 @@
   },
   {
    "id": "soloist-100-clean",
-   "name": "Soloist 100 Clean · Crunch · Lead",
+   "name": "Soloist 100 Clean",
    "family": "hotbrit",
    "real": "Soldano SLO-100",
    "channels": [
-    "Clean",
-    "Crunch",
+    "Clean"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 4,
+   "gain": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "The clean channel of a classic high-gain head",
+    "ko": "하이게인 명기의 클린 채널"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "v30-4x12"
+   ],
+   "hq": true
+  },
+  {
+   "id": "soloist-100-crunch",
+   "name": "Soloist 100 Crunch",
+   "family": "hotbrit",
+   "real": "Soldano SLO-100",
+   "channels": [
+    "Crunch"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Hot, mid-rich crunch",
+    "ko": "뜨겁고 미드가 진한 크런치"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "v30-4x12"
+   ],
+   "hq": true
+  },
+  {
+   "id": "soloist-100-lead",
+   "name": "Soloist 100 Lead",
+   "family": "hotbrit",
+   "real": "Soldano SLO-100",
+   "channels": [
     "Lead"
    ],
    "bright": 3,
    "mid": "m",
-   "headroom": 3,
+   "headroom": 1,
    "gain": 3,
    "tele": 2,
    "strat": 2,
    "note": {
-    "en": "Clean to high gain in one amp",
-    "ko": "클린부터 하이게인까지 한 대로"
+    "en": "Smooth, saturated lead",
+    "ko": "매끈하고 진한 리드"
    },
    "knobs": [
     "Gain",
@@ -1059,22 +1431,21 @@
   },
   {
    "id": "dumbell-ods-1",
-   "name": "Dumbell ODS 1 · 2",
+   "name": "Dumbell ODS 1",
    "family": "boutique",
    "real": "Dumble Overdrive Special",
    "channels": [
-    "OD off (Clean)",
-    "OD on (Drive)"
+    "Overdrive section off"
    ],
    "bright": 3,
    "mid": "m",
    "headroom": 4,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
-    "en": "Jazz, blues, fusion. Smooth mid-rich lead",
-    "ko": "재즈·블루스·퓨전, 매끈한 미드 리드"
+    "en": "Warm, rich clean loved in jazz and blues",
+    "ko": "재즈·블루스에서 사랑받는 따뜻하고 풍성한 클린"
    },
    "knobs": [
     "Gain",
@@ -1091,24 +1462,117 @@
    "hq": false
   },
   {
+   "id": "dumbell-ods-2",
+   "name": "Dumbell ODS 2",
+   "family": "boutique",
+   "real": "Dumble Overdrive Special",
+   "channels": [
+    "Overdrive section on"
+   ],
+   "bright": 3,
+   "mid": "m",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Smooth, vocal mid-rich lead",
+    "ko": "매끈하게 노래하는 미드 리드"
+   },
+   "knobs": [
+    "Input",
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "stock": [
+    "uk-custom-4x12"
+   ],
+   "hq": false
+  },
+  {
    "id": "petrus-clean",
-   "name": "Petrus Clean · Crunch · Lead HQ",
+   "name": "Petrus Clean HQ",
    "family": "mesa",
    "real": "Mesa/Boogie JP-2C",
    "channels": [
-    "CH1 Clean",
-    "CH2 Crunch",
-    "CH3 Lead"
+    "CH1"
    ],
    "bright": 3,
    "mid": "f",
-   "headroom": 4,
+   "headroom": 5,
+   "gain": 1,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Crystal-clear clean with tons of headroom",
+    "ko": "헤드룸이 넉넉한 투명한 클린"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "messe-4x12-b"
+   ],
+   "hq": true
+  },
+  {
+   "id": "petrus-crunch",
+   "name": "Petrus Crunch HQ",
+   "family": "mesa",
+   "real": "Mesa/Boogie JP-2C",
+   "channels": [
+    "CH2"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 2,
+   "gain": 2,
+   "tele": 2,
+   "strat": 2,
+   "note": {
+    "en": "Tight, articulate crunch",
+    "ko": "타이트하고 또렷한 크런치"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "messe-4x12-b"
+   ],
+   "hq": true
+  },
+  {
+   "id": "petrus-lead",
+   "name": "Petrus Lead HQ",
+   "family": "mesa",
+   "real": "Mesa/Boogie JP-2C",
+   "channels": [
+    "CH3"
+   ],
+   "bright": 3,
+   "mid": "f",
+   "headroom": 1,
    "gain": 3,
    "tele": 2,
    "strat": 2,
    "note": {
-    "en": "Very clean cleans, tight crunch and lead",
-    "ko": "아주 깨끗한 클린, 타이트한 크런치와 리드"
+    "en": "Tight, huge lead",
+    "ko": "타이트하고 거대한 리드"
    },
    "knobs": [
     "Gain",
@@ -1382,25 +1846,59 @@
   },
   {
    "id": "fryman-b",
-   "name": "Fryman B · HB",
+   "name": "Fryman B",
    "family": "hotbrit",
    "real": {
     "en": "Friedman BE-100 style",
     "ko": "Friedman BE-100 계열"
    },
    "channels": [
-    "BE (Drive)",
-    "HBE (Hi Gain)"
+    "BE"
    ],
    "bright": 4,
    "mid": "m",
    "headroom": 2,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": {
+    "en": "Hot-rodded Marshall crunch",
+    "ko": "핫로드 마샬 크런치"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble"
+   ],
+   "stock": [
+    "fryman-4x12-b",
+    "fryman-4x12-a"
+   ],
+   "hq": false
+  },
+  {
+   "id": "fryman-hb",
+   "name": "Fryman HB",
+   "family": "hotbrit",
+   "real": {
+    "en": "Friedman BE-100 style",
+    "ko": "Friedman BE-100 계열"
+   },
+   "channels": [
+    "HBE"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 1,
    "gain": 3,
    "tele": 1,
    "strat": 1,
    "note": {
-    "en": "Hot-rodded Marshall, tight lows",
-    "ko": "핫로드 마샬, 타이트한 저음"
+    "en": "More gain, tight lows",
+    "ko": "더 많은 게인, 타이트한 저음"
    },
    "knobs": [
     "Gain",
@@ -1418,22 +1916,56 @@
   },
   {
    "id": "boger-xt-blue",
-   "name": "Boger XT Blue · Red",
+   "name": "Boger XT Blue",
    "family": "hotbrit",
    "real": "Bogner Ecstasy",
    "channels": [
-    "Blue V/M (Drive)",
-    "Red V/M (Hi Gain)"
+    "Blue V",
+    "Blue M"
    ],
    "bright": 4,
    "mid": "m",
    "headroom": 2,
+   "gain": 2,
+   "tele": 1,
+   "strat": 2,
+   "note": {
+    "en": "Crunch channel. Has a Plexi mode",
+    "ko": "크런치 채널. Plexi 모드 있음"
+   },
+   "knobs": [
+    "Gain",
+    "Presence",
+    "Master",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Bright"
+   ],
+   "stock": [
+    "boger-4x12-b",
+    "boger-2x12-b"
+   ],
+   "hq": false
+  },
+  {
+   "id": "boger-xt-red",
+   "name": "Boger XT Red",
+   "family": "hotbrit",
+   "real": "Bogner Ecstasy",
+   "channels": [
+    "Red V",
+    "Red M"
+   ],
+   "bright": 4,
+   "mid": "m",
+   "headroom": 1,
    "gain": 3,
    "tele": 1,
    "strat": 2,
    "note": {
-    "en": "Blue is crunch, Red is lead. Has a Plexi mode",
-    "ko": "Blue는 크런치, Red는 리드. Plexi 모드 있음"
+    "en": "Lead channel. Has a Plexi mode",
+    "ko": "리드 채널. Plexi 모드 있음"
    },
    "knobs": [
     "Gain",

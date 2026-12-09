@@ -40,7 +40,9 @@ js/icons.js       패밀리 아이콘(SVG 조각, 48×48 기준). 일반적인 �
 js/chain.js       체인 빌더 폼과 결과 패널. 상태는 localStorage "tone.chain.v1"
 js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain / recommendCabs
 js/util.js        esc, 라벨 상수, localStorage 래퍼
-data/amps.json    51개. 원본 앰프 1대 = 1항목. Clean/Drive/Lead 채널과 AMP·PRE AMP 중복은 channels로 묶음
+data/amps.json    69개. 원본 앰프의 게인 단계(Clean/Drive/Lead) 하나 = 1항목. 같은 단계의 변형(+, Jump, V/M, B/S 등)과
+                  AMP·PRE AMP 중복은 channels로 묶음. 베이스 앰프 5개와 Power Amp는 넣지 않음
+                  (예: Dumbell ODS 1은 클린, ODS 2는 드라이브로 따로. 단계가 다른 채널을 한 항목에 묶지 않는다)
 data/drives.json  44개. type: boost | od | dist | fuzz (베이스용 드라이브는 제외)
 data/cabs.json    80개. Guitar Cab S 30, Guitar Cab L 30, Celestion IR 20. estimated=true면 스피커 추정
                   Bass Cab 8, Acoustic IR 10, User IR 1~50은 사용자 결정으로 넣지 않음
