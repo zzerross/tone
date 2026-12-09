@@ -214,6 +214,7 @@ export function buildChain(ctx) {
 //  "balance" the cab that brings the chain's raw balance (guitar + pedals + amp) closest to the
 //            wanted voicing. Rated from the same subjective values as everything else.
 // Returns up to one stock pick, then the best Guitar Cab and the best Celestion IR by balance.
+// The pickup position does not matter: the guitar counts as the average of all its positions.
 export function cabScore(base, cab, { target = "edge", voicing = "flat", fam = null } = {}) {
   const c = cabPart(cab), heavy = target === "crunch" || target === "lead";
   const want = { low: heavy ? 0.6 : 0, mid: VOICING[voicing], high: 0 }; // high gain: a full, closed-back bottom
@@ -233,9 +234,18 @@ function cabReason(base, cab, want) {
   return { high: c.high < 0 ? "tameHigh" : "addHigh", mid: c.mid > 0 ? "addMid" : "cutMid", low: c.low < 0 ? "tightLow" : "addLow" }[b];
 }
 
+export function avgPos(guitar, fallback) {
+  const ps = guitar && guitar.positions;
+  if (!ps || !ps.length) return fallback;
+  const m = (k) => ps.reduce((t, p) => t + p[k], 0) / ps.length;
+  return { low: m("low"), mid: m("mid"), high: m("high") };
+}
+
 export function recommendCabs(ctx, cabs) {
   const { amp } = ctx;
-  const base = profile({ ...ctx, cab: null }).total;
+  // Gear is chosen once for the whole guitar, not per pickup position (all positions get played),
+  // so the guitar enters as the average of its positions.
+  const base = profile({ ...ctx, pos: avgPos(ctx.guitar, ctx.pos), cab: null }).total;
   const stock = amp && amp.stock ? cabs.find((c) => c.id === amp.stock[0]) : null;
   const opts = { target: ctx.target, voicing: ctx.voicing, fam: stock && stock.family };
   const out = [];

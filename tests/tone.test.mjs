@@ -109,3 +109,10 @@ test("하이게인 목표에서는 오픈 백 캐비닛을 추천하지 않는�
   const r = recommendCabs({ guitar: strat, pos: strat.positions[0], pedals: [], amp: byId(amps, "rector-dual-v"), target: "lead", voicing: "scoop" }, cabs);
   for (const x of r.slice(1)) assert.equal(x.cab.open, false, x.cab.id);
 });
+
+test("캐비닛 추천은 픽업 포지션에 따라 바뀌지 않는다", () => {
+  const tele = byId(guitars, "tele-ultra2");
+  const base = { guitar: tele, pedals: [], amp: byId(amps, "marshell-800"), target: "crunch", voicing: "flat" };
+  const ids = (pos) => recommendCabs({ ...base, pos }, cabs).map((x) => x.cab.id).join();
+  for (const pos of tele.positions) assert.equal(ids(pos), ids(tele.positions[0]));
+});
