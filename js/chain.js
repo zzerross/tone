@@ -1,4 +1,4 @@
-import { buildChain, TARGETS, satLabel } from "./tone.js";
+import { buildChain, recommendCabs, TARGETS, satLabel } from "./tone.js";
 import { esc, col, store } from "./util.js";
 import { t, tx } from "./i18n.js";
 
@@ -85,6 +85,22 @@ export function initChain(data) {
   const setCard = (title, sub, knobs) => `<div class="set"><h3>${esc(title)}</h3><small>${esc(sub)}</small><table>${knobs.map((k) =>
     `<tr><td>${esc(k.name)}${k.note ? `<span class="n">${esc(t(`n.${k.note}`))}</span>` : ""}</td><td>${esc(typeof k.value === "number" ? `${k.value}%` : t(`v.${k.value}`))}</td></tr>`).join("")}</table></div>`;
 
+  // Cab / IR suggestions: the stock pairing (fact-ish) and two balance picks (estimates), labelled apart.
+  function recs(c) {
+    const list = recommendCabs(c, data.cabs);
+    if (!list.length) return "";
+    return `<ul class="recs">${list.map(({ cab, why, k }) => {
+      const on = c.cab && c.cab.id === cab.id;
+      return `<li><span class="rtag">${t(`rc.why.${why}`)}</span><b>${esc(cab.name)}</b><small>${esc(`${cab.block} · ${tx(cab.speaker)}`)}</small>
+        <span class="rwhy">${esc(t(`rc.${k}`, { amp: c.amp ? c.amp.name : "" }))}</span>
+        <button type="button" class="f use" data-cab="${esc(cab.id)}"${on ? ' aria-pressed="true" disabled' : ""}>${t(on ? "rc.inuse" : "rc.use")}</button></li>`;
+    }).join("")}</ul><p class="hint">${t("rc.note")}</p>`;
+  }
+  $("result").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-cab]"); if (!b) return;
+    st.cab = b.dataset.cab; save(); controls();
+  });
+
   function render() {
     const c = ctx(), r = buildChain(c);
     $("flow").innerHTML = flow(c);
@@ -100,6 +116,7 @@ export function initChain(data) {
     $("result").innerHTML = `
       <div class="panel"><h2>${t("p.balance")}</h2>${balance(r, vt)}</div>
       <div class="panel"><h2>${t("p.gain")}</h2>${gain(r)}</div>
+      ${c.amp ? `<div class="panel"><h2>${t("p.recs")}</h2>${recs(c)}</div>` : ""}
       <div class="panel"><h2>${t("p.sets")}</h2>${sets ? `<div class="sets">${sets}</div>` : `<p>${t("p.pick")}</p>`}
         <p class="hint">${esc(t("p.hint", { amp: ampInfo }))}</p></div>
       ${adv.warn.length || adv.tips.length ? `<div class="panel"><h2>${t("p.check")}</h2>

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { profile, gainPlan, ampSettings, buildChain, ampMaxSat } from "../js/tone.js";
+import { profile, gainPlan, ampSettings, buildChain, ampMaxSat, recommendCabs } from "../js/tone.js";
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url))).items;
 const amps = load("amps.json"), drives = load("drives.json"), cabs = load("cabs.json"), guitars = load("guitars.json");
@@ -61,6 +61,7 @@ test("i18n: every key tone.js can emit has English and Korean text", async () =>
       if (k.note) keys.add(`n.${k.note}`);
       if (typeof k.value === "string") keys.add(`v.${k.value}`);
     }
+    for (const x of recommendCabs({ guitar: g, pos, amp, pedals: ped, target, voicing: "scoop" }, cabs)) keys.add(`rc.${x.k}`).add(`rc.why.${x.why}`);
   }
   assert.ok(keys.size > 10);
   for (const k of keys) for (const l of ["en", "ko"]) assert.ok(DICT[l][k], `${l} ${k}`);
@@ -84,4 +85,27 @@ test("data: text fields are bilingual and every item belongs to a family", () =>
       for (const id of ids) assert.ok(j.items.some((x) => x.family === id), `${f} empty family ${id}`);
     }
   }
+});
+
+test("앰프의 stock은 실제 캐비닛 id를 가리킨다", () => {
+  for (const a of amps) for (const id of a.stock || []) assert.ok(byId(cabs, id), `${a.id} → ${id}`);
+});
+
+test("캐비닛 추천: 원래 짝이 먼저, 그다음 균형 캐비닛 하나와 IR 하나", () => {
+  const tele = byId(guitars, "tele-ultra2");
+  const ctx = { guitar: tele, pos: tele.positions[0], pedals: [], amp: byId(amps, "black-deluxe"), target: "edge", voicing: "flat" };
+  const r = recommendCabs(ctx, cabs);
+  assert.deepEqual(r.map((x) => x.why), ["stock", "cab", "ir"]);
+  assert.equal(r[0].cab.id, "black-dlx-1x12-b");
+  assert.notEqual(r[1].cab.block, "Celestion IR");
+  assert.equal(r[2].cab.block, "Celestion IR");
+  assert.ok(!r.slice(1).some((x) => x.cab.id === r[0].cab.id));
+  // stock이 없는 앰프는 균형 추천 두 개만
+  assert.deepEqual(recommendCabs({ ...ctx, amp: byId(amps, "jazz-clean") }, cabs).map((x) => x.why), ["cab", "ir"]);
+});
+
+test("하이게인 목표에서는 오픈 백 캐비닛을 추천하지 않는다", () => {
+  const strat = byId(guitars, "strat-2005") || guitars[1];
+  const r = recommendCabs({ guitar: strat, pos: strat.positions[0], pedals: [], amp: byId(amps, "rector-dual-v"), target: "lead", voicing: "scoop" }, cabs);
+  for (const x of r.slice(1)) assert.equal(x.cab.open, false, x.cab.id);
 });

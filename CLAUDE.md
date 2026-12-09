@@ -38,7 +38,7 @@ js/map.js         인터랙티브 지도. 전체 보기: 패밀리 아이콘(멤
                   `CATS.*.src`·`pick`으로 나눠 쓰고 패밀리·아이콘을 공유한다
 js/icons.js       패밀리 아이콘(SVG 조각, 48×48 기준). 일반적인 형태만: 실제 제품 로고·상표·캐릭터는 그리지 않는다
 js/chain.js       체인 빌더 폼과 결과 패널. 상태는 localStorage "tone.chain.v1"
-js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain
+js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain / recommendCabs
 js/util.js        esc, 라벨 상수, localStorage 래퍼
 data/amps.json    51개. 원본 앰프 1대 = 1항목. Clean/Drive/Lead 채널과 AMP·PRE AMP 중복은 channels로 묶음
 data/drives.json  44개. type: boost | od | dist | fuzz (베이스용 드라이브는 제외)
@@ -63,7 +63,10 @@ JSON 파일이 원본이다. 생성 스크립트는 없으니 직접 고친다. 
 | `low` | 캐비닛 저음 1~5 (크기 기준, 오픈 백이면 1 낮춤) |
 | `tele`, `strat` | 0 비추천, 1 조정하면 좋음, 2 잘 맞음 |
 | `knobs` | Ampero II 문서상의 노브 이름. 주 채널 기준 |
+| `stock` | 앰프. 원본 앰프와 보통 함께 쓰이던 캐비닛을 가장 가까운 Ampero 모델 id로(첫 번째가 대표). 짝은 널리 알려진 구성, 모델 선택은 우리 판단. 확실하지 않은 앰프(JC-120, Hiwatt, Trainwreck 등 9대)는 비워 둠 |
 | `family` | 패밀리 id. 각 JSON의 `meta.families`(`{id, en, ko}`, 순서 = 목록 순서)에 정의. 앰프는 계보, 드라이브는 회로 계열, 캐비닛은 스피커 계열(미표기는 브랜드)로 묶음. 이것도 주관적 분류 |
+
+캐비닛/IR 추천(`recommendCabs`, 체인 빌더): ① 원래 짝(`stock[0]`) ② 균형 · 캐비닛 ③ 균형 · IR. 균형은 기타+페달+앰프의 저·중·고 합에 캐비닛을 더해 목표(미드는 원하는 성향, 고음 0, 저음은 하이게인이면 0.6 아니면 0)와의 거리가 가장 작은 것. 하이게인 목표에선 오픈 백에 벌점, 동점이면 원래 짝과 같은 스피커 패밀리를 조금 우대. 화면에서 원래 짝(사실에 가까움)과 균형(추정)을 따로 표시한다.
 
 지도 방향: **왼쪽 = 어두움, 아래 = 무거움**(찌그러짐·게인·저음이 많은 쪽). 앰프는 헤드룸이라 Clean이 위(값 5가 위), 드라이브(게인)와 캐비닛(저음)은 값 5가 아래다(`CATS.*.flip`, `sy`/`iy`가 처리). 데이터 값은 그대로 1~5.
 지도 색: 스쿱드 `--s` 파랑, 플랫 `--f` 회색, 미드 강조 `--m` 주황.
@@ -92,7 +95,7 @@ python3 scripts/screenshot.py    # 서버가 8000에서 떠 있을 때. Playwrig
 ## 커밋
 
 - 메시지는 영어 명령형 제목 한 줄 + 필요하면 본문.
-- 사용자는 main에 바로 push하는 방식을 허락했다. 큰 변경이나 데이터를 대량으로 바꿀 땐 브랜치와 PR을 먼저 제안한다.
+- 사용자 혼자 보는 사이트라 큰 변경이나 데이터 대량 수정도 main에 바로 push한다(사용자 지시). 브랜치·PR은 사용자가 원할 때만.
 
 ## 다음 할 일 (사용자 요청 후보)
 

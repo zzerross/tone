@@ -207,3 +207,45 @@ export function buildChain(ctx) {
     advice: advice(ctx, plan, after, ctx.target),
   };
 }
+
+// ---- cab / IR suggestions --------------------------------------------------------
+// Two kinds of reason, kept apart so the UI can say which is which:
+//  "stock"   the original amp's usual cab (amp.stock, a well-known pairing)
+//  "balance" the cab that brings the chain's raw balance (guitar + pedals + amp) closest to the
+//            wanted voicing. Rated from the same subjective values as everything else.
+// Returns up to one stock pick, then the best Guitar Cab and the best Celestion IR by balance.
+export function cabScore(base, cab, { target = "edge", voicing = "flat", fam = null } = {}) {
+  const c = cabPart(cab), heavy = target === "crunch" || target === "lead";
+  const want = { low: heavy ? 0.6 : 0, mid: VOICING[voicing], high: 0 }; // high gain: a full, closed-back bottom
+  const t = { low: base.low + c.low, mid: base.mid + c.mid, high: base.high + c.high };
+  let s = 0.7 * (t.low - want.low) ** 2 + (t.mid - want.mid) ** 2 + (t.high - want.high) ** 2;
+  if (heavy && cab.open) s += 0.4; // open backs loosen the lows at high gain
+  if (fam && cab.family === fam) s -= 0.15; // on a near tie, stay close to the amp's own speaker family
+  return { score: r1(s), t, want };
+}
+
+// Which band this cab helps most, as an i18n key suffix (rc.*).
+function cabReason(base, cab, want) {
+  const c = cabPart(cab);
+  const gainOf = (b) => Math.abs(base[b] - want[b]) - Math.abs(base[b] + c[b] - want[b]);
+  const b = ["high", "mid", "low"].reduce((m, k) => (gainOf(k) > gainOf(m) ? k : m), "high");
+  if (gainOf(b) <= 0.05) return "even";
+  return { high: c.high < 0 ? "tameHigh" : "addHigh", mid: c.mid > 0 ? "addMid" : "cutMid", low: c.low < 0 ? "tightLow" : "addLow" }[b];
+}
+
+export function recommendCabs(ctx, cabs) {
+  const { amp } = ctx;
+  const base = profile({ ...ctx, cab: null }).total;
+  const stock = amp && amp.stock ? cabs.find((c) => c.id === amp.stock[0]) : null;
+  const opts = { target: ctx.target, voicing: ctx.voicing, fam: stock && stock.family };
+  const out = [];
+  if (stock) out.push({ cab: stock, why: "stock", k: "stock" });
+  const ranked = cabs.filter((c) => c !== stock)
+    .map((c) => ({ cab: c, ...cabScore(base, c, opts) }))
+    .sort((a, b) => a.score - b.score || a.cab.name.localeCompare(b.cab.name));
+  for (const isIR of [false, true]) {
+    const r = ranked.find((x) => (x.cab.block === "Celestion IR") === isIR);
+    if (r) out.push({ cab: r.cab, why: isIR ? "ir" : "cab", k: cabReason(base, r.cab, r.want), score: r.score });
+  }
+  return out;
+}

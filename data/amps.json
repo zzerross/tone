@@ -66,7 +66,11 @@
     "en": "Big Clean",
     "ko": "빅 클린"
    }
-  ]
+  ],
+  "stock": {
+   "en": "stock: the cab(s) the original amp usually came with, matched to the closest Ampero model. The pairings are well known; choosing the closest model is our judgement.",
+   "ko": "stock: 원본 앰프와 보통 함께 쓰이던 캐비닛을 Ampero 모델 중 가장 가까운 것으로 고른 것. 짝 자체는 널리 알려진 구성이고, 가장 가까운 모델 선택은 우리 판단."
+  }
  },
  "items": [
   {
@@ -90,6 +94,9 @@
    "knobs": [
     "Volume",
     "Output"
+   ],
+   "stock": [
+    "twd-1x10"
    ],
    "hq": false
   },
@@ -116,6 +123,9 @@
     "Tone",
     "Output"
    ],
+   "stock": [
+    "twd-dlx-1x12"
+   ],
    "hq": false
   },
   {
@@ -140,6 +150,9 @@
     "Volume",
     "Tone",
     "Output"
+   ],
+   "stock": [
+    "twd-1x10"
    ],
    "hq": false
   },
@@ -170,6 +183,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "super-4x10-a"
+   ],
    "hq": false
   },
   {
@@ -198,6 +214,9 @@
     "Treble",
     "Bright"
    ],
+   "stock": [
+    "black-dlx-1x12-a"
+   ],
    "hq": false
   },
   {
@@ -225,6 +244,10 @@
     "Bass",
     "Treble"
    ],
+   "stock": [
+    "black-dlx-1x12-b",
+    "black-dlx-1x12-a"
+   ],
    "hq": false
   },
   {
@@ -250,6 +273,9 @@
     "Output",
     "Bass",
     "Treble"
+   ],
+   "stock": [
+    "twd-1x10"
    ],
    "hq": false
   },
@@ -279,6 +305,10 @@
     "Treble",
     "Bright"
    ],
+   "stock": [
+    "super-4x10-b",
+    "super-4x10-a"
+   ],
    "hq": false
   },
   {
@@ -305,6 +335,9 @@
     "Bass",
     "Treble",
     "Bright"
+   ],
+   "stock": [
+    "super-4x10-b"
    ],
    "hq": false
   },
@@ -334,6 +367,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "super-4x10-a"
+   ],
    "hq": false
   },
   {
@@ -359,6 +395,9 @@
     "Output",
     "Bass",
     "Treble"
+   ],
+   "stock": [
+    "super-4x10-b"
    ],
    "hq": false
   },
@@ -387,6 +426,9 @@
     "Bass",
     "Treble"
    ],
+   "stock": [
+    "super-4x10-b"
+   ],
    "hq": false
   },
   {
@@ -413,6 +455,9 @@
     "Output",
     "Bass",
     "Treble"
+   ],
+   "stock": [
+    "super-4x10-b"
    ],
    "hq": false
   },
@@ -441,6 +486,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "black-dlx-1x12-a"
+   ],
    "hq": false
   },
   {
@@ -467,6 +515,9 @@
     "Bass",
     "Treble",
     "Bright"
+   ],
+   "stock": [
+    "black-dlx-1x12-a"
    ],
    "hq": false
   },
@@ -521,6 +572,9 @@
     "Bass",
     "Treble"
    ],
+   "stock": [
+    "blue-1x12-open"
+   ],
    "hq": false
   },
   {
@@ -548,6 +602,10 @@
     "Master",
     "Bass",
     "Treble"
+   ],
+   "stock": [
+    "voxy-2x12-a",
+    "blue-2x12-open"
    ],
    "hq": false
   },
@@ -600,6 +658,9 @@
    "knobs": [
     "Volume",
     "Output"
+   ],
+   "stock": [
+    "golden-1x10"
    ],
    "hq": false
   },
@@ -660,6 +721,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "g12h-a-2x12-open"
+   ],
    "hq": false
   },
   {
@@ -686,6 +750,10 @@
     "Master",
     "Bass",
     "Treble"
+   ],
+   "stock": [
+    "g12h-a-2x12-open",
+    "green-2x12"
    ],
    "hq": false
   },
@@ -714,6 +782,9 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "tang-2x12-b"
    ],
    "hq": false
   },
@@ -744,6 +815,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "messe-2x12"
+   ],
    "hq": false
   },
   {
@@ -772,6 +846,10 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "glacian-2x12-b",
+    "glacian-2x12-a"
    ],
    "hq": false
   },
@@ -974,6 +1052,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "v30-4x12"
+   ],
    "hq": true
   },
   {
@@ -1003,6 +1084,9 @@
     "Middle",
     "Treble",
     "Bright"
+   ],
+   "stock": [
+    "uk-custom-4x12"
    ],
    "hq": false
   },
@@ -1034,6 +1118,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "messe-4x12-b"
+   ],
    "hq": true
   },
   {
@@ -1058,6 +1145,9 @@
     "Volume",
     "Tone",
     "Output"
+   ],
+   "stock": [
+    "uk-custom-1x12"
    ],
    "hq": false
   },
@@ -1089,6 +1179,10 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "uk-green-4x12",
+    "green-4x12"
+   ],
    "hq": false
   },
   {
@@ -1118,6 +1212,10 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "uk-green-4x12",
+    "uk-black-4x12"
    ],
    "hq": false
   },
@@ -1149,6 +1247,10 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "uk-black-4x12",
+    "uk-green-4x12"
+   ],
    "hq": false
   },
   {
@@ -1176,6 +1278,10 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "g12-65-4x12",
+    "uk-cream-4x12"
    ],
    "hq": false
   },
@@ -1205,6 +1311,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "uk-82-4x12"
+   ],
    "hq": false
   },
   {
@@ -1233,6 +1342,10 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "messe-4x12-a",
+    "messe-2x12"
+   ],
    "hq": false
   },
   {
@@ -1260,6 +1373,10 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "messe-2x12",
+    "messe-4x12-b"
    ],
    "hq": false
   },
@@ -1293,6 +1410,10 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "fryman-4x12-b",
+    "fryman-4x12-a"
+   ],
    "hq": false
   },
   {
@@ -1323,6 +1444,10 @@
     "Treble",
     "Bright"
    ],
+   "stock": [
+    "boger-4x12-b",
+    "boger-2x12-b"
+   ],
    "hq": false
   },
   {
@@ -1349,6 +1474,9 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "tang-4x12-a"
    ],
    "hq": false
   },
@@ -1377,6 +1505,9 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "eddie-4x12-a"
    ],
    "hq": false
   },
@@ -1411,6 +1542,9 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "engle-4x12-a"
+   ],
    "hq": false
   },
   {
@@ -1438,6 +1572,9 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "engle-4x12-a"
    ],
    "hq": false
   },
@@ -1468,6 +1605,10 @@
     "Middle",
     "Treble"
    ],
+   "stock": [
+    "dizzle-4x12-b",
+    "dizzle-4x12-a"
+   ],
    "hq": false
   },
   {
@@ -1496,6 +1637,10 @@
     "Bass",
     "Middle",
     "Treble"
+   ],
+   "stock": [
+    "rector-4x12-b",
+    "v30-4x12"
    ],
    "hq": false
   }
