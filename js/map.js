@@ -51,7 +51,7 @@ export function initMap(data, { addToChain }) {
   const svg = $("map"), fig = $("fig");
   const saved = store.get("tone.map.v1", {});
   const st = { cat: saved.cat in CATS ? saved.cat : "amp2", mid: "all", group: "all", fit: "all", q: "", fam: null };
-  const sel = { amp1: "black-twin", amp2: "black-deluxe", amp3: "marshell-900", drives: "faun-drive", cabs: "black-1x12", irs: "v30-2x12" };
+  const sel = { amp1: "black-twin", amp2: "marshell-800", amp3: "marshell-900", drives: "faun-drive", cabs: "black-1x12", irs: "v30-2x12" };
   let items = {};
   function build() {
     for (const k of Object.keys(CATS)) {

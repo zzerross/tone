@@ -148,3 +148,11 @@ test("NAM search query keeps the gear name and drops channel notes", async () =>
   assert.ok(namLink("Dumble Overdrive Special").startsWith("https://www.google.com/search?q=site%3Atone3000.com%20Dumble"));
   for (const a of [...amps, ...drives]) assert.ok(namQuery(a.real).length >= 3, a.id);
 });
+
+test("amp gain follows the Ampero AMP category (Effect List: Clean / Drive / Hi Gain)", () => {
+  const clean = ["tweed-chap", "tweed-lux", "tweed-prince", "black-deluxe", "black-prince", "brown-vibra", "brown-super",
+    "voxy-15-tb", "match-30-clean", "dr-66", "press-wrecker", "pool-wrecker", "black-twin", "dumbell-ods-1"];
+  for (const id of clean) assert.equal(byId(amps, id).gain, 1, id);
+  for (const id of ["baseman-bright", "marshell-800", "dumbell-ods-2", "fryman-b"]) assert.equal(byId(amps, id).gain, 2, id);
+  for (const id of ["marshell-900", "fryman-hb", "rector-dual-v"]) assert.equal(byId(amps, id).gain, 3, id);
+});

@@ -2,8 +2,8 @@
  "meta": {
   "source": "Hotone Ampero II Effect List, Firmware V1.4.0",
   "note": {
-   "en": "Model names, original gear and knob lists follow the Hotone document. bright/mid/headroom/gain/tele/strat values are subjective ratings (1-5) based on the original gear's general reputation, not measurements.",
-   "ko": "원본 앰프·페달 이름과 노브 목록은 Hotone 문서 기준. bright/mid/headroom/gain/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
+   "en": "Model names, original gear, knob lists and the gain class (Ampero's AMP categories Clean / Drive / Hi Gain) follow the Hotone document. bright/mid/headroom/tele/strat values are subjective ratings (1-5) based on the original gear's general reputation, not measurements.",
+   "ko": "원본 앰프 이름, 노브 목록, 게인 분류(Ampero AMP의 Clean / Drive / Hi Gain)는 Hotone 문서 기준. bright/mid/headroom/tele/strat 값은 원본 장비의 일반적 평판을 바탕으로 한 주관적 평가(1~5)이며 측정값이 아님."
   },
   "families": [
    {
@@ -84,7 +84,7 @@
    "bright": 3,
    "mid": "m",
    "headroom": 1,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
@@ -111,7 +111,7 @@
    "bright": 3,
    "mid": "m",
    "headroom": 1,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
@@ -139,7 +139,7 @@
    "bright": 3,
    "mid": "m",
    "headroom": 2,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
@@ -261,7 +261,7 @@
    "bright": 4,
    "mid": "s",
    "headroom": 3,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
@@ -291,7 +291,7 @@
    "bright": 4,
    "mid": "s",
    "headroom": 2,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
@@ -442,7 +442,7 @@
    "bright": 3,
    "mid": "m",
    "headroom": 3,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
@@ -501,7 +501,7 @@
    "bright": 3,
    "mid": "m",
    "headroom": 3,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 2,
    "note": {
@@ -643,7 +643,7 @@
    "bright": 4,
    "mid": "m",
    "headroom": 2,
-   "gain": 2,
+   "gain": 1,
    "tele": 1,
    "strat": 2,
    "note": {
@@ -881,7 +881,7 @@
    "bright": 4,
    "mid": "m",
    "headroom": 3,
-   "gain": 2,
+   "gain": 1,
    "tele": 1,
    "strat": 2,
    "note": {
@@ -1155,7 +1155,7 @@
    "bright": 2,
    "mid": "m",
    "headroom": 3,
-   "gain": 2,
+   "gain": 1,
    "tele": 2,
    "strat": 1,
    "note": {
@@ -1236,7 +1236,7 @@
    "bright": 4,
    "mid": "m",
    "headroom": 2,
-   "gain": 2,
+   "gain": 1,
    "tele": 1,
    "strat": 2,
    "note": {
@@ -1265,7 +1265,7 @@
    "bright": 4,
    "mid": "m",
    "headroom": 2,
-   "gain": 2,
+   "gain": 1,
    "tele": 1,
    "strat": 2,
    "note": {
