@@ -137,3 +137,14 @@ test("amps with clean and dirty channels are split into one item per gain class"
   assert.equal(r.knobs.find((k) => k.name === "Volume 1").value, 60);
   assert.ok(r.knobs.find((k) => k.name === "Tone 2").value < 50);
 });
+
+test("NAM search query keeps the gear name and drops channel notes", async () => {
+  const { namQuery, namLink } = await import("../js/util.js");
+  assert.equal(namQuery("Mesa/Boogie Mark IIC+ (Lead)"), "Mesa/Boogie Mark IIC+");
+  assert.equal(namQuery({ en: "Boss SD-1 style", ko: "Boss SD-1 계열" }), "Boss SD-1");
+  assert.equal(namQuery("Early overdrive in the Boss OD-1 style"), "Boss OD-1");
+  assert.equal(namQuery("Ibanez TS-9 Tube Screamer"), "Ibanez TS-9 Tube Screamer");
+  assert.equal(namQuery("Modified TS style"), "Tube Screamer");
+  assert.ok(namLink("Dumble Overdrive Special").startsWith("https://www.google.com/search?q=site%3Atone3000.com%20Dumble"));
+  for (const a of [...amps, ...drives]) assert.ok(namQuery(a.real).length >= 3, a.id);
+});

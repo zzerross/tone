@@ -1,4 +1,4 @@
-import { esc, col, FIT, store } from "./util.js";
+import { esc, col, FIT, store, namLink } from "./util.js";
 import { t, tx } from "./i18n.js";
 import { icon, ICON_DEFS } from "./icons.js";
 
@@ -57,7 +57,7 @@ export function initMap(data, { addToChain }) {
     for (const k of Object.keys(CATS)) {
       const c = CATS[k];
       items[k] = data[c.src || k].filter(c.pick || (() => true)).map((r) => ({ id: r.id, name: r.name, label: r.name.split(" · ")[0], fam: r.family, m: r.mid,
-        note: tx(r.note), ...CATS[k].norm(r) }));
+        note: tx(r.note), real: r.real, ...CATS[k].norm(r) }));
     }
   }
   const cur = () => items[st.cat];
@@ -120,7 +120,9 @@ export function initMap(data, { addToChain }) {
       <div class="chips">${d.chips.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}<span class="chip" style="border-color:${col(d.m)};color:${col(d.m)}">${t(`mid.${d.m}`)}</span></div>
       ${m(t("x.name"), d.x, "x")}${m(t(`${st.cat}.y.name`), d.y, "y")}<p style="margin:0">${esc(d.note)}</p>
       ${c.fit ? `<div class="fit"><span>${t("tele")} <b>${FIT[d.tele]}</b></span><span>${t("strat")} <b>${FIT[d.strat]}</b></span><span style="color:var(--mute)">${t("fit.key")}</span></div>` : ""}
-      <div><button type="button" class="btn" id="add">${t("add")}</button></div>`;
+      <div class="acts"><button type="button" class="btn" id="add">${t("add")}</button>
+        ${c.kind !== "cab" ? `<a class="nam" href="${esc(namLink(d.real))}" target="_blank" rel="noopener">${t("nam.find")} ↗</a>` : ""}</div>
+      ${c.kind !== "cab" ? `<p class="hint nam-note">${t("nam.note")}</p>` : ""}`;
     $("add").onclick = () => addToChain(c.kind, d.id);
   }
   $("info").addEventListener("click", (e) => { const b = e.target.closest("[data-fam]"); if (b) zoomTo(b.dataset.fam); });

@@ -39,7 +39,8 @@ js/map.js         인터랙티브 지도. 전체 보기: 패밀리 아이콘(멤
 js/icons.js       패밀리 아이콘(SVG 조각, 48×48 기준). 일반적인 형태만: 실제 제품 로고·상표·캐릭터는 그리지 않는다
 js/chain.js       체인 빌더 폼과 결과 패널. 상태는 localStorage "tone.chain.v1"
 js/tone.js        profile / gainPlan / ampSettings / pedalSettings / cabSettings / advice / buildChain / recommendCabs
-js/util.js        esc, 라벨 상수, localStorage 래퍼
+js/util.js        esc, 라벨 상수, localStorage 래퍼, namQuery/namLink(앰프·페달 세부 정보의 "NAM 캡처 찾기": 원본 장비 이름으로
+                  `site:tone3000.com` Google 검색. TONE3000 자체 검색 URL은 확인 못 해서 안 씀. 링크일 뿐 리소스를 불러오진 않음)
 data/amps.json    69개. 원본 앰프의 게인 단계(Clean/Drive/Lead) 하나 = 1항목. 같은 단계의 변형(+, Jump, V/M, B/S 등)과
                   AMP·PRE AMP 중복은 channels로 묶음. 베이스 앰프 5개와 Power Amp는 넣지 않음
                   (예: Dumbell ODS 1은 클린, ODS 2는 드라이브로 따로. 단계가 다른 채널을 한 항목에 묶지 않는다)

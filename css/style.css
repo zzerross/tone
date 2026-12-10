@@ -157,6 +157,11 @@ button,select,input{font:inherit;color:inherit}
 .catgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .catlab{font-size:13px;color:var(--mute);margin-right:2px}
 
+/* detail actions: add to chain + NAM capture search */
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.nam{color:var(--ink);font-size:14px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.nam-note{margin-top:4px}
+
 /* cab / IR suggestions */
 .recs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .recs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
