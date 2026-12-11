@@ -57,7 +57,7 @@ export function initMap(data, { addToChain }) {
     for (const k of Object.keys(CATS)) {
       const c = CATS[k];
       items[k] = data[c.src || k].filter(c.pick || (() => true)).map((r) => ({ id: r.id, name: r.name, label: r.name.split(" · ")[0], fam: r.family, m: r.mid,
-        note: tx(r.note), real: r.real, ...CATS[k].norm(r) }));
+        note: tx(r.note), real: r.real, pdf: r.pdf ? tx(r.pdf) : "", raw: r, ...CATS[k].norm(r) }));
     }
   }
   const cur = () => items[st.cat];
@@ -109,6 +109,24 @@ export function initMap(data, { addToChain }) {
   });
   $("filters").addEventListener("input", (e) => { if (e.target.id === "q") { st.q = e.target.value.trim().toLowerCase(); render(); } });
 
+  // ---- cab / IR terms (Effect List) ---------------------------------------
+  const termList = () => (CATS[st.cat].kind === "cab" ? data.terms[st.cat] || [] : []);
+  // The terms that explain the selected cab's name ("m" is a regex on the name; "$^" never matches).
+  function nameTerms(d) {
+    const hit = termList().filter((x) => new RegExp(x.m).test(d.name));
+    if (!hit.length) return "";
+    return `<div class="src"><span class="srclab">${t("src.name")}</span><dl class="terms-dl">${hit.map((x) =>
+      `<dt>${esc(x.k)}</dt><dd>${esc(tx(x))}</dd>`).join("")}</dl></div>`;
+  }
+  function terms() {
+    const el = $("terms"), list = termList();
+    if (!list.length) { el.innerHTML = ""; return; }
+    const open = el.querySelector("details")?.open ? " open" : "";
+    el.innerHTML = `<details class="terms"${open}><summary>${t(`terms.${st.cat}`)}</summary>
+      <dl class="terms-dl">${list.map((x) => `<dt>${esc(x.k)}</dt><dd>${esc(tx(x))}</dd>`).join("")}</dl>
+      <p class="hint">${esc(tx(data.terms.note))}</p></details>`;
+  }
+
   // ---- detail panel -----------------------------------------------------
   function info() {
     const d = cur().find((x) => x.id === sel[st.cat]);
@@ -118,7 +136,10 @@ export function initMap(data, { addToChain }) {
     $("info").innerHTML = `<p class="famtag"><button type="button" class="linkish" data-fam="${d.fam}">${esc(famName(d.fam))}</button></p>
       <h2>${esc(d.name)}</h2><p class="real">${esc(d.sub)}</p>
       <div class="chips">${d.chips.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}<span class="chip" style="border-color:${col(d.m)};color:${col(d.m)}">${t(`mid.${d.m}`)}</span></div>
-      ${m(t("x.name"), d.x, "x")}${m(t(`${st.cat}.y.name`), d.y, "y")}<p style="margin:0">${esc(d.note)}</p>
+      ${m(t("x.name"), d.x, "x")}${m(t(`${st.cat}.y.name`), d.y, "y")}
+      ${d.pdf ? `<div class="src"><span class="srclab">${t("src.pdf")}</span><p>${esc(d.pdf)}</p></div>` : ""}
+      ${nameTerms(d)}
+      <div class="src"><span class="srclab">${t("src.ours")}</span><p>${esc(d.note)}</p></div>
       ${c.fit ? `<div class="fit"><span>${t("tele")} <b>${FIT[d.tele]}</b></span><span>${t("strat")} <b>${FIT[d.strat]}</b></span><span style="color:var(--mute)">${t("fit.key")}</span></div>` : ""}
       <div class="acts"><button type="button" class="btn" id="add">${t("add")}</button>
         ${c.kind !== "cab" ? `<a class="nam" href="${esc(namLink(d.real))}" target="_blank" rel="noopener">${t("nam.find")} ↗</a>` : ""}</div>
@@ -490,7 +511,7 @@ export function initMap(data, { addToChain }) {
     if (!s || !ok(s)) { const f = visible()[0]; if (f) sel[st.cat] = f.id; }
     anim = null;
     view = layout();
-    crumb(); info(); paint(); list();
+    crumb(); info(); paint(); list(); terms();
   }
 
   let lastW = 0, lastH = 0;

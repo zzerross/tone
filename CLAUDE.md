@@ -45,7 +45,8 @@ data/amps.json    69개. 원본 앰프의 게인 단계(Clean/Drive/Lead) 하나
                   AMP·PRE AMP 중복은 channels로 묶음. 베이스 앰프 5개와 Power Amp는 넣지 않음
                   (예: Dumbell ODS 1은 클린, ODS 2는 드라이브로 따로. 단계가 다른 채널을 한 항목에 묶지 않는다)
 data/drives.json  44개. type: boost | od | dist | fuzz (베이스용 드라이브는 제외)
-data/cabs.json    80개. Guitar Cab S 30, Guitar Cab L 30, Celestion IR 20. estimated=true면 스피커 추정
+data/cabs.json    meta.terms: 캐비닛·IR 이름 용어 풀이(`cabs`/`irs`, Effect List 기준, `m`은 이름에 거는 정규식). 세부 정보의 "이름 풀이"와
+                  지도 아래 접는 용어 목록에 쓰임. 80개. Guitar Cab S 30, Guitar Cab L 30, Celestion IR 20. estimated=true면 스피커 추정
                   Bass Cab 8, Acoustic IR 10, User IR 1~50은 사용자 결정으로 넣지 않음
 data/guitars.json 기타 2대와 픽업 포지션별 low/mid/high/out (계산엔 평균을 쓰고, 포지션별 값은 경고에 씀)
 tests/            node:test
@@ -67,6 +68,7 @@ JSON 파일이 원본이다. 생성 스크립트는 없으니 직접 고친다. 
 | `tele`, `strat` | 0 비추천, 1 조정하면 좋음, 2 잘 맞음 |
 | `knobs` | Ampero II 문서상의 노브 이름. 주 채널 기준 |
 | `stock` | 앰프. 원본 앰프와 보통 함께 쓰이던 캐비닛을 가장 가까운 Ampero 모델 id로(첫 번째가 대표). 짝은 널리 알려진 구성, 모델 선택은 우리 판단. 확실하지 않은 앰프(JC-120, Hiwatt, Trainwreck 등 9대)는 비워 둠 |
+| `pdf` | 앰프. Effect List 설명을 요약한 `{en, ko}`(사실). 세부 정보에 "Effect List 설명"으로, 우리 `note`는 "우리 메모(추정)"로 따로 표시 |
 | `family` | 패밀리 id. 각 JSON의 `meta.families`(`{id, en, ko}`, 순서 = 목록 순서)에 정의. 앰프는 계보, 드라이브는 회로 계열, 캐비닛은 스피커 계열(미표기는 브랜드)로 묶음. 이것도 주관적 분류 |
 
 픽업 포지션: 사용자는 한 세팅으로 모든 포지션을 고르게 쓴다. 그래서 체인 빌더에는 포지션 선택이 없고, `buildChain`과 `recommendCabs`는 기타를 **모든 포지션의 평균**(`avgPos`)으로 계산한다. 포지션별 위험은 경고로만 알린다: 가장 밝은 포지션(브릿지)이 남은 고음 +1.5를 넘으면 `teleBridgeHigh`/`bridgeHigh`, 가장 저음이 많은 포지션(넥)이 하이게인에서 저음 +1.5를 넘으면 `neckMud`.

@@ -156,3 +156,20 @@ test("amp gain follows the Ampero AMP category (Effect List: Clean / Drive / Hi 
   for (const id of ["baseman-bright", "marshell-800", "dumbell-ods-2", "fryman-b"]) assert.equal(byId(amps, id).gain, 2, id);
   for (const id of ["marshell-900", "fryman-hb", "rector-dual-v"]) assert.equal(byId(amps, id).gain, 3, id);
 });
+
+test("every amp has an Effect List summary in both languages", () => {
+  for (const a of amps) assert.ok(a.pdf && a.pdf.en.length > 20 && a.pdf.ko.length > 10, a.id);
+});
+
+test("cab and IR name terms are valid regexes and explain every name", () => {
+  const meta = JSON.parse(readFileSync(new URL("../data/cabs.json", import.meta.url))).meta;
+  for (const c of cabs) {
+    const list = meta.terms[c.block === "Celestion IR" ? "irs" : "cabs"];
+    const hit = list.filter((x) => new RegExp(x.m).test(c.name));
+    assert.ok(hit.length >= 2, `${c.name}: ${hit.map((x) => x.k)}`);
+    for (const x of list) assert.ok(x.en && x.ko, x.k);
+  }
+  const ir = (n) => meta.terms.irs.filter((x) => new RegExp(x.m).test(n)).map((x) => x.k);
+  assert.ok(ir("V30 4x12").includes("Close"));
+  assert.ok(ir("Blue 1x12 Open").includes("Open") && !ir("Blue 1x12 Open").includes("Close"));
+});

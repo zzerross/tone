@@ -51,7 +51,269 @@
     "en": "Mesa · Bogner · EVH",
     "ko": "메사 · 보그너 · EVH"
    }
-  ]
+  ],
+  "terms": {
+   "cabs": [
+    {
+     "k": "Voxy",
+     "m": "^Voxy\\b",
+     "en": "VOX",
+     "ko": "VOX"
+    },
+    {
+     "k": "TWD",
+     "m": "^TWD\\b",
+     "en": "Fender Tweed",
+     "ko": "Fender Tweed"
+    },
+    {
+     "k": "Black",
+     "m": "^Black\\b",
+     "en": "Fender (Deluxe Reverb and 1x12 combos)",
+     "ko": "Fender(Deluxe Reverb, 1x12 콤보)"
+    },
+    {
+     "k": "Super",
+     "m": "^Super\\b",
+     "en": "Fender Super Reverb 4x10",
+     "ko": "Fender Super Reverb 4x10"
+    },
+    {
+     "k": "Golden",
+     "m": "^Golden\\b",
+     "en": "Gibson",
+     "ko": "Gibson"
+    },
+    {
+     "k": "UK",
+     "m": "^UK\\b",
+     "en": "Marshall",
+     "ko": "Marshall"
+    },
+    {
+     "k": "Tang",
+     "m": "^Tang\\b",
+     "en": "Orange",
+     "ko": "Orange"
+    },
+    {
+     "k": "Messe",
+     "m": "^Messe\\b",
+     "en": "Mesa/Boogie",
+     "ko": "Mesa/Boogie"
+    },
+    {
+     "k": "Rector",
+     "m": "^Rector\\b",
+     "en": "Mesa/Boogie Rectifier",
+     "ko": "Mesa/Boogie Rectifier"
+    },
+    {
+     "k": "Boger",
+     "m": "^Boger\\b",
+     "en": "Bogner",
+     "ko": "Bogner"
+    },
+    {
+     "k": "Glacian",
+     "m": "^Glacian\\b",
+     "en": "Bogner Shiva",
+     "ko": "Bogner Shiva"
+    },
+    {
+     "k": "Dizzle",
+     "m": "^Dizzle\\b",
+     "en": "Diezel",
+     "ko": "Diezel"
+    },
+    {
+     "k": "Eddie",
+     "m": "^Eddie\\b",
+     "en": "EVH 5150III",
+     "ko": "EVH 5150III"
+    },
+    {
+     "k": "Engle",
+     "m": "^Engle\\b",
+     "en": "ENGL",
+     "ko": "ENGL"
+    },
+    {
+     "k": "Fryman",
+     "m": "^Fryman\\b",
+     "en": "Boutique UK-style cab",
+     "ko": "부티크 영국식 캐비닛"
+    },
+    {
+     "k": "GRN · Green",
+     "m": "\\b(GRN|Green)\\b",
+     "en": "Celestion Greenback speakers",
+     "ko": "Celestion Greenback 스피커"
+    },
+    {
+     "k": "Cream (Voxy)",
+     "m": "^Voxy Cream",
+     "en": "Celestion Alnico Cream speakers",
+     "ko": "Celestion Alnico Cream 스피커"
+    },
+    {
+     "k": "Gold",
+     "m": "\\bGold\\b",
+     "en": "Celestion Alnico Gold speakers",
+     "ko": "Celestion Alnico Gold 스피커"
+    },
+    {
+     "k": "Cream (UK)",
+     "m": "^UK Cream",
+     "en": "Celestion G12H-30 speakers — not Creamback",
+     "ko": "Celestion G12H-30 스피커. Creamback이 아님"
+    },
+    {
+     "k": "Black (UK)",
+     "m": "^UK Black",
+     "en": "Celestion Blackback speakers",
+     "ko": "Celestion Blackback 스피커"
+    },
+    {
+     "k": "VN",
+     "m": "\\bVN\\b",
+     "en": "Celestion G10 Vintage speaker",
+     "ko": "Celestion G10 Vintage 스피커"
+    },
+    {
+     "k": "Dlx",
+     "m": "\\bDlx\\b",
+     "en": "Deluxe (Tweed Deluxe / Deluxe Reverb)",
+     "ko": "Deluxe(Tweed Deluxe / Deluxe Reverb)"
+    },
+    {
+     "k": "Check",
+     "m": "\\bCheck\\b",
+     "en": "Vintage Marshall 'Checkerboard' cab",
+     "ko": "빈티지 마샬 '체커보드' 캐비닛"
+    },
+    {
+     "k": "82",
+     "m": "\\b82\\b",
+     "en": "Marshall 1982B",
+     "ko": "Marshall 1982B"
+    },
+    {
+     "k": "Custom · Vintage",
+     "m": "\\b(Custom|Vintage)\\b",
+     "en": "Custom-built or vintage version of that cab",
+     "ko": "그 캐비닛의 커스텀 또는 빈티지 버전"
+    },
+    {
+     "k": "A · B · C · D",
+     "m": "\\b[A-D]$",
+     "en": "Different versions of the same cab (see the description)",
+     "ko": "같은 캐비닛의 다른 버전(설명 참고)"
+    },
+    {
+     "k": "1x10 … 4x12",
+     "m": "\\b\\dx1[02]\\b",
+     "en": "Number of speakers × size in inches",
+     "ko": "스피커 개수 × 크기(인치)"
+    },
+    {
+     "k": "Mic Type",
+     "m": "$^",
+     "en": "Dyn 57 (SM57), Dyn 421 (MD421), Rib 121 (R121), Rib 160 (M160), Con 87 (U87), Con 414 (C414), Mix 1–4 (mic combos)",
+     "ko": "Dyn 57(SM57), Dyn 421(MD421), Rib 121(R121), Rib 160(M160), Con 87(U87), Con 414(C414), Mix 1~4(마이크 조합)"
+    },
+    {
+     "k": "Position",
+     "m": "$^",
+     "en": "6 mic placement variations",
+     "ko": "마이크 위치 6가지"
+    },
+    {
+     "k": "Knobs",
+     "m": "$^",
+     "en": "Volume, Low Cut / High Cut",
+     "ko": "Volume, Low Cut / High Cut"
+    }
+   ],
+   "irs": [
+    {
+     "k": "Close",
+     "m": "\\bClose\\b|^(Green|V30|G12-65|G12H-A 4|G12H-C 4|G12M-C 4)",
+     "en": "Closed-back cabinet (back panel sealed). IRs with neither Close nor Open in the name are closed-back too",
+     "ko": "클로즈드 백 캐비닛(뒤판이 막힘). 이름에 Close·Open이 없는 IR도 클로즈드 백"
+    },
+    {
+     "k": "Open",
+     "m": "\\bOpen\\b",
+     "en": "Open-back cabinet (back panel open)",
+     "ko": "오픈 백 캐비닛(뒤판이 열림)"
+    },
+    {
+     "k": "Blue",
+     "m": "^Blue\\b",
+     "en": "Celestion Alnico Blue speaker",
+     "ko": "Celestion Alnico Blue 스피커"
+    },
+    {
+     "k": "G12H-A",
+     "m": "G12H-A",
+     "en": "Celestion G12H Anniversary speaker",
+     "ko": "Celestion G12H Anniversary 스피커"
+    },
+    {
+     "k": "G12H-C",
+     "m": "G12H-C",
+     "en": "Celestion G12H Creamback speaker",
+     "ko": "Celestion G12H Creamback 스피커"
+    },
+    {
+     "k": "G12M-C",
+     "m": "G12M-C",
+     "en": "Celestion G12M Creamback speaker",
+     "ko": "Celestion G12M Creamback 스피커"
+    },
+    {
+     "k": "Green",
+     "m": "^Green\\b",
+     "en": "Celestion G12M Greenback speaker",
+     "ko": "Celestion G12M Greenback 스피커"
+    },
+    {
+     "k": "V30",
+     "m": "V30",
+     "en": "Celestion Vintage 30 speaker",
+     "ko": "Celestion Vintage 30 스피커"
+    },
+    {
+     "k": "G12-65",
+     "m": "G12-65",
+     "en": "Celestion G12-65 speaker",
+     "ko": "Celestion G12-65 스피커"
+    },
+    {
+     "k": "1x12 · 2x12 · 4x12",
+     "m": "\\b\\dx1[02]\\b",
+     "en": "Number of speakers × size in inches (2x12 = two 12-inch speakers)",
+     "ko": "스피커 개수 × 크기(인치). 2x12는 12인치 스피커 2개"
+    },
+    {
+     "k": "Mics",
+     "m": "$^",
+     "en": "Each IR is captured with a set of balanced studio microphones; there is no mic choice",
+     "ko": "IR마다 균형을 맞춘 스튜디오 마이크 세트로 녹음돼 있고, 마이크는 고를 수 없음"
+    },
+    {
+     "k": "Knobs",
+     "m": "$^",
+     "en": "Volume, Low Cut / High Cut, Resolution (normal 1024 / high 2048 points)",
+     "ko": "Volume, Low Cut / High Cut, Resolution(보통 1024 / 높음 2048 포인트)"
+    }
+   ],
+   "note": {
+    "en": "From the Effect List. It names speakers and cab types but does not describe how they sound; the sound notes on this site are estimates.",
+    "ko": "Effect List 기준. 스피커와 캐비닛 종류는 적혀 있지만 소리 설명은 없어서, 이 사이트의 소리 메모는 추정입니다."
+   }
+  }
  },
  "items": [
   {

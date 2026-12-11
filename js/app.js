@@ -22,7 +22,7 @@ async function start() {
   try {
     const [amps, drives, cabs, guitars] = await Promise.all(["amps.json", "drives.json", "cabs.json", "guitars.json"].map(load));
     data = { amps: amps.items, drives: drives.items, cabs: cabs.items, guitars: guitars.items,
-      families: { amps: amps.meta.families, drives: drives.meta.families, cabs: cabs.meta.families } };
+      families: { amps: amps.meta.families, drives: drives.meta.families, cabs: cabs.meta.families }, terms: cabs.meta.terms };
   } catch (e) {
     document.querySelector("main").innerHTML = `<div class="band"><div class="wrap"><p>${t("load.fail")}</p></div></div>`;
     console.error(e);

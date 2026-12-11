@@ -162,6 +162,17 @@ button,select,input{font:inherit;color:inherit}
 .nam{color:var(--ink);font-size:14px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
 .nam-note{margin-top:4px}
 
+/* detail: source-labelled text (Effect List vs our estimate) and cab name terms */
+.src{display:grid;gap:2px}
+.src p{margin:0}
+.srclab{font-size:12px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.terms-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0;font-size:14px}
+.terms-dl dt{font-weight:700;white-space:nowrap}
+.terms-dl dd{margin:0}
+.terms{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.terms summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.terms .terms-dl{margin-top:8px}
+
 /* cab / IR suggestions */
 .recs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .recs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
@@ -293,3 +304,7 @@ button,select,input{font:inherit;color:inherit}
 [data-style=field] .recs .use{border:1.5px solid var(--ink);padding:6px 12px;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
 [data-style=field] .recs .use[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 [data-style=field] .catlab{font-family:var(--type);text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--ink)}
+[data-style=field] .srclab{font-family:var(--type);color:var(--mute)}
+[data-style=field] .terms{border-top:1px dashed var(--ink)}
+[data-style=field] .terms summary{font-family:var(--type);text-transform:uppercase;letter-spacing:.06em;font-weight:400;color:var(--ink)}
+[data-style=field] .terms-dl dt{font-family:var(--type);font-weight:400;color:var(--ink)}

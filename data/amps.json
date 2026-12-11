@@ -98,7 +98,11 @@
    "stock": [
     "twd-1x10"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Tweed Champ (5F1). A little practice amp with huge tone; cranked, it gives the sweet 'boxy' sound that made it a studio favorite.",
+    "ko": "Fender Tweed Champ(5F1). 작은 연습용 앰프지만 소리가 큼. 볼륨을 올리면 스튜디오에서 사랑받은 달콤한 '박시'한 소리."
+   }
   },
   {
    "id": "tweed-lux",
@@ -126,7 +130,11 @@
    "stock": [
     "twd-dlx-1x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Tweed Deluxe (5E3, Bright channel). Rich, singing clean and juicy, luscious overdrive.",
+    "ko": "Fender Tweed Deluxe(5E3, Bright 채널). 풍성하게 노래하는 클린과 촉촉하고 진한 오버드라이브."
+   }
   },
   {
    "id": "tweed-prince",
@@ -154,7 +162,11 @@
    "stock": [
     "twd-1x10"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Tweed Princeton (5F2-A). 'Huge tone in a small box'; a Tone knob makes it more versatile.",
+    "ko": "Fender Tweed Princeton(5F2-A). '작은 상자 속 큰 소리'. Tone 노브가 있어 활용 폭이 넓음."
+   }
   },
   {
    "id": "baseman-norm",
@@ -185,7 +197,11 @@
    "stock": [
     "super-4x10-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Bassman (5F6-A, Normal channel). Twangy top and fat bottom end. Built for bass, adopted by guitarists; 'the original clean sound'.",
+    "ko": "Fender Bassman(5F6-A, Normal 채널). 트왱한 고음과 굵은 저음. 베이스용으로 나왔다가 기타리스트에게 퍼짐. '클린 사운드의 원조'."
+   }
   },
   {
    "id": "baseman-bright",
@@ -216,7 +232,11 @@
    "stock": [
     "super-4x10-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Bassman (5F6-A, Bright channel). Twangy top and fat bottom end. Built for bass, adopted by guitarists.",
+    "ko": "Fender Bassman(5F6-A, Bright 채널). 트왱한 고음과 굵은 저음. 베이스용으로 나왔다가 기타리스트에게 퍼짐."
+   }
   },
   {
    "id": "black-twin",
@@ -247,7 +267,11 @@
    "stock": [
     "black-dlx-1x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender '65 Twin Reverb. Super clean, crystal-like sound with scooped mids: the 'Blackface sound'.",
+    "ko": "Fender '65 Twin Reverb. 미드가 파인, 아주 깨끗하고 투명한 소리. 이른바 '블랙페이스 사운드'."
+   }
   },
   {
    "id": "black-deluxe",
@@ -278,7 +302,11 @@
     "black-dlx-1x12-b",
     "black-dlx-1x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Blackface Deluxe Reverb (Normal channel; Deluxe+ is the Vibrato channel, the most popular one). Scooped 'blackface' sound with chimey highs, and easier to crank up.",
+    "ko": "Fender Blackface Deluxe Reverb(Normal 채널. Deluxe+는 가장 인기 있는 Vibrato 채널). 차임 있는 고음의 스쿱드 '블랙페이스' 소리. 볼륨을 올려 쓰기 쉬움."
+   }
   },
   {
    "id": "black-prince",
@@ -307,7 +335,11 @@
    "stock": [
     "twd-1x10"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Blackface Princeton (AA964). Its best-loved tone is at the verge of breakup.",
+    "ko": "Fender Blackface Princeton(AA964). 막 깨지기 직전까지 밀었을 때 소리가 가장 사랑받음."
+   }
   },
   {
    "id": "black-super",
@@ -339,7 +371,11 @@
     "super-4x10-b",
     "super-4x10-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Blackface Super Reverb (AB763). Huge-sounding, 'blackface' chime with enhanced treble and bass.",
+    "ko": "Fender Blackface Super Reverb(AB763). 소리가 크고, 고음과 저음이 강조된 '블랙페이스' 차임."
+   }
   },
   {
    "id": "black-vibra",
@@ -369,7 +405,11 @@
    "stock": [
     "super-4x10-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Blackface Vibroverb (AA763), a big part of SRV's tone. Made for a classic ST-type guitar.",
+    "ko": "Fender Blackface Vibroverb(AA763). SRV 톤의 큰 축. 클래식 ST 타입 기타와 짝."
+   }
   },
   {
    "id": "brown-king-clean",
@@ -399,7 +439,11 @@
    "stock": [
     "super-4x10-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Brownface Vibro-King (FAT off). Shimmering clean when turned down, touch-sensitive dirt when cranked.",
+    "ko": "Fender Brownface Vibro-King(FAT 끔). 볼륨을 낮추면 반짝이는 클린, 올리면 터치에 반응하는 더티 톤."
+   }
   },
   {
    "id": "brown-king-drive",
@@ -429,7 +473,11 @@
    "stock": [
     "super-4x10-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Brownface Vibro-King (FAT on). Shimmering clean when turned down, touch-sensitive dirt when cranked.",
+    "ko": "Fender Brownface Vibro-King(FAT 켬). 볼륨을 낮추면 반짝이는 클린, 올리면 터치에 반응하는 더티 톤."
+   }
   },
   {
    "id": "brown-vibra",
@@ -458,7 +506,11 @@
    "stock": [
     "super-4x10-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Brownface Vibrolux (6G11). Warmer, slightly dirtier Fender tone (Mark Knopfler, 'Sultans of Swing').",
+    "ko": "Fender Brownface Vibrolux(6G11). 더 따뜻하고 살짝 더 더러운 펜더 톤(마크 노플러 'Sultans of Swing')."
+   }
   },
   {
    "id": "brown-concert",
@@ -488,7 +540,11 @@
    "stock": [
     "super-4x10-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Brownface Concert (6G12, Vibrato input). Pure, shimmering, lots of headroom; pushed, a mild brownish overdrive.",
+    "ko": "Fender Brownface Concert(6G12, Vibrato 입력). 깨끗하고 반짝이며 헤드룸이 큼. 밀어붙이면 부드러운 브라운 계열 오버드라이브."
+   }
   },
   {
    "id": "brown-super",
@@ -518,7 +574,11 @@
    "stock": [
     "super-4x10-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Brownface Super (6G4), one of the first two-speaker 'professional' amps. Touch-sensitive, sweet Brownface tone.",
+    "ko": "Fender Brownface Super(6G4). 초기 2스피커 '프로용' 앰프. 터치에 반응하는 달콤한 브라운페이스 톤."
+   }
   },
   {
    "id": "silver-twin",
@@ -548,7 +608,11 @@
    "stock": [
     "black-dlx-1x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "'70s Fender Silverface Twin Reverb (AC568, Vibrato input). Crystal-like, scooped mids, great headroom.",
+    "ko": "70년대 Fender Silverface Twin Reverb(AC568, Vibrato 입력). 투명하고 미드가 파였으며 헤드룸이 큼."
+   }
   },
   {
    "id": "silver-master",
@@ -578,7 +642,11 @@
    "stock": [
     "black-dlx-1x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Fender Silverface Bandmaster (early AB763), called a 'holy grail of Fender tone'. Little tweaking needed: plug in and turn up.",
+    "ko": "Fender Silverface Bandmaster(초기 AB763). '펜더 톤의 성배'로 불림. 손댈 것 없이 꽂고 볼륨만 올리면 됨."
+   }
   },
   {
    "id": "superb-dual-clean",
@@ -603,7 +671,11 @@
     "Tone",
     "Output"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Supro Dual-Tone 1624T (CH1). Sweet '60s tone, from bell-like cleans to gritty blues.",
+    "ko": "Supro Dual-Tone 1624T(CH1). 종소리 같은 클린부터 거친 블루스까지, 달콤한 60년대 톤."
+   }
   },
   {
    "id": "superb-dual-drive",
@@ -630,7 +702,11 @@
     "Tone 2",
     "Output"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Supro Dual-Tone 1624T, both channels (Volume 1/2, Tone 1/2). The document only says 'SUPERB retro tone'.",
+    "ko": "Supro Dual-Tone 1624T 두 채널(Volume 1/2, Tone 1/2). 문서 설명은 'SUPERB retro tone' 한 줄뿐."
+   }
   },
   {
    "id": "voxy-15-tb",
@@ -660,7 +736,11 @@
    "stock": [
     "blue-1x12-open"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Vintage VOX AC15 with Top Boost, the AC30's little brother: the same British Invasion sound.",
+    "ko": "빈티지 VOX AC15(Top Boost). AC30의 동생으로 같은 브리티시 인베이전 사운드."
+   }
   },
   {
    "id": "voxy-30hw-norm",
@@ -690,7 +770,11 @@
     "voxy-2x12-a",
     "blue-2x12-open"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "VOX AC30HW (Normal channel). The diamond-grille combo behind the British Invasion sound.",
+    "ko": "VOX AC30HW(Normal 채널). 다이아몬드 그릴 콤보, 브리티시 인베이전 사운드의 주인공."
+   }
   },
   {
    "id": "voxy-30hw-tb",
@@ -721,7 +805,11 @@
     "voxy-2x12-a",
     "blue-2x12-open"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "VOX AC30HW (Top Boost channel). The diamond-grille combo behind the British Invasion sound.",
+    "ko": "VOX AC30HW(Top Boost 채널). 다이아몬드 그릴 콤보, 브리티시 인베이전 사운드의 주인공."
+   }
   },
   {
    "id": "hiway-103-norm",
@@ -749,7 +837,11 @@
     "Middle",
     "Treble"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Hiwatt DR103 head (Normal channel; Gilmour, Townshend). Pure, powerful, transparent when set clean; rich British overdrive when cranked.",
+    "ko": "Hiwatt DR103 헤드(Normal 채널. 길모어, 타운센드). 낮추면 깨끗하고 힘 있고 투명, 올리면 풍성한 브리티시 오버드라이브."
+   }
   },
   {
    "id": "watchman",
@@ -776,7 +868,11 @@
    "stock": [
     "golden-1x10"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Gibson Scout, a rare vintage amp with a smooth vintage clean.",
+    "ko": "Gibson Scout. 드문 빈티지 앰프로 부드러운 빈티지 클린."
+   }
   },
   {
    "id": "jazz-clean",
@@ -806,7 +902,11 @@
     "Treble",
     "Bright"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "The 'JC clean' 2x12 solid-state jazz combo. Pure, transparent clean trusted by pros for over four decades.",
+    "ko": "'JC 클린' 2x12 솔리드스테이트 재즈 콤보. 40년 넘게 프로들이 믿고 쓰는 깨끗하고 투명한 클린."
+   }
   },
   {
    "id": "emperor-clean",
@@ -837,7 +937,11 @@
    "stock": [
     "g12h-a-2x12-open"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Matchless Chieftain 212 (clean). Rich harmonics and sensitivity of a Class A legend.",
+    "ko": "Matchless Chieftain 212(클린). 클래스 A 명기의 풍부한 배음과 예민한 반응."
+   }
   },
   {
    "id": "emperor-drive",
@@ -868,7 +972,11 @@
    "stock": [
     "g12h-a-2x12-open"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Matchless Chieftain 212 (driven). Rich harmonics and sensitivity of a Class A legend.",
+    "ko": "Matchless Chieftain 212(드라이브). 클래스 A 명기의 풍부한 배음과 예민한 반응."
+   }
   },
   {
    "id": "match-30-clean",
@@ -899,7 +1007,11 @@
     "g12h-a-2x12-open",
     "green-2x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Matchless DC-30, one of the earliest boutique amps; UK-style Class A taken further.",
+    "ko": "Matchless DC-30. 초기 부티크 앰프로, 영국식 클래스 A를 한 단계 끌어올림."
+   }
   },
   {
    "id": "tang-a30-clean",
@@ -929,7 +1041,11 @@
    "stock": [
     "tang-2x12-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Orange AD30 (CH1), 30 W Class A with Orange's 'juicy' sound. Low gain: glassy chime; gain up: roaring British chomp.",
+    "ko": "Orange AD30(CH1). 30W 클래스 A, 오렌지 특유의 '촉촉한' 소리. 게인 낮으면 유리 같은 차임, 올리면 으르렁대는 브리티시."
+   }
   },
   {
    "id": "tang-a30-drive",
@@ -959,7 +1075,11 @@
    "stock": [
     "tang-2x12-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Orange AD30 (CH2), 30 W Class A with Orange's 'juicy' sound. Low gain: glassy chime; gain up: roaring British chomp.",
+    "ko": "Orange AD30(CH2). 30W 클래스 A, 오렌지 특유의 '촉촉한' 소리. 게인 낮으면 유리 같은 차임, 올리면 으르렁대는 브리티시."
+   }
   },
   {
    "id": "superstar-clean",
@@ -990,7 +1110,11 @@
    "stock": [
     "messe-2x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Mesa/Boogie Lone Star (clean channel). Punchy, shimmering twang.",
+    "ko": "Mesa/Boogie Lone Star(클린 채널). 펀치 있고 반짝이는 트왱."
+   }
   },
   {
    "id": "superstar-drive",
@@ -1022,7 +1146,11 @@
    "stock": [
     "messe-2x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Mesa/Boogie Lone Star (drive channel). Well-balanced, smooth American drive mixing vintage and modern.",
+    "ko": "Mesa/Boogie Lone Star(드라이브 채널). 빈티지와 모던을 섞은, 균형 잡히고 매끈한 미국식 드라이브."
+   }
   },
   {
    "id": "glacian-clean",
@@ -1054,7 +1182,11 @@
     "glacian-2x12-b",
     "glacian-2x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Bogner Shiva 20th anniversary (clean, KT88). Glassy hi-fi, wide-open, huge headroom, great low-end response.",
+    "ko": "Bogner Shiva 20주년(클린, KT88). 유리 같은 하이파이, 활짝 열린 소리, 큰 헤드룸, 좋은 저음 반응."
+   }
   },
   {
    "id": "glacian-drive",
@@ -1086,7 +1218,11 @@
     "glacian-2x12-b",
     "glacian-2x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Bogner Shiva 20th anniversary (drive, KT88). Glassy hi-fi driven sound, wide-open, great low-end response.",
+    "ko": "Bogner Shiva 20주년(드라이브, KT88). 유리 같은 하이파이 드라이브, 활짝 열린 소리, 좋은 저음 반응."
+   }
   },
   {
    "id": "dr-38-clean",
@@ -1114,7 +1250,11 @@
     "Middle",
     "Treble"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Dr. Z Maz 38 Sr. (clean). Clean headroom makes it a great pedal platform; covers American twang and UK Class A chime.",
+    "ko": "Dr. Z Maz 38 Sr.(클린). 클린 헤드룸이 커서 페달 플랫폼으로 좋고, 미국식 트왱과 영국식 클래스 A 차임을 다 냄."
+   }
   },
   {
    "id": "dr-38-drive",
@@ -1142,7 +1282,11 @@
     "Middle",
     "Treble"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Dr. Z Maz 38 Sr. (drive). Versatile; covers American twang and UK Class A chime.",
+    "ko": "Dr. Z Maz 38 Sr.(드라이브). 활용 폭이 넓고, 미국식 트왱과 영국식 클래스 A 차임을 다 냄."
+   }
   },
   {
    "id": "dr-66",
@@ -1168,7 +1312,11 @@
     "Bass",
     "Treble"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Dr. Z Route 66 (KT66 power tubes). Creamy, thick sound with lots of dynamics and definition.",
+    "ko": "Dr. Z Route 66(KT66 파워관). 다이내믹과 또렷함이 살아 있는 크리미하고 두툼한 소리."
+   }
   },
   {
    "id": "pendragon-clean",
@@ -1196,7 +1344,11 @@
     "Middle",
     "Treble"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Grindrod Pendragon PG20C (Normal channel; Clean+ has bright on), by ex-VOX/Marshall designer Steve Grindrod. Warm, expressive British tone.",
+    "ko": "Grindrod Pendragon PG20C(Normal 채널. Clean+는 브라이트 켬). 전 VOX·마샬 설계자 스티브 그라인드로드 작품. 따뜻하고 표현력 있는 브리티시 톤."
+   }
   },
   {
    "id": "pendragon-drive",
@@ -1223,7 +1375,11 @@
     "Middle",
     "Treble"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Grindrod Pendragon PG20C (Boost channel), by ex-VOX/Marshall designer Steve Grindrod. Warm, expressive British tone.",
+    "ko": "Grindrod Pendragon PG20C(Boost 채널). 전 VOX·마샬 설계자 스티브 그라인드로드 작품. 따뜻하고 표현력 있는 브리티시 톤."
+   }
   },
   {
    "id": "press-wrecker",
@@ -1252,7 +1408,11 @@
     "Treble",
     "Bright"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Trainwreck Express, a super-rare Ken Fischer boutique amp. High-end Plexi-style sound that follows your fingers closely.",
+    "ko": "Trainwreck Express. 켄 피셔의 아주 희귀한 부티크 앰프. 손끝을 그대로 따라오는 고급 플렉시 계열 소리."
+   }
   },
   {
    "id": "pool-wrecker",
@@ -1281,7 +1441,11 @@
     "Treble",
     "Bright"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Trainwreck Liverpool, a super-rare Ken Fischer boutique amp. Plexi-style crunch mixed with Class A chime.",
+    "ko": "Trainwreck Liverpool. 켄 피셔의 아주 희귀한 부티크 앰프. 플렉시 계열 크런치에 클래스 A 차임이 섞임."
+   }
   },
   {
    "id": "hot-kitty-clean",
@@ -1306,7 +1470,11 @@
     "Presence",
     "Master"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Bad Cat Hot Cat 30 (channel 1). Class A clean between British and American, rich upper harmonics.",
+    "ko": "Bad Cat Hot Cat 30(1채널). 영국과 미국 사이의 클래스 A 클린, 풍부한 윗배음."
+   }
   },
   {
    "id": "hot-kitty-drive",
@@ -1334,7 +1502,11 @@
     "Treble",
     "Edge"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Bad Cat Hot Cat 30 (channel 2). Class A drive between British and American: complex mids, tight lows, rich upper harmonics.",
+    "ko": "Bad Cat Hot Cat 30(2채널). 영국과 미국 사이의 클래스 A 드라이브. 복잡한 미드, 타이트한 저음, 풍부한 윗배음."
+   }
   },
   {
    "id": "soloist-100-clean",
@@ -1365,7 +1537,11 @@
    "stock": [
     "v30-4x12"
    ],
-   "hq": true
+   "hq": true,
+   "pdf": {
+    "en": "Soldano SLO-100 (Normal channel, clean), a benchmark for modern amps, heard on records since 1987. HQ is the next-gen model.",
+    "ko": "Soldano SLO-100(Normal 채널, 클린). 1987년부터 음반에서 들려 온 모던 앰프의 기준. HQ는 차세대 모델."
+   }
   },
   {
    "id": "soloist-100-crunch",
@@ -1396,7 +1572,11 @@
    "stock": [
     "v30-4x12"
    ],
-   "hq": true
+   "hq": true,
+   "pdf": {
+    "en": "Soldano SLO-100 (Normal channel, dirty), a benchmark for modern amps. HQ is the next-gen model.",
+    "ko": "Soldano SLO-100(Normal 채널, 더티). 모던 앰프의 기준. HQ는 차세대 모델."
+   }
   },
   {
    "id": "soloist-100-lead",
@@ -1427,7 +1607,11 @@
    "stock": [
     "v30-4x12"
    ],
-   "hq": true
+   "hq": true,
+   "pdf": {
+    "en": "Soldano SLO-100 (Overdrive channel), a benchmark for modern amps. HQ is the next-gen model.",
+    "ko": "Soldano SLO-100(Overdrive 채널). 모던 앰프의 기준. HQ는 차세대 모델."
+   }
   },
   {
    "id": "dumbell-ods-1",
@@ -1459,7 +1643,11 @@
    "stock": [
     "uk-custom-4x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Dumble Overdrive Special (overdrive section off). 'That' tone of countless jazz, blues and fusion players.",
+    "ko": "Dumble Overdrive Special(오버드라이브 섹션 끔). 수많은 재즈·블루스·퓨전 연주자의 '바로 그' 톤."
+   }
   },
   {
    "id": "dumbell-ods-2",
@@ -1492,7 +1680,11 @@
    "stock": [
     "uk-custom-4x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Dumble Overdrive Special (overdrive section on). 'That' tone of countless jazz, blues and fusion players.",
+    "ko": "Dumble Overdrive Special(오버드라이브 섹션 켬). 수많은 재즈·블루스·퓨전 연주자의 '바로 그' 톤."
+   }
   },
   {
    "id": "petrus-clean",
@@ -1523,7 +1715,11 @@
    "stock": [
     "messe-4x12-b"
    ],
-   "hq": true
+   "hq": true,
+   "pdf": {
+    "en": "Mesa/Boogie JP-2C (CH1), John Petrucci's signature head. Crystal-like clean with tons of headroom. Next-gen (HQ) model.",
+    "ko": "Mesa/Boogie JP-2C(CH1). 존 페트루치 시그니처 헤드. 헤드룸이 넉넉한 투명한 클린. 차세대(HQ) 모델."
+   }
   },
   {
    "id": "petrus-crunch",
@@ -1554,7 +1750,11 @@
    "stock": [
     "messe-4x12-b"
    ],
-   "hq": true
+   "hq": true,
+   "pdf": {
+    "en": "Mesa/Boogie JP-2C (CH2), John Petrucci's signature head. Tight, aggressive crunch. Next-gen (HQ) model.",
+    "ko": "Mesa/Boogie JP-2C(CH2). 존 페트루치 시그니처 헤드. 타이트하고 공격적인 크런치. 차세대(HQ) 모델."
+   }
   },
   {
    "id": "petrus-lead",
@@ -1585,7 +1785,11 @@
    "stock": [
     "messe-4x12-b"
    ],
-   "hq": true
+   "hq": true,
+   "pdf": {
+    "en": "Mesa/Boogie JP-2C (CH3), John Petrucci's signature head. Huge lead with clarity for shredders. Next-gen (HQ) model.",
+    "ko": "Mesa/Boogie JP-2C(CH3). 존 페트루치 시그니처 헤드. 속주에 맞는 또렷하고 거대한 리드. 차세대(HQ) 모델."
+   }
   },
   {
    "id": "marshell-blues",
@@ -1613,7 +1817,11 @@
    "stock": [
     "uk-custom-1x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Marshall 1958 '18 Watter' (Mini Bluesbreaker). A blues engine: smooth, fat, great dynamics.",
+    "ko": "Marshall 1958 '18 Watter'(미니 블루스브레이커). 블루스 엔진. 매끈하고 굵으며 다이내믹이 좋음."
+   }
   },
   {
    "id": "marshell-45",
@@ -1647,7 +1855,11 @@
     "uk-green-4x12",
     "green-4x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Marshall JTM45 head (Normal; 45+ is High Treble; Jump links both channels). Born 1962, it defined '60s rock and blues.",
+    "ko": "Marshall JTM45 헤드(Normal. 45+는 High Treble, Jump는 두 채널 연결). 1962년생, 60년대 록·블루스를 정의함."
+   }
   },
   {
    "id": "marshell-50",
@@ -1681,7 +1893,11 @@
     "uk-green-4x12",
     "uk-black-4x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Marshall JMP 50 head (Normal; 50+ is High Treble; Jump links both channels). A legendary tone.",
+    "ko": "Marshall JMP 50 헤드(Normal. 50+는 High Treble, Jump는 두 채널 연결). 전설적인 톤."
+   }
   },
   {
    "id": "marshell-slp",
@@ -1715,7 +1931,11 @@
     "uk-black-4x12",
     "uk-green-4x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Marshall Super Lead 1959 head (Normal; SLP+ is Bright; Jump links both). Its extreme output got an extra Output knob.",
+    "ko": "Marshall Super Lead 1959 헤드(Normal. SLP+는 Bright, Jump는 두 채널 연결). 출력이 매우 커서 Output 노브를 따로 둠."
+   }
   },
   {
    "id": "marshell-800",
@@ -1747,7 +1967,11 @@
     "g12-65-4x12",
     "uk-cream-4x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Marshall JCM800 head. The aggressive, crunchy British lead of the '80s metal decade.",
+    "ko": "Marshall JCM800 헤드. 80년대 메탈 시대의 공격적이고 크런치한 브리티시 리드."
+   }
   },
   {
    "id": "marshell-900",
@@ -1778,7 +2002,11 @@
    "stock": [
     "uk-82-4x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Marshall JCM900 4100 (CH B), released 1990. More gain, less noise, Marshall tone.",
+    "ko": "Marshall JCM900 4100(CH B). 1990년 출시. 더 많은 게인, 더 적은 노이즈의 마샬 톤."
+   }
   },
   {
    "id": "messe-iic",
@@ -1810,7 +2038,11 @@
     "messe-4x12-a",
     "messe-2x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "'The California Dream.' Mesa/Boogie Mark IIC+ (Lead channel). Tight, focused rhythm and the 'liquid lead' with endless sustain.",
+    "ko": "'캘리포니아 드림.' Mesa/Boogie Mark IIC+(Lead 채널). 타이트하고 집중된 리듬과 끝없이 이어지는 '리퀴드 리드'."
+   }
   },
   {
    "id": "messe-iv-lead",
@@ -1842,7 +2074,11 @@
     "messe-2x12",
     "messe-4x12-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "'The classic Boogie Lead sound… and beyond.' Mesa/Boogie Mark IV (Lead channel). A massive, beautifully voiced lead that cuts through a mix.",
+    "ko": "'클래식 부기 리드, 그 이상.' Mesa/Boogie Mark IV(Lead 채널). 믹스에서 늘 들리는 거대하고 아름다운 리드."
+   }
   },
   {
    "id": "fryman-b",
@@ -1877,7 +2113,11 @@
     "fryman-4x12-b",
     "fryman-4x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "A famous UK-style boutique head (BE channel), built on hot British amps. Super tight lows, sweet mids, rich harmonics.",
+    "ko": "유명한 영국식 부티크 헤드(BE 채널). 뜨거운 브리티시 앰프 기반. 아주 타이트한 저음, 달콤한 미드, 풍부한 배음."
+   }
   },
   {
    "id": "fryman-hb",
@@ -1912,7 +2152,11 @@
     "fryman-4x12-b",
     "fryman-4x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "A famous UK-style boutique head (HBE channel), built on hot British amps. Super tight lows, sweet mids, rich harmonics.",
+    "ko": "유명한 영국식 부티크 헤드(HBE 채널). 뜨거운 브리티시 앰프 기반. 아주 타이트한 저음, 달콤한 미드, 풍부한 배음."
+   }
   },
   {
    "id": "boger-xt-blue",
@@ -1946,7 +2190,11 @@
     "boger-4x12-b",
     "boger-2x12-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Bogner Ecstasy, channel 2 (blue). V = vintage, M = modern character. A favorite in every genre since 1992.",
+    "ko": "Bogner Ecstasy 2채널(블루). V는 빈티지, M은 모던 성격. 1992년부터 모든 장르에서 사랑받음."
+   }
   },
   {
    "id": "boger-xt-red",
@@ -1980,7 +2228,11 @@
     "boger-4x12-b",
     "boger-2x12-b"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Bogner Ecstasy, channel 3 (red). V = vintage, M = modern character. A favorite in every genre since 1992.",
+    "ko": "Bogner Ecstasy 3채널(레드). V는 빈티지, M은 모던 성격. 1992년부터 모든 장르에서 사랑받음."
+   }
   },
   {
    "id": "tang-r100",
@@ -2010,7 +2262,11 @@
    "stock": [
     "tang-4x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Orange Rockerverb 100, Orange's first high-gain amp. A thick voice tied to hard rock and stoner rock.",
+    "ko": "Orange Rockerverb 100. 오렌지 최초의 하이게인 앰프. 하드록·스토너록과 이어진 두툼한 소리."
+   }
   },
   {
    "id": "eddie-51",
@@ -2041,7 +2297,11 @@
    "stock": [
     "eddie-4x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Peavey 5150 (Lead channel). Raw tone, relentless power: the 'brown metal' sound.",
+    "ko": "Peavey 5150(Lead 채널). 날것의 톤과 끝없는 힘. '브라운 메탈' 사운드."
+   }
   },
   {
    "id": "engle-saga-1",
@@ -2077,7 +2337,11 @@
    "stock": [
     "engle-4x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "ENGL Savage 120 E610 (Channel 4; Saga 1 contour off, Saga 2 on). Modern German rock: fast response, headroom, punchy dynamics.",
+    "ko": "ENGL Savage 120 E610(4채널. Saga 1은 컨투어 끔, Saga 2는 켬). 모던 독일 록. 빠른 반응, 헤드룸, 펀치 있는 다이내믹."
+   }
   },
   {
    "id": "powerengle-lead",
@@ -2108,7 +2372,11 @@
    "stock": [
     "engle-4x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "ENGL Powerball II E645/2 (Channel 4). Modern rock and metal: tight lows, huge gain, sharp clarity.",
+    "ko": "ENGL Powerball II E645/2(4채널). 모던 록·메탈. 타이트한 저음, 엄청난 게인, 날카로운 선명함."
+   }
   },
   {
    "id": "dizzle-vh",
@@ -2141,7 +2409,11 @@
     "dizzle-4x12-b",
     "dizzle-4x12-a"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Diezel VH4 (VH = channel 3, VH+ = channel 4; B = blue panel, S = silver panel). Born 1994, a stage and studio standard.",
+    "ko": "Diezel VH4(VH는 3채널, VH+는 4채널. B는 블루 패널, S는 실버 패널). 1994년생, 무대와 스튜디오의 표준."
+   }
   },
   {
    "id": "rector-dual-v",
@@ -2174,7 +2446,11 @@
     "rector-4x12-b",
     "v30-4x12"
    ],
-   "hq": false
+   "hq": false,
+   "pdf": {
+    "en": "Mesa/Boogie Dual Rectifier (CH3; V = vintage, M = modern). Since the early '90s, the monolithic standard of modern heavy rock.",
+    "ko": "Mesa/Boogie Dual Rectifier(CH3. V는 빈티지, M은 모던). 90년대 초부터 모던 헤비 록의 육중한 표준."
+   }
   }
  ]
 }
