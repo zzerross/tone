@@ -46,7 +46,7 @@ data/amps.json    69개. 원본 앰프의 게인 단계(Clean/Drive/Lead) 하나
                   (예: Dumbell ODS 1은 클린, ODS 2는 드라이브로 따로. 단계가 다른 채널을 한 항목에 묶지 않는다)
 data/drives.json  44개. type: boost | od | dist | fuzz (베이스용 드라이브는 제외)
 data/cabs.json    meta.terms: 캐비닛·IR 이름 용어 풀이(`cabs`/`irs`, Effect List 기준, `m`은 이름에 거는 정규식). 세부 정보의 "이름 풀이"와
-                  지도 아래 접는 용어 목록에 쓰임. 80개. Guitar Cab S 30, Guitar Cab L 30, Celestion IR 20. estimated=true면 스피커 추정
+                  지도 아래 접는 용어 목록에 쓰임. 용어의 `snd`(소리 성향)는 일반 평판이라 **추정**이고 화면에 "소리*"로 구분해 표시. 80개. Guitar Cab S 30, Guitar Cab L 30, Celestion IR 20. estimated=true면 스피커 추정
                   Bass Cab 8, Acoustic IR 10, User IR 1~50은 사용자 결정으로 넣지 않음
 data/guitars.json 기타 2대와 픽업 포지션별 low/mid/high/out (계산엔 평균을 쓰고, 포지션별 값은 경고에 씀)
 tests/            node:test

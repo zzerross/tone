@@ -167,9 +167,14 @@ test("cab and IR name terms are valid regexes and explain every name", () => {
     const list = meta.terms[c.block === "Celestion IR" ? "irs" : "cabs"];
     const hit = list.filter((x) => new RegExp(x.m).test(c.name));
     assert.ok(hit.length >= 2, `${c.name}: ${hit.map((x) => x.k)}`);
-    for (const x of list) assert.ok(x.en && x.ko, x.k);
+    for (const x of list) assert.ok(x.en && x.ko && (!x.snd || (x.snd.en && x.snd.ko)), x.k);
   }
   const ir = (n) => meta.terms.irs.filter((x) => new RegExp(x.m).test(n)).map((x) => x.k);
   assert.ok(ir("V30 4x12").includes("Close"));
   assert.ok(ir("Blue 1x12 Open").includes("Open") && !ir("Blue 1x12 Open").includes("Close"));
+});
+
+test("every Celestion speaker term and Open/Close has a sound tendency", () => {
+  const irs = JSON.parse(readFileSync(new URL("../data/cabs.json", import.meta.url))).meta.terms.irs;
+  for (const k of ["Close", "Open", "Blue", "G12H-A", "G12H-C", "G12M-C", "Green", "V30", "G12-65"]) assert.ok(irs.find((x) => x.k === k).snd, k);
 });

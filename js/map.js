@@ -111,20 +111,23 @@ export function initMap(data, { addToChain }) {
 
   // ---- cab / IR terms (Effect List) ---------------------------------------
   const termList = () => (CATS[st.cat].kind === "cab" ? data.terms[st.cat] || [] : []);
+  // A term row: the Effect List meaning, then (if any) the sound tendency, which is an estimate.
+  const term = (x) => `<dt>${esc(x.k)}</dt><dd>${esc(tx(x))}${x.snd
+    ? `<span class="snd"><b>${t("snd.lab")}</b> ${esc(tx(x.snd))}</span>` : ""}</dd>`;
   // The terms that explain the selected cab's name ("m" is a regex on the name; "$^" never matches).
   function nameTerms(d) {
     const hit = termList().filter((x) => new RegExp(x.m).test(d.name));
     if (!hit.length) return "";
-    return `<div class="src"><span class="srclab">${t("src.name")}</span><dl class="terms-dl">${hit.map((x) =>
-      `<dt>${esc(x.k)}</dt><dd>${esc(tx(x))}</dd>`).join("")}</dl></div>`;
+    return `<div class="src"><span class="srclab">${t("src.name")}</span><dl class="terms-dl">${hit.map(term).join("")}</dl>
+      ${hit.some((x) => x.snd) ? `<p class="snd-note">${t("snd.mark")}</p>` : ""}</div>`;
   }
   function terms() {
     const el = $("terms"), list = termList();
     if (!list.length) { el.innerHTML = ""; return; }
     const open = el.querySelector("details")?.open ? " open" : "";
     el.innerHTML = `<details class="terms"${open}><summary>${t(`terms.${st.cat}`)}</summary>
-      <dl class="terms-dl">${list.map((x) => `<dt>${esc(x.k)}</dt><dd>${esc(tx(x))}</dd>`).join("")}</dl>
-      <p class="hint">${esc(tx(data.terms.note))}</p></details>`;
+      <dl class="terms-dl">${list.map(term).join("")}</dl>
+      <p class="hint">${esc(tx(data.terms.note))} ${esc(tx(data.terms.sndNote))}</p></details>`;
   }
 
   // ---- detail panel -----------------------------------------------------

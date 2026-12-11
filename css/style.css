@@ -169,6 +169,9 @@ button,select,input{font:inherit;color:inherit}
 .terms-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0;font-size:14px}
 .terms-dl dt{font-weight:700;white-space:nowrap}
 .terms-dl dd{margin:0}
+.snd{display:block;margin-top:2px;color:var(--mute)}
+.snd b{font-weight:700;color:var(--ink);margin-right:2px}
+.snd-note{margin:4px 0 0;font-size:12px;color:var(--mute)}
 .terms{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .terms summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
 .terms .terms-dl{margin-top:8px}
@@ -308,3 +311,4 @@ button,select,input{font:inherit;color:inherit}
 [data-style=field] .terms{border-top:1px dashed var(--ink)}
 [data-style=field] .terms summary{font-family:var(--type);text-transform:uppercase;letter-spacing:.06em;font-weight:400;color:var(--ink)}
 [data-style=field] .terms-dl dt{font-family:var(--type);font-weight:400;color:var(--ink)}
+[data-style=field] .snd b{font-family:var(--type);font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:12px}

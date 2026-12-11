@@ -24,7 +24,7 @@ export const DICT = {
     "load.fail": "Couldn't load the data. If you opened the file directly, serve it from a local server (see README).",
     "foot": "Model names, original gear, knob lists and the amp gain class (Clean / Drive / Hi Gain) follow the Hotone Ampero II Effect List (firmware 1.4.0). Brightness, mids, headroom, pedal gain, guitar fit and suggested knob values are subjective estimates based on the original gear's general reputation, not measurements. Check by ear.",
 
-    "nam.find": "Find NAM captures", "nam.note": "Searches TONE3000 (via Google) for captures of the original gear. Results are other people's captures, not checked against this model.", "src.pdf": "Effect List says", "src.ours": "Our take (estimate)", "src.name": "In the name (Effect List)", "terms.cabs": "Cab name terms (from the Effect List)", "terms.irs": "IR name terms (from the Effect List)", "cat.amps": "Amps", "cat.amp1": "Clean", "cat.amp2": "Drive", "cat.amp3": "High gain", "cat.drives": "Pedals", "cat.cabs": "Cabs", "cat.irs": "IRs", "cats": "Category",
+    "nam.find": "Find NAM captures", "nam.note": "Searches TONE3000 (via Google) for captures of the original gear. Results are other people's captures, not checked against this model.", "src.pdf": "Effect List says", "src.ours": "Our take (estimate)", "src.name": "In the name (Effect List)", "terms.cabs": "Cab name terms (from the Effect List)", "terms.irs": "IR name terms (from the Effect List)", "snd.lab": "Sound*", "snd.mark": "* Sound tendency: general reputation, not from the Effect List.", "cat.amps": "Amps", "cat.amp1": "Clean", "cat.amp2": "Drive", "cat.amp3": "High gain", "cat.drives": "Pedals", "cat.cabs": "Cabs", "cat.irs": "IRs", "cats": "Category",
     "voice": "Midrange voicing", "voice.all": "All voicings",
     "mid.s": "Scooped", "mid.f": "Flat", "mid.m": "Mid-forward",
     "mid.s.d": "mids pulled back", "mid.f.d": "even, hi-fi", "mid.m.d": "pushed mids",
@@ -100,7 +100,7 @@ export const DICT = {
     "load.fail": "데이터를 불러오지 못했습니다. 파일을 직접 열었다면 로컬 서버로 열어 주세요 (README 참고).",
     "foot": "모델 이름, 원본 장비, 노브 목록, 앰프 게인 분류(Clean / Drive / Hi Gain)는 Hotone Ampero II Effect List(펌웨어 1.4.0) 기준입니다. 밝기, 미드, 헤드룸, 페달 게인, 기타 궁합과 추천 노브 값은 원본 장비의 일반적인 평판을 바탕으로 한 주관적 추정이며 측정값이 아닙니다. 귀로 확인하며 조정하세요.",
 
-    "nam.find": "NAM 캡처 찾기", "nam.note": "원본 장비의 캡처를 TONE3000에서 찾습니다(Google 검색). 다른 사람이 만든 캡처라 이 모델과 맞춰 본 것은 아닙니다.", "src.pdf": "Effect List 설명", "src.ours": "우리 메모(추정)", "src.name": "이름 풀이(Effect List)", "terms.cabs": "캐비닛 이름 용어(Effect List 기준)", "terms.irs": "IR 이름 용어(Effect List 기준)", "cat.amps": "앰프", "cat.amp1": "클린", "cat.amp2": "드라이브", "cat.amp3": "하이게인", "cat.drives": "페달", "cat.cabs": "캐비닛", "cat.irs": "IR", "cats": "카테고리",
+    "nam.find": "NAM 캡처 찾기", "nam.note": "원본 장비의 캡처를 TONE3000에서 찾습니다(Google 검색). 다른 사람이 만든 캡처라 이 모델과 맞춰 본 것은 아닙니다.", "src.pdf": "Effect List 설명", "src.ours": "우리 메모(추정)", "src.name": "이름 풀이(Effect List)", "terms.cabs": "캐비닛 이름 용어(Effect List 기준)", "terms.irs": "IR 이름 용어(Effect List 기준)", "snd.lab": "소리*", "snd.mark": "* 소리 성향: 일반적인 평판이며 Effect List 내용이 아님.", "cat.amps": "앰프", "cat.amp1": "클린", "cat.amp2": "드라이브", "cat.amp3": "하이게인", "cat.drives": "페달", "cat.cabs": "캐비닛", "cat.irs": "IR", "cats": "카테고리",
     "voice": "미드 성향", "voice.all": "모든 성향",
     "mid.s": "스쿱드", "mid.f": "플랫", "mid.m": "미드 강조",
     "mid.s.d": "미드가 빠짐", "mid.f.d": "고른 하이파이", "mid.m.d": "미드가 나옴",

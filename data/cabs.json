@@ -148,37 +148,61 @@
      "k": "GRN · Green",
      "m": "\\b(GRN|Green)\\b",
      "en": "Celestion Greenback speakers",
-     "ko": "Celestion Greenback 스피커"
+     "ko": "Celestion Greenback 스피커",
+     "snd": {
+      "en": "Warm, woody mids and soft highs; compresses at volume",
+      "ko": "따뜻하고 나무 같은 미드, 부드러운 고음, 볼륨에서 눌림"
+     }
     },
     {
      "k": "Cream (Voxy)",
      "m": "^Voxy Cream",
      "en": "Celestion Alnico Cream speakers",
-     "ko": "Celestion Alnico Cream 스피커"
+     "ko": "Celestion Alnico Cream 스피커",
+     "snd": {
+      "en": "Alnico smoothness: warm, rich, chimey with sweet highs",
+      "ko": "알니코 특유의 매끈함. 따뜻하고 풍성한 차임, 달콤한 고음"
+     }
     },
     {
      "k": "Gold",
      "m": "\\bGold\\b",
      "en": "Celestion Alnico Gold speakers",
-     "ko": "Celestion Alnico Gold 스피커"
+     "ko": "Celestion Alnico Gold 스피커",
+     "snd": {
+      "en": "Smooth, warm alnico with sweet, less spiky highs than a Blue",
+      "ko": "매끈하고 따뜻한 알니코, Blue보다 덜 쏘는 달콤한 고음"
+     }
     },
     {
      "k": "Cream (UK)",
      "m": "^UK Cream",
      "en": "Celestion G12H-30 speakers — not Creamback",
-     "ko": "Celestion G12H-30 스피커. Creamback이 아님"
+     "ko": "Celestion G12H-30 스피커. Creamback이 아님",
+     "snd": {
+      "en": "G12H-30: tighter, deeper lows and crisper highs than a Greenback",
+      "ko": "G12H-30: 그린백보다 타이트하고 깊은 저음, 또렷한 고음"
+     }
     },
     {
      "k": "Black (UK)",
      "m": "^UK Black",
      "en": "Celestion Blackback speakers",
-     "ko": "Celestion Blackback 스피커"
+     "ko": "Celestion Blackback 스피커",
+     "snd": {
+      "en": "Vintage '60s voice: warm and smooth, breaks up gently",
+      "ko": "60년대 빈티지 목소리. 따뜻하고 매끈하며 부드럽게 깨짐"
+     }
     },
     {
      "k": "VN",
      "m": "\\bVN\\b",
      "en": "Celestion G10 Vintage speaker",
-     "ko": "Celestion G10 Vintage 스피커"
+     "ko": "Celestion G10 Vintage 스피커",
+     "snd": {
+      "en": "10-inch: lighter lows, quick response, early breakup",
+      "ko": "10인치: 가벼운 저음, 빠른 반응, 일찍 깨짐"
+     }
     },
     {
      "k": "Dlx",
@@ -214,7 +238,11 @@
      "k": "1x10 … 4x12",
      "m": "\\b\\dx1[02]\\b",
      "en": "Number of speakers × size in inches",
-     "ko": "스피커 개수 × 크기(인치)"
+     "ko": "스피커 개수 × 크기(인치)",
+     "snd": {
+      "en": "More and bigger speakers = more low end and thump; 10-inch speakers are lighter and quicker than 12-inch",
+      "ko": "스피커가 많고 클수록 저음과 펀치가 커짐. 10인치는 12인치보다 가볍고 빠름"
+     }
     },
     {
      "k": "Mic Type",
@@ -240,61 +268,101 @@
      "k": "Close",
      "m": "\\bClose\\b|^(Green|V30|G12-65|G12H-A 4|G12H-C 4|G12M-C 4)",
      "en": "Closed-back cabinet (back panel sealed). IRs with neither Close nor Open in the name are closed-back too",
-     "ko": "클로즈드 백 캐비닛(뒤판이 막힘). 이름에 Close·Open이 없는 IR도 클로즈드 백"
+     "ko": "클로즈드 백 캐비닛(뒤판이 막힘). 이름에 Close·Open이 없는 IR도 클로즈드 백",
+     "snd": {
+      "en": "Tighter, focused, more low-end thump; holds together at high gain",
+      "ko": "타이트하고 모이는 소리, 저음 펀치가 더 있음. 하이게인에서도 뭉개지지 않음"
+     }
     },
     {
      "k": "Open",
      "m": "\\bOpen\\b",
      "en": "Open-back cabinet (back panel open)",
-     "ko": "오픈 백 캐비닛(뒤판이 열림)"
+     "ko": "오픈 백 캐비닛(뒤판이 열림)",
+     "snd": {
+      "en": "Airy and wide like a room, looser and lighter lows; suits clean and edge-of-breakup",
+      "ko": "방처럼 퍼지는 공기감, 저음은 가볍고 느슨함. 클린·살짝 깨지는 톤에 어울림"
+     }
     },
     {
      "k": "Blue",
      "m": "^Blue\\b",
      "en": "Celestion Alnico Blue speaker",
-     "ko": "Celestion Alnico Blue 스피커"
+     "ko": "Celestion Alnico Blue 스피커",
+     "snd": {
+      "en": "Very bright, chimey and sparkly; compresses and breaks up early. Can get spiky with a Tele bridge",
+      "ko": "아주 밝고 반짝이는 차임, 일찍 눌리고 깨짐. 텔레 브릿지와는 날카로울 수 있음"
+     }
     },
     {
      "k": "G12H-A",
      "m": "G12H-A",
      "en": "Celestion G12H Anniversary speaker",
-     "ko": "Celestion G12H Anniversary 스피커"
+     "ko": "Celestion G12H Anniversary 스피커",
+     "snd": {
+      "en": "Tight, punchy lows and crisp highs; less mid hump than a Greenback",
+      "ko": "타이트하고 펀치 있는 저음, 또렷한 고음. 그린백보다 미드 혹이 적음"
+     }
     },
     {
      "k": "G12H-C",
      "m": "G12H-C",
      "en": "Celestion G12H Creamback speaker",
-     "ko": "Celestion G12H Creamback 스피커"
+     "ko": "Celestion G12H Creamback 스피커",
+     "snd": {
+      "en": "Greenback-like voice with bigger, tighter lows and more headroom",
+      "ko": "그린백 계열 목소리에 더 크고 타이트한 저음, 더 큰 헤드룸"
+     }
     },
     {
      "k": "G12M-C",
      "m": "G12M-C",
      "en": "Celestion G12M Creamback speaker",
-     "ko": "Celestion G12M Creamback 스피커"
+     "ko": "Celestion G12M Creamback 스피커",
+     "snd": {
+      "en": "Warm, mid-forward Greenback voice that stays cleaner at volume; smooth highs",
+      "ko": "따뜻하고 미드가 앞선 그린백 목소리, 볼륨을 올려도 덜 깨짐. 부드러운 고음"
+     }
     },
     {
      "k": "Green",
      "m": "^Green\\b",
      "en": "Celestion G12M Greenback speaker",
-     "ko": "Celestion G12M Greenback 스피커"
+     "ko": "Celestion G12M Greenback 스피커",
+     "snd": {
+      "en": "Warm, woody mids and soft highs; compresses at volume. Classic rock and blues; tames a bright Tele",
+      "ko": "따뜻하고 나무 같은 미드, 부드러운 고음, 볼륨에서 눌림. 클래식 록·블루스. 밝은 텔레를 눌러 줌"
+     }
     },
     {
      "k": "V30",
      "m": "V30",
      "en": "Celestion Vintage 30 speaker",
-     "ko": "Celestion Vintage 30 스피커"
+     "ko": "Celestion Vintage 30 스피커",
+     "snd": {
+      "en": "Aggressive upper-mid peak that cuts through; tight. Modern rock and metal; can turn harsh with bright single coils",
+      "ko": "공격적인 어퍼 미드 피크로 잘 뚫고 나옴, 타이트. 모던 록·메탈. 밝은 싱글과는 거칠어질 수 있음"
+     }
     },
     {
      "k": "G12-65",
      "m": "G12-65",
      "en": "Celestion G12-65 speaker",
-     "ko": "Celestion G12-65 스피커"
+     "ko": "Celestion G12-65 스피커",
+     "snd": {
+      "en": "Warm and smooth with a full bottom; less upper-mid bite than a V30. '80s rock",
+      "ko": "따뜻하고 매끈하며 저음이 꽉 참. V30보다 어퍼 미드가 덜 쏨. 80년대 록"
+     }
     },
     {
      "k": "1x12 · 2x12 · 4x12",
      "m": "\\b\\dx1[02]\\b",
      "en": "Number of speakers × size in inches (2x12 = two 12-inch speakers)",
-     "ko": "스피커 개수 × 크기(인치). 2x12는 12인치 스피커 2개"
+     "ko": "스피커 개수 × 크기(인치). 2x12는 12인치 스피커 2개",
+     "snd": {
+      "en": "More and bigger speakers = more low end and thump. 1x12 is focused and a little boxy, 4x12 is the biggest",
+      "ko": "스피커가 많고 클수록 저음과 펀치가 커짐. 1x12는 모이고 약간 박시, 4x12가 가장 큼"
+     }
     },
     {
      "k": "Mics",
@@ -312,6 +380,10 @@
    "note": {
     "en": "From the Effect List. It names speakers and cab types but does not describe how they sound; the sound notes on this site are estimates.",
     "ko": "Effect List 기준. 스피커와 캐비닛 종류는 적혀 있지만 소리 설명은 없어서, 이 사이트의 소리 메모는 추정입니다."
+   },
+   "sndNote": {
+    "en": "Sound tendencies are general reputation, not from the Effect List. Use them as a starting point and check by ear.",
+    "ko": "소리 성향은 일반적인 평판이며 Effect List 내용이 아닙니다. 출발점으로 쓰고 귀로 확인하세요."
    }
   }
  },
